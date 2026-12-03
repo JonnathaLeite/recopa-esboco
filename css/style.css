@@ -453,20 +453,41 @@ h3 {
 /* ==========================================================================
    4. Carrossel de banners
    ========================================================================== */
+/* Faixa atrás do banner (padrão "vitrine"): a cor vem do banner da vez
+   (js/banners.js define --banner-cor) e desce em degradê até o fundo do site */
 .topo-banners {
-  padding-top: 18px;
+  --banner-cor: var(--cor-amarela);
+  position: relative;
+  isolation: isolate;
+  padding: 22px 0 30px;
+  background-color: var(--banner-cor);
+  transition: background-color 0.8s ease;
+}
+
+.topo-banners::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 254, 250, 0) 0%,
+    rgba(255, 254, 250, 0.06) 30%,
+    rgba(255, 254, 250, 0.55) 62%,
+    var(--cor-fundo) 100%
+  );
+  pointer-events: none;
 }
 
 .carrossel {
   position: relative;
-  overflow: hidden;
-  border: 1px solid var(--cor-linha);
-  border-radius: 18px;
-  background: #fff;
 }
 
 .carrossel-janela {
   overflow: hidden;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 14px 34px -18px rgba(0, 0, 0, 0.45);
 }
 
 .carrossel-trilho {
@@ -494,7 +515,7 @@ h3 {
 
 .carrossel-seta {
   position: absolute;
-  top: 50%;
+  top: calc(50% - 12px); /* centro do banner, descontando as bolinhas */
   display: grid;
   place-items: center;
   width: 42px;
@@ -526,11 +547,13 @@ h3 {
   opacity: 1;
 }
 
+/* bolinhas logo abaixo do banner, sobre o degradê */
 .carrossel-pontos {
   display: flex;
+  justify-content: center;
   gap: 6px;
-  width: max-content;
-  margin: 8px auto;
+  height: 8px;
+  margin-top: 16px;
 }
 
 .carrossel-pontos button {
@@ -539,7 +562,8 @@ h3 {
   padding: 0;
   border: 0;
   border-radius: 999px;
-  background: #d9d2bd;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.22); /* aparece em fundo claro e escuro */
   cursor: pointer;
   transition: width 0.3s, background 0.3s;
 }
@@ -554,18 +578,33 @@ h3 {
   display: none;
 }
 
+@media (max-width: 900px) {
+  .topo-banners {
+    padding: 16px 0 24px;
+  }
+}
+
 @media (max-width: 680px) {
   .topo-banners {
-    padding-top: 12px;
+    padding: 12px 0 18px;
   }
-  .carrossel {
+  .carrossel-janela {
     border-radius: 14px;
   }
   .carrossel-seta {
     display: none;
   }
   .carrossel-pontos {
-    margin: 6px auto;
+    gap: 5px;
+    height: 6px;
+    margin-top: 12px;
+  }
+  .carrossel-pontos button {
+    width: 6px;
+    height: 6px;
+  }
+  .carrossel-pontos button[aria-current="true"] {
+    width: 16px;
   }
 }
 

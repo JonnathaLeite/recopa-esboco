@@ -33,7 +33,7 @@ Os campos têm os mesmos nomes na planilha e em `dados-padrao.js`:
 | Parte | Campos |
 |---|---|
 | contatos | `whatsapp_loja1`, `whatsapp_loja2`, `whatsapp_hospital`, `email_petshop`, `email_hospital`, `instagram`, `facebook` |
-| banners | `img`, `link`, `alt` (link `whatsapp:loja1` vira o WhatsApp da loja) |
+| banners | `img`, `link`, `alt`, `cor` opcional (link `whatsapp:loja1` vira o WhatsApp da loja; sem `cor`, a cor da faixa é lida das bordas da imagem) |
 | planos | `nome`, `porte`, `valor`, `periodo`, `observacao` |
 | equipe | `nome`, `cargo`, `crmv`, `especialidades` (separadas por vírgula), `foto` |
 | produtos | `categoria`, `subcategoria`, `nome`, `preco`, `destaque`, `foto`, `icone` |
