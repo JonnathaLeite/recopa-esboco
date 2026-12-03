@@ -7,6 +7,11 @@
  * Recursos: troca automática, setas, bolinhas, teclado (← →), arrastar com
  * o dedo, pausa ao passar o mouse / focar / trocar de aba, respeita a opção
  * "reduzir movimento" do sistema.
+ *
+ * Cor da faixa: a faixa atrás do carrossel assume a cor do banner da vez.
+ * Ela é lida das bordas esquerda e direita da imagem; se não for possível
+ * (imagem de outro site que não permite leitura), usa o campo "cor" do
+ * banner (ex.: "#ffc622") ou, por fim, o amarelo da marca.
  */
 (function () {
   "use strict";
@@ -14,6 +19,7 @@
   var raiz = document.getElementById("banners");
   if (!raiz || !window.Recopa) return;
 
+  var faixa = document.getElementById("topo-banners");
   var trilho = raiz.querySelector(".carrossel-trilho");
   var pontos = raiz.querySelector(".carrossel-pontos");
   var tempo = ((window.RECOPA_CONFIG || {}).tempoBanner || 5) * 1000;
@@ -22,6 +28,62 @@
   var atual = 0;
   var total = 0;
   var timer = null;
+  var cores = [];
+
+  /** Média das colunas das bordas esquerda e direita da imagem → "rgb(r, g, b)". */
+  function lerCorDasBordas(src, pronto) {
+    var img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = function () {
+      try {
+        var w = 48, h = 12, borda = 3;
+        var tela = document.createElement("canvas");
+        tela.width = w;
+        tela.height = h;
+        var ctx = tela.getContext("2d", { willReadFrequently: true });
+        ctx.drawImage(img, 0, 0, w, h);
+        var px = ctx.getImageData(0, 0, w, h).data;
+        var soma = [0, 0, 0], n = 0;
+        for (var y = 0; y < h; y++) {
+          for (var x = 0; x < w; x++) {
+            if (x >= borda && x < w - borda) continue;
+            var i = (y * w + x) * 4;
+            soma[0] += px[i]; soma[1] += px[i + 1]; soma[2] += px[i + 2];
+            n++;
+          }
+        }
+        pronto("rgb(" + soma.map(function (v) { return Math.round(v / n); }).join(", ") + ")");
+      } catch (_) {
+        pronto(null); /* imagem de outro site que não permite leitura */
+      }
+    };
+    img.onerror = function () {
+      pronto(null);
+    };
+    img.src = src;
+  }
+
+  function corValida(cor) {
+    return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(String(cor || "").trim()) ? String(cor).trim() : null;
+  }
+
+  function aplicarCor() {
+    if (faixa && cores[atual]) faixa.style.setProperty("--banner-cor", cores[atual]);
+  }
+
+  function prepararCores(banners) {
+    cores = banners.map(function (b) {
+      return corValida(b.cor);
+    });
+    banners.forEach(function (b, i) {
+      if (cores[i]) return;
+      lerCorDasBordas(b.img, function (cor) {
+        if (cor) cores[i] = cor;
+        if (i === atual) aplicarCor();
+      });
+    });
+    aplicarCor();
+  }
 
   /** Links "whatsapp:loja1" (vindos do Drive) viram link real do WhatsApp. */
   function resolverLink(link, contatos) {
@@ -57,6 +119,7 @@
       .join("");
 
     raiz.classList.toggle("is-unico", total < 2);
+    prepararCores(banners);
     irPara(0, true);
     tocar();
   }
@@ -69,6 +132,7 @@
     Array.prototype.forEach.call(pontos.children, function (botao, i) {
       botao.setAttribute("aria-current", i === atual ? "true" : "false");
     });
+    aplicarCor();
     Array.prototype.forEach.call(trilho.children, function (slide, i) {
       slide.setAttribute("aria-hidden", i === atual ? "false" : "true");
       var link = slide.querySelector("a");

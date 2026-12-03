@@ -14,12 +14,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" />
-    <link rel="stylesheet" href="css/style.css?v=20261124c" />
+    <link rel="stylesheet" href="css/style.css?v=20261203a" />
 
-    <script defer src="js/config.js?v=20261124c"></script>
-    <script defer src="js/dados-padrao.js?v=20261124c"></script>
-    <script defer src="js/site.js?v=20261124c"></script>
-    <script defer src="js/banners.js?v=20261124c"></script>
+    <script defer src="js/config.js?v=20261203a"></script>
+    <script defer src="js/dados-padrao.js?v=20261203a"></script>
+    <script defer src="js/site.js?v=20261203a"></script>
+    <script defer src="js/banners.js?v=20261203a"></script>
   </head>
 
   <body>
@@ -49,12 +49,15 @@
 
     <main id="principal">
       <!-- ===================== BANNERS (carrossel) ===================== -->
-      <section class="container topo-banners">
-        <div class="carrossel" id="banners" aria-roledescription="carrossel" aria-label="Destaques da Recopa" tabindex="-1">
-          <div class="carrossel-janela"><div class="carrossel-trilho"></div></div>
-          <button class="carrossel-seta carrossel-anterior" type="button" aria-label="Banner anterior">‹</button>
-          <button class="carrossel-seta carrossel-proximo" type="button" aria-label="Próximo banner">›</button>
-          <div class="carrossel-pontos"></div>
+      <!-- A faixa de fundo assume a cor do banner da vez e se dissolve em degradê -->
+      <section class="topo-banners" id="topo-banners">
+        <div class="container">
+          <div class="carrossel" id="banners" aria-roledescription="carrossel" aria-label="Destaques da Recopa" tabindex="-1">
+            <div class="carrossel-janela"><div class="carrossel-trilho"></div></div>
+            <button class="carrossel-seta carrossel-anterior" type="button" aria-label="Banner anterior">‹</button>
+            <button class="carrossel-seta carrossel-proximo" type="button" aria-label="Próximo banner">›</button>
+            <div class="carrossel-pontos"></div>
+          </div>
         </div>
       </section>
 
