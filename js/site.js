@@ -230,6 +230,96 @@
   }
 
   /* ------------------------------------------------------------------ */
+  /* Menu: pílula branca que desliza até o item apontado                 */
+  /* ------------------------------------------------------------------ */
+
+  /**
+   * Cria a pílula (.menu-indicador) atrás dos links do menu. Ela fica na
+   * página atual e, ao passar o mouse, focar pelo teclado ou tocar num item,
+   * desliza até ele com um leve "esticão" elástico. Ao sair, volta.
+   * Sem JavaScript, o menu continua com a pílula fixa do CSS.
+   */
+  function iniciarMenu() {
+    var menu = document.querySelector(".menu");
+    if (!menu) return;
+    var links = Array.prototype.slice.call(menu.querySelectorAll("a"));
+    var atual = menu.querySelector('a[aria-current="page"]');
+    var pilula = document.createElement("span");
+    pilula.className = "menu-indicador";
+    pilula.setAttribute("aria-hidden", "true");
+    menu.insertBefore(pilula, menu.firstChild);
+    menu.classList.add("tem-indicador");
+
+    var alvo = null;
+    var posicao = null;
+    var relaxar = null;
+
+    function mover(link, semAnimacao) {
+      if (!link) {
+        pilula.classList.remove("is-visivel");
+        alvo = null;
+        return;
+      }
+      var x = link.offsetLeft, y = link.offsetTop;
+      var w = link.offsetWidth, h = link.offsetHeight;
+      var primeiraVez = !pilula.classList.contains("is-visivel");
+      /* esticão proporcional à distância, como uma gota que escorre */
+      var estica = 1;
+      if (posicao && !primeiraVez && !semAnimacao) {
+        estica = 1 + Math.min(Math.abs(x - posicao.x) / 400, 0.3);
+      }
+      pilula.classList.toggle("sem-transicao", primeiraVez || !!semAnimacao);
+      pilula.style.width = w + "px";
+      pilula.style.height = h + "px";
+      pilula.style.transform =
+        "translate(" + x + "px, " + y + "px) scale(" + estica + ", " + (1 / Math.sqrt(estica)).toFixed(3) + ")";
+      clearTimeout(relaxar);
+      relaxar = setTimeout(function () {
+        pilula.style.transform = "translate(" + x + "px, " + y + "px) scale(1, 1)";
+      }, 130);
+      if (primeiraVez || semAnimacao) void pilula.offsetWidth; /* aplica a posição antes de ligar a transição */
+      pilula.classList.remove("sem-transicao");
+      pilula.classList.add("is-visivel");
+      if (alvo !== link) {
+        links.forEach(function (a) {
+          a.classList.toggle("is-alvo", a === link);
+        });
+      }
+      alvo = link;
+      posicao = { x: x, y: y };
+    }
+
+    links.forEach(function (link) {
+      link.addEventListener("pointerenter", function () {
+        mover(link);
+      });
+      link.addEventListener("pointerdown", function () {
+        mover(link);
+      });
+      link.addEventListener("focus", function () {
+        mover(link);
+      });
+    });
+    menu.addEventListener("pointerleave", function (e) {
+      if (e.pointerType === "mouse" && !menu.contains(document.activeElement)) mover(atual);
+    });
+    menu.addEventListener("focusout", function (e) {
+      if (!menu.contains(e.relatedTarget)) mover(atual);
+    });
+
+    /* reposiciona sem animação quando o layout muda (fontes, giro da tela) */
+    function reposicionar() {
+      if (alvo) mover(alvo, true);
+    }
+    window.addEventListener("resize", reposicionar);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(reposicionar);
+    window.addEventListener("pageshow", function () {
+      mover(atual, true);
+    });
+    mover(atual, true);
+  }
+
+  /* ------------------------------------------------------------------ */
   /* Início                                                              */
   /* ------------------------------------------------------------------ */
 
@@ -244,6 +334,7 @@
   };
 
   function iniciar() {
+    iniciarMenu();
     iniciarRodape();
     iniciarMapa();
     dados.then(function (d) {
