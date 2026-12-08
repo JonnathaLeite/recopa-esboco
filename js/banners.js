@@ -85,10 +85,16 @@
     aplicarCor();
   }
 
+  /** Só aceita links http(s), tel:, mailto: ou do próprio site (bloqueia "javascript:" e afins). */
+  function linkSeguro(link) {
+    link = String(link || "").trim();
+    return /^(https?:\/\/|tel:|mailto:|#|\/|\.\/|[\w-]+\.html)/i.test(link) ? link : "";
+  }
+
   /** Links "whatsapp:loja1" (vindos do Drive) viram link real do WhatsApp. */
   function resolverLink(link, contatos) {
     var m = /^whatsapp:(.+)$/.exec(link || "");
-    if (!m) return link || "";
+    if (!m) return linkSeguro(link);
     var numero = contatos["whatsapp_" + m[1]];
     return numero ? Recopa.linkWhatsApp(numero) : "";
   }
