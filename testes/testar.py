@@ -245,7 +245,7 @@ def testar_links_e_acessibilidade(navegador):
     pg.click(".tema-botao")
     pg.wait_for_timeout(300)
     depois = pg.evaluate("document.documentElement.dataset.tema")
-    banner = pg.evaluate("document.querySelector('.carrossel img').getAttribute('src')")
+    banner = pg.evaluate("[...document.querySelectorAll('.carrossel-slide:first-child img')].find(i => i.offsetParent).currentSrc")
     pg.goto(BASE + ENDERECO["hospital"])
     lembrou = pg.evaluate("document.documentElement.dataset.tema")
     checar("botão sol/lua troca o tema, usa o banner escuro e lembra a escolha",

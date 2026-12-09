@@ -1,3 +1,45 @@
+/* Fontes hospedadas no próprio site (sem depender do Google Fonts).
+   Conjunto "latin": cobre o português (acentos, ç, ã, õ). */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fontes/inter-variavel.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fontes/poppins-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fontes/poppins-600.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fontes/poppins-700.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("../fontes/poppins-800.woff2") format("woff2");
+}
+
 /* ==========================================================================
    RECOPA · Petshop e Hospital Veterinário 24h
    --------------------------------------------------------------------------
@@ -563,10 +605,21 @@ h3 {
 }
 
 .carrossel-janela {
+  aspect-ratio: 4 / 1; /* reserva o espaço do banner antes de ele carregar (evita "pulo") */
   overflow: hidden;
   border-radius: 18px;
   background: var(--cor-superficie);
   box-shadow: 0 14px 34px -18px rgba(0, 0, 0, 0.45);
+}
+
+.carrossel.montado .carrossel-janela {
+  aspect-ratio: auto;
+}
+
+@media (max-width: 680px) {
+  .carrossel-janela {
+    aspect-ratio: 2 / 1;
+  }
 }
 
 .carrossel-trilho {
@@ -581,6 +634,7 @@ h3 {
 }
 
 .carrossel-slide a,
+.carrossel-slide picture,
 .carrossel-slide img {
   display: block;
   width: 100%;
@@ -590,6 +644,30 @@ h3 {
 .carrossel-slide img {
   object-fit: cover;
   user-select: none;
+}
+
+/* 1º banner escrito na página: mostra só a versão do tema atual
+   (a outra fica oculta e, com loading="lazy", nem é baixada) */
+.carrossel-inicial .so-escuro,
+[data-tema="escuro"] .carrossel-inicial .so-claro {
+  display: none;
+}
+
+[data-tema="escuro"] .carrossel-inicial .so-escuro {
+  display: block;
+}
+
+.carrossel:not(.montado) .carrossel-trilho,
+.carrossel-inicial {
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+/* celular: banners no formato 2:1, quando todos têm essa versão */
+@media (max-width: 680px) {
+  .carrossel.tem-celular .carrossel-slide {
+    aspect-ratio: 2 / 1;
+  }
 }
 
 .carrossel-seta {
@@ -705,9 +783,64 @@ h3 {
   margin: 12px 0 16px;
 }
 
+/* destaque do título: traço amarelo desenhado à mão, abaixo do texto */
 .inicio-topo h1 em {
-  background: linear-gradient(transparent 62%, var(--cor-amarela) 62%);
+  position: relative;
+  z-index: 0;
   font-style: normal;
+  white-space: nowrap;
+}
+
+.inicio-topo h1 em::after {
+  content: "";
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: -0.12em;
+  z-index: -1;
+  height: 0.34em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24' preserveAspectRatio='none'%3E%3Cpath d='M4 17C60 7 140 4 296 9' fill='none' stroke='%23ffc622' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+/* linha de confiança abaixo dos botões */
+.confianca {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 26px;
+  margin: 28px 0 0;
+  padding: 22px 0 0;
+  border-top: 1px solid var(--cor-linha);
+  list-style: none;
+}
+
+.confianca li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+  color: var(--cor-suave);
+  line-height: 1.25;
+}
+
+.confianca b {
+  display: block;
+  color: var(--cor-texto);
+  font-size: 0.9rem;
+}
+
+.confianca-icone {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--cor-creme);
+  color: var(--cor-texto);
+}
+
+.confianca-icone .icone {
+  width: 18px;
+  height: 18px;
 }
 
 /* --- Capa "Plantão 24h" com os pets --- */
@@ -767,15 +900,72 @@ h3 {
   font-size: 0.5em;
 }
 
-.capa-logo {
-  position: absolute;
-  bottom: 22px;
-  left: 24px;
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+.capa-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 6px 12px;
+  border: 1px solid #ffc62255;
+  border-radius: 999px;
+  background: #ffc6221a;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
 }
+
+.capa-status .ponto {
+  background: #3ddc84;
+  box-shadow: 0 0 0 4px #3ddc8433;
+}
+
+/* atalho de urgência dentro do card 24h */
+.capa-urgencia {
+  position: absolute;
+  bottom: 20px;
+  left: 22px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px 9px 9px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  color: var(--cor-tinta);
+  font-size: 0.86rem;
+  font-weight: 800;
+  line-height: 1.15;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.capa-urgencia:hover {
+  transform: translateY(-2px);
+}
+
+.capa-urgencia small {
+  display: block;
+  color: #5a5548;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.capa-urgencia-icone {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #1faa59;
+  color: #fff;
+}
+
+.capa-urgencia-icone .icone {
+  width: 19px;
+  height: 19px;
+}
+
 
 .capa-pet {
   position: absolute;
@@ -945,6 +1135,9 @@ h3 {
   .atalhos {
     grid-template-columns: 1fr;
   }
+  .atalho-foto {
+    right: 0;
+  }
 }
 
 
@@ -954,18 +1147,16 @@ h3 {
   grid-template-columns: 1fr 1fr;
   align-items: center;
   gap: 28px;
-  padding: 30px;
+  padding: 34px;
+  border: 1px solid var(--cor-linha);
   border-radius: 22px;
-  background: var(--cor-amarela);
+  background: var(--cor-superficie);
 }
 
 .transporte-texto {
   min-width: 0;
 }
 
-.transporte .sobretitulo {
-  color: var(--cor-texto);
-}
 
 .transporte h2 {
   margin: 6px 0 8px;
@@ -991,10 +1182,9 @@ h3 {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 12px;
-  border: 1px solid rgba(0, 0, 0, 0.12);
+  padding: 7px 12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.55);
+  background: var(--cor-creme);
   font-size: 0.8rem;
   font-weight: 700;
   white-space: nowrap;
@@ -1007,6 +1197,21 @@ h3 {
 
 .transporte-carro {
   position: relative;
+  isolation: isolate;
+}
+
+/* círculo amarelo atrás do carro */
+.transporte-carro::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  width: min(72%, 300px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffd84d 0, var(--cor-amarela) 70%);
+  transform: translate(-50%, -50%);
 }
 
 .transporte-carro img {
@@ -1019,19 +1224,24 @@ h3 {
   position: absolute;
   right: 4px;
   bottom: -6px;
-  color: #5a4400;
+  color: var(--cor-suave);
   font-size: 0.72rem;
 }
 
 /* --- Aplicativo (em breve) --- */
 .app-banner {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
   gap: 24px;
-  padding: 30px 40px;
-  border-radius: 20px;
-  background: var(--cor-creme);
+  overflow: hidden;
+  padding: 36px 48px 0;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 85% 30%, #59420a 0, transparent 55%),
+    #161616;
+  color: #fff;
 }
 
 .app-banner h2 {
@@ -1039,35 +1249,119 @@ h3 {
 }
 
 .app-banner p:not(.sobretitulo) {
-  color: var(--cor-suave);
+  max-width: 44ch;
+  color: #cfc9bb;
 }
 
+.app-texto {
+  padding-bottom: 36px;
+}
+
+.app-banner .sobretitulo {
+  color: var(--cor-amarela);
+}
+
+.app-lojas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app-lojas li {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 16px;
+  border: 1px solid #ffffff33;
+  border-radius: 12px;
+  line-height: 1.2;
+}
+
+.app-lojas b {
+  font-size: 0.92rem;
+}
+
+.app-lojas small {
+  color: #a8a294;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* celular ilustrado, "saindo" pela base do bloco */
 .app-celular {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 110px;
-  height: 140px;
-  border: 5px solid var(--cor-escura);
-  border-radius: 20px;
-  background: var(--cor-amarela);
-  transform: rotate(8deg);
+  align-self: end;
+  width: 200px;
+  height: 230px;
+  padding: 10px 10px 0;
+  border-radius: 34px 34px 0 0;
+  background: #2b2925;
+  box-shadow: 0 -10px 40px rgba(255, 198, 34, 0.18);
 }
 
-.app-celular span {
+.app-tela {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  height: 100%;
+  padding: 30px 18px 0;
+  border-radius: 26px 26px 0 0;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+}
+
+.app-notch {
   position: absolute;
   top: 9px;
-  width: 28px;
-  height: 5px;
+  left: 50%;
+  width: 54px;
+  height: 7px;
   border-radius: 8px;
-  background: var(--cor-escura);
+  background: #2b2925;
+  transform: translateX(-50%);
 }
 
-.app-celular b {
-  font-family: var(--fonte-titulo);
-  font-size: 1.3rem;
-  letter-spacing: -0.08em;
+.app-tela img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
 }
+
+.app-tela b {
+  font-family: var(--fonte-titulo);
+  font-size: 1rem;
+}
+
+.app-linha {
+  width: 100%;
+  height: 9px;
+  border-radius: 6px;
+  background: var(--cor-linha);
+}
+
+.app-linha-destaque {
+  height: 36px;
+  border-radius: 10px;
+  background: var(--cor-amarela);
+}
+
+.app-linha-curta {
+  width: 60%;
+}
+
+.app-botao {
+  width: 100%;
+  height: 26px;
+  margin-top: 4px;
+  border-radius: 8px;
+  background: #161616;
+}
+
+
 
 @media (min-width: 681px) and (max-width: 1024px) {
   .capa {
@@ -1097,15 +1391,38 @@ h3 {
   .capa-texto b {
     font-size: 4.2rem;
   }
-  .capa-logo {
-    bottom: 16px;
-    left: 16px;
-    width: 56px;
-    height: 56px;
+  .capa-texto span {
+    font-size: 0.64rem;
   }
-  .capa-gato {
-    right: 44%;
-    height: 50%;
+  .capa-status {
+    margin-top: 10px;
+    font-size: 0.7rem;
+  }
+  .capa-urgencia {
+    bottom: 14px;
+    left: 14px;
+    padding: 7px 12px 7px 7px;
+    font-size: 0.78rem;
+  }
+  .capa-urgencia-icone {
+    width: 30px;
+    height: 30px;
+  }
+  .confianca {
+    gap: 12px 18px;
+    margin-top: 22px;
+    padding-top: 18px;
+  }
+  .confianca li {
+    font-size: 0.76rem;
+  }
+  .confianca b {
+    font-size: 0.82rem;
+  }
+  .confianca-icone {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
   }
   .atalhos {
     grid-template-columns: 1fr;
@@ -1115,7 +1432,7 @@ h3 {
     min-height: 236px;
   }
   .atalho-texto {
-    width: 62%;
+    width: 58%;
     padding: 20px 18px;
   }
   .atalho h3 {
@@ -1134,8 +1451,8 @@ h3 {
     font-size: 0.7rem;
   }
   .atalho-foto {
-    right: -6%;
-    height: 78%;
+    right: 0;
+    height: 70%;
     bottom: -3%;
   }
   .transporte {
@@ -1144,45 +1461,35 @@ h3 {
   .transporte h2 {
     font-size: 1.4rem;
   }
-  /* Etiquetas em 3 colunas iguais: nunca saem do quadro */
   .transporte-etiquetas {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    flex-wrap: wrap;
     gap: 6px;
   }
   .transporte-etiquetas li {
-    justify-content: center;
-    min-height: 38px;
-    padding: 7px 6px;
-    font-size: 0.72rem;
-    line-height: 1.15;
-    text-align: center;
-    white-space: normal;
+    padding: 6px 10px;
+    font-size: 0.74rem;
   }
-  .transporte-etiquetas .icone {
-    width: 13px;
-    height: 13px;
+  .transporte-carro {
+    margin-top: 8px;
+  }
+  /* no celular o card 24h fica só com o golden: o atalho de urgência ocupa o lugar do gato */
+  .capa-gato {
+    display: none;
   }
   .app-banner {
-    padding: 24px 20px;
+    grid-template-columns: 1fr;
+    padding: 26px 22px 0;
+  }
+  .app-texto {
+    padding-bottom: 6px;
   }
   .app-celular {
-    width: 76px;
-    height: 100px;
-    border-width: 4px;
-  }
-  .app-celular b {
-    font-size: 0.95rem;
+    justify-self: center;
+    width: 170px;
+    height: 150px;
   }
 }
 
-@media (max-width: 370px) {
-  .transporte-etiquetas li {
-    flex-direction: column;
-    gap: 3px;
-    font-size: 0.68rem;
-  }
-}
 
 
 /* ==========================================================================
@@ -1204,7 +1511,7 @@ h3 {
   position: relative;
   overflow: hidden;
   aspect-ratio: 4 / 3;
-  border-radius: 22px;
+  border-radius: 24px;
 }
 
 .pagina-foto img {
@@ -1217,23 +1524,98 @@ h3 {
 }
 
 .pagina-foto-petshop {
-  background: radial-gradient(ellipse at 50% 85%, #ffd75e, transparent 60%), #f2c14e;
+  background:
+    radial-gradient(circle at 55% 75%, #ffe27a 0, transparent 55%),
+    var(--cor-amarela);
 }
 
 .pagina-foto-petshop img {
-  height: 80%;
+  height: 84%;
   max-width: 80%;
-  filter: drop-shadow(0 14px 18px rgba(120, 80, 0, 0.3));
+  filter: drop-shadow(0 16px 20px rgba(120, 80, 0, 0.35));
 }
 
 .pagina-foto-hospital {
-  background: radial-gradient(ellipse at 50% 90%, #fff, transparent 65%), #ecebe6;
+  background:
+    radial-gradient(circle at 55% 80%, #59420a 0, transparent 60%),
+    #161616;
 }
 
 .pagina-foto-hospital img {
-  height: 94%;
+  height: 92%;
   max-width: 90%;
-  filter: drop-shadow(0 14px 18px rgba(120, 80, 0, 0.3));
+  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.5));
+}
+
+/* selos flutuantes sobre a foto do topo */
+.pagina-selo {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+  color: var(--cor-tinta);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.pagina-selo-topo {
+  top: 20px;
+  left: 20px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.pagina-selo-topo small {
+  color: #7a5a00;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pagina-selo-topo b {
+  font-family: var(--fonte-titulo);
+  font-size: 1.15rem;
+}
+
+.pagina-selo-status {
+  flex-direction: row;
+  align-items: center;
+  gap: 2px;
+  border: 1px solid #ffc62255;
+  background: rgba(22, 22, 22, 0.85);
+  color: #fff;
+}
+
+.pagina-selo-status .ponto {
+  background: #3ddc84;
+  box-shadow: 0 0 0 4px #3ddc8433;
+}
+
+.pagina-selo-base {
+  right: 20px;
+  bottom: 20px;
+}
+
+.pagina-selo-icone {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--cor-amarela);
+}
+
+.pagina-selo-icone .icone {
+  width: 17px;
+  height: 17px;
 }
 
 @media (max-width: 900px) {
@@ -1250,6 +1632,13 @@ h3 {
   .pagina-topo {
     gap: 18px;
     padding-block: 22px;
+  }
+  .pagina-selo-base {
+    display: none;
+  }
+  .pagina-selo-topo {
+    top: 14px;
+    left: 14px;
   }
 }
 
@@ -1269,35 +1658,64 @@ h3 {
   display: flex;
   flex: 0 0 calc((100% - 4 * 12px) / 5);
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 6px;
-  margin-top: 16px;
-  padding: 30px 16px 16px;
+  padding: 20px 18px 16px;
   border: 1px solid var(--cor-linha);
   border-radius: var(--raio);
   background: var(--cor-superficie);
-  text-align: center;
+  text-align: left;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
 }
 
-.plano:nth-child(odd) {
-  background: var(--cor-creme);
+.plano:hover {
+  border-color: var(--cor-amarela);
+  box-shadow: var(--sombra-hover);
+  transform: translateY(-3px);
 }
 
-.plano-numero {
-  position: absolute;
-  top: -16px;
-  left: 50%;
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border: 2px solid var(--cor-texto);
-  border-radius: 50%;
+.plano-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+/* escadinha de porte do pet */
+.plano-porte {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 18px;
+}
+
+.plano-porte i {
+  width: 5px;
+  border-radius: 2px;
+  background: var(--cor-linha);
+}
+
+.plano-porte i:nth-child(1) { height: 30%; }
+.plano-porte i:nth-child(2) { height: 45%; }
+.plano-porte i:nth-child(3) { height: 62%; }
+.plano-porte i:nth-child(4) { height: 80%; }
+.plano-porte i:nth-child(5) { height: 100%; }
+
+.plano-porte i.acesa {
   background: var(--cor-amarela);
-  font-size: 0.95rem;
-  font-weight: 800;
-  transform: translateX(-50%);
 }
+
+.plano-escolha {
+  margin-top: 2px;
+  color: var(--cor-suave);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
 
 .plano-nome {
   color: var(--cor-ouro);
@@ -1309,9 +1727,11 @@ h3 {
 
 .plano h3 {
   display: flex;
-  align-items: center;
-  min-height: 2.4em;
-  font-size: 0.92rem;
+  align-items: flex-end;
+  min-height: 2.5em;
+  margin-top: 6px;
+  font-size: 1.02rem;
+  line-height: 1.25;
 }
 
 .plano-preco {
@@ -1341,6 +1761,7 @@ h3 {
 
 .plano-botoes {
   display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 6px;
   width: 100%;
   margin-top: 6px;
@@ -1370,10 +1791,13 @@ h3 {
   }
   .plano {
     flex-basis: calc((100% - 10px) / 2);
-    padding: 26px 10px 12px;
+    padding: 16px 12px 12px;
   }
   .plano-preco {
     font-size: 1.45rem;
+  }
+  .plano-botoes {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -1572,12 +1996,17 @@ h3 {
   place-items: center;
   aspect-ratio: 1;
   border-bottom: 1px solid var(--cor-linha);
-  background: var(--cor-fundo);
+  background: radial-gradient(circle at 50% 55%, color-mix(in srgb, var(--cor-creme) 70%, var(--cor-superficie)) 0, var(--cor-superficie) 72%);
 }
 
 .produto-imagem svg {
-  width: 52%;
+  width: 46%;
   height: auto;
+  transition: transform 0.3s ease;
+}
+
+.produto:hover .produto-imagem svg {
+  transform: scale(1.06) rotate(-2deg);
 }
 
 .produto-imagem.tem-foto {
@@ -2615,26 +3044,10 @@ h3 {
 /* texto escuro em tudo que continua amarelo */
 [data-tema="escuro"] .menu a,
 [data-tema="escuro"] .botao.principal,
-[data-tema="escuro"] .transporte,
 [data-tema="escuro"] .produto-adicionar,
 [data-tema="escuro"] .carrinho-botao b,
-[data-tema="escuro"] .procedimento-icone,
-[data-tema="escuro"] .plano-numero,
-[data-tema="escuro"] .app-celular {
+[data-tema="escuro"] .procedimento-icone {
   color: var(--cor-tinta);
-}
-
-[data-tema="escuro"] .plano-numero {
-  border-color: var(--cor-tinta);
-}
-
-[data-tema="escuro"] .transporte .sobretitulo {
-  color: #5a4400;
-}
-
-[data-tema="escuro"] .transporte .botao.escuro {
-  background: var(--cor-tinta);
-  border-color: var(--cor-tinta);
 }
 
 [data-tema="escuro"] .botao.escuro {
@@ -2655,9 +3068,6 @@ h3 {
   background: linear-gradient(135deg, #2a2414, #3a3016);
 }
 
-[data-tema="escuro"] .pagina-foto-hospital {
-  background: radial-gradient(ellipse at 50% 90%, #3a3833, transparent 65%), #24231f;
-}
 
 [data-tema="escuro"] .carrossel-pontos button[aria-current="true"] {
   background: var(--cor-amarela);

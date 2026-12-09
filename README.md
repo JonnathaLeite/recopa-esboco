@@ -71,6 +71,13 @@ Links internos e arquivos são relativos (`../css/...` nas subpastas), então o 
 
 ## Modo escuro
 
-- `js/tema.js` (carregado no `<head>`, sem `defer`) escolhe o tema antes da página aparecer: primeiro a escolha salva pelo botão sol/lua, senão o modo do aparelho.
+- Um script curto embutido no `<head>` de cada página escolhe o tema antes da página aparecer (escolha salva pelo botão sol/lua, senão o modo do aparelho) e já pede o primeiro banner na versão certa. Ele é liberado na política de segurança (CSP) pela assinatura `sha256-…`: **se alterar uma letra do script, gere a assinatura nova** (`echo -n 'script' | openssl dgst -sha256 -binary | base64`) e troque nas 4 páginas.
 - As cores do escuro ficam no bloco "Modo escuro" do `css/style.css` (variáveis `--cor-*` redefinidas em `:root[data-tema="escuro"]`). Textos sobre amarelo usam `--cor-tinta`, que é sempre escura.
 - Banners: o campo `img_escuro` traz a versão escura. No Drive, basta um arquivo com o mesmo nome terminado em `-escuro` (ex.: `05-natal.webp` e `05-natal-escuro.webp`). Sem versão escura, o banner original aparece levemente escurecido.
+
+## Velocidade
+
+- Fontes (Poppins e Inter) ficam em `fontes/`, sem depender do Google Fonts; as duas principais são pré-carregadas.
+- Banners têm versão para celular (800×400) e os recortes dos pets têm versão menor (`-440.webp`), escolhida pelo navegador via `srcset`.
+- O espaço do carrossel é reservado antes de ele carregar, então a página não "pula".
+- `.htaccess` liga compressão e cache longo na hospedagem Apache. Como os arquivos CSS/JS levam `?v=` no endereço, troque esse número a cada atualização para o navegador buscar a versão nova.

@@ -10,6 +10,8 @@
  *
  * Modo escuro: se o banner tiver "img_escuro" (no Drive, um arquivo com o
  * mesmo nome terminado em "-escuro"), essa versão aparece no tema escuro.
+ * Celular: "img_celular" / "img_escuro_celular" (no Drive, "-celular" e
+ * "-escuro-celular"), no formato 800×400, aparecem em telas pequenas.
  * Sem ela, o banner original é escurecido de leve pelo CSS.
  *
  * Cor da faixa: a faixa atrás do carrossel assume a cor do banner da vez.
@@ -83,6 +85,15 @@
     return Recopa.temaEscuro() && b.img_escuro ? b.img_escuro : b.img;
   }
 
+  /** Versão para celular (formato 2:1) no tema atual, se existir. */
+  function imagemCelular(b) {
+    return Recopa.temaEscuro() && b.img_escuro_celular ? b.img_escuro_celular : b.img_celular;
+  }
+
+  /* No celular só usa o formato 2:1 se TODOS os banners tiverem essa versão;
+     senão mantém o formato largo para não cortar as laterais de nenhum. */
+  var CELULAR = "(max-width: 680px)";
+
   function prepararCores(banners) {
     var escuro = Recopa.temaEscuro();
     cores = banners.map(function (b) {
@@ -101,8 +112,12 @@
   /** Troca as imagens e a cor da faixa quando o visitante muda o tema. */
   function trocarTema() {
     if (!bannersAtuais) return;
-    trilho.querySelectorAll("img").forEach(function (img, i) {
+    trilho.querySelectorAll(".carrossel-slide").forEach(function (slide, i) {
+      if (slide.classList.contains("carrossel-inicial")) return; /* o CSS troca as duas versões */
       var b = bannersAtuais[i];
+      var img = slide.querySelector("img");
+      var fonte = slide.querySelector("source");
+      if (fonte) fonte.srcset = Recopa.caminho(imagemCelular(b));
       img.src = Recopa.caminho(imagemDoTema(b));
       img.classList.toggle("sem-versao-escura", !b.img_escuro);
     });
@@ -127,14 +142,31 @@
   function montar(banners, contatos) {
     bannersAtuais = banners;
     total = banners.length;
-    trilho.innerHTML = banners
+    var todosComCelular = banners.every(function (b) {
+      return b.img_celular;
+    });
+    raiz.classList.toggle("tem-celular", todosComCelular);
+    raiz.classList.add("montado");
+    /* o 1º banner já vem escrito no HTML (aparece antes do JS): se for o mesmo,
+       é reaproveitado, para a tela não trocar a imagem à toa */
+    var inicial = trilho.querySelector(".carrossel-inicial");
+    var raizBanner = document.documentElement.getAttribute("data-banner");
+    var reaproveitar =
+      inicial && raizBanner && todosComCelular && !banners[0].link && banners[0].img === raizBanner + ".webp";
+    if (inicial && !reaproveitar) inicial.remove();
+
+    var html = banners
       .map(function (b, i) {
         var link = resolverLink(b.link, contatos);
         var externo = /^https?:/i.test(link) && link.indexOf(location.host) < 0;
         var img =
+          "<picture>" +
+          (todosComCelular
+            ? '<source media="' + CELULAR + '" srcset="' + Recopa.esc(Recopa.caminho(imagemCelular(b))) + '" width="800" height="400">'
+            : "") +
           '<img src="' + Recopa.esc(Recopa.caminho(imagemDoTema(b))) + '" alt="' + Recopa.esc(b.alt) + '" width="1600" height="400"' +
           (b.img_escuro ? "" : ' class="sem-versao-escura"') +
-          (i ? ' loading="lazy"' : "") + ' draggable="false">';
+          (i ? ' loading="lazy"' : ' fetchpriority="high"') + ' draggable="false"></picture>';
         var conteudo = link
           ? '<a href="' + Recopa.esc(link) + '"' + (externo ? ' target="_blank" rel="noopener noreferrer"' : "") + ">" + img + "</a>"
           : img;
@@ -144,6 +176,20 @@
         );
       })
       .join("");
+    if (reaproveitar) {
+      inicial.setAttribute("role", "group");
+      inicial.setAttribute("aria-roledescription", "banner");
+      inicial.setAttribute("aria-label", "1 de " + total);
+      Array.prototype.forEach.call(inicial.querySelectorAll("img"), function (img) {
+        img.setAttribute("draggable", "false"); /* "loading=lazy" fica: a versão do outro tema não é baixada */
+      });
+      var temporario = document.createElement("div");
+      temporario.innerHTML = html;
+      temporario.removeChild(temporario.firstChild);
+      while (temporario.firstChild) trilho.appendChild(temporario.firstChild);
+    } else {
+      trilho.innerHTML = html;
+    }
 
     pontos.innerHTML = banners
       .map(function (_, i) {

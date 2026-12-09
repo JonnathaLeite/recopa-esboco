@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cyuwzDnM+Pz8R3GHxj9ECwO00BvzOsZyg4xMO5iik6I='; style-src 'self'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
     <link rel="canonical" href="https://www.recopapetshop.com.br/hospital/" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Hospital Veterinário 24 horas | Recopa</title>
@@ -15,16 +15,16 @@
     <meta property="og:image" content="img/logo-redondo.png" />
     <link rel="icon" href="../img/favicon.png" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" />
-    <link rel="stylesheet" href="../css/style.css?v=20261209d" />
+    <link rel="preload" href="../fontes/poppins-800.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fontes/inter-variavel.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../css/style.css?v=20261209f" />
 
-    <script src="../js/tema.js?v=20261209d"></script>
-    <script defer src="../js/config.js?v=20261209d"></script>
-    <script defer src="../js/dados-padrao.js?v=20261209d"></script>
-    <script defer src="../js/site.js?v=20261209d"></script>
-    <script defer src="../js/equipe.js?v=20261209d"></script>
+    <!-- tema claro/escuro antes da página aparecer (evita piscar branco) -->
+    <script>(function(){var t=null;try{t=localStorage.getItem("recopa:tema")}catch(e){}if(t!=="claro"&&t!=="escuro"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"escuro":"claro"}var d=document.documentElement;d.setAttribute("data-tema",t);var b=d.getAttribute("data-banner");if(b){var l=document.createElement("link");l.rel="preload";l.as="image";l.setAttribute("fetchpriority","high");l.href=b+(t==="escuro"?"-escuro":"")+(matchMedia("(max-width: 680px)").matches?"-celular":"")+".webp";document.head.appendChild(l)}})();</script>
+    <script defer src="../js/config.js?v=20261209f"></script>
+    <script defer src="../js/dados-padrao.js?v=20261209f"></script>
+    <script defer src="../js/site.js?v=20261209f"></script>
+    <script defer src="../js/equipe.js?v=20261209f"></script>
   </head>
 
   <body>
@@ -35,7 +35,7 @@
 
     <header class="container cabecalho">
       <a class="marca" href="../">
-        <img class="marca-logo" src="../img/logo-redondo.png" width="52" height="52" alt="Recopa" />
+        <img class="marca-logo" src="../img/logo-redondo.webp" width="52" height="52" alt="Recopa" />
         <span><strong>Recopa</strong><small>Petshop e Hospital Veterinário</small></span>
       </a>
       <nav class="menu" aria-label="Menu principal">
@@ -66,13 +66,15 @@
           <h1>Hospital veterinário 24h</h1>
           <p class="intro">Atendimento veterinário todos os dias, a qualquer hora, na Rua Horácio Spadare, 263, Vila Jotão, Ji-Paraná.</p>
           <div class="acoes">
-            <a class="botao principal" data-wa="hospital" data-msg="Olá! Gostaria de agendar uma consulta veterinária." href="https://wa.me/556993272099" target="_blank" rel="noopener noreferrer">Agendar consulta</a>
-            <a class="botao urgente" data-wa="hospital" data-msg="Olá! Preciso de atendimento veterinário de urgência." href="https://wa.me/556993272099" target="_blank" rel="noopener noreferrer">Urgência ou emergência</a>
+            <a class="botao principal" data-wa="hospital" data-msg="Olá! Gostaria de agendar uma consulta veterinária." href="https://wa.me/5569993272099" target="_blank" rel="noopener noreferrer">Agendar consulta</a>
+            <a class="botao urgente" data-wa="hospital" data-msg="Olá! Preciso de atendimento veterinário de urgência." href="https://wa.me/5569993272099" target="_blank" rel="noopener noreferrer">Urgência ou emergência</a>
             <a class="botao contorno" href="#localizacao">Como chegar</a>
           </div>
         </div>
         <div class="pagina-foto pagina-foto-hospital">
-          <img src="../img/cao-preto-recorte.webp" width="613" height="820" alt="Cachorro preto sorrindo" />
+          <img src="../img/cao-preto-recorte.webp" srcset="../img/cao-preto-recorte-440.webp 329w, ../img/cao-preto-recorte.webp 613w" sizes="(max-width: 680px) 160px, 300px" width="613" height="820" alt="Cachorro preto sorrindo" />
+          <p class="pagina-selo pagina-selo-topo pagina-selo-status"><span class="ponto"></span>Aberto agora · 24h</p>
+          <p class="pagina-selo pagina-selo-base"><span class="pagina-selo-icone"><svg class="icone" aria-hidden="true"><use href="../img/icones.svg#estetoscopio"></use></svg></span>Consultas, exames<br />e internação</p>
         </div>
       </section>
       <hr class="container divisor" />
@@ -86,37 +88,37 @@
             <div class="procedimento-icone"><svg class="icone" aria-hidden="true"><use href="../img/icones.svg#estetoscopio"></use></svg></div>
             <h3>Consultas e internação</h3>
             <div class="etiquetas"><span>Consulta clínica</span><span>Acompanhamento</span><span>Internação 24h</span></div>
-            <a class="procedimento-link" data-wa="hospital" data-msg="Olá! Gostaria de informações sobre consultas e internação." href="https://wa.me/556993272099" target="_blank" rel="noopener noreferrer">Consultar pelo WhatsApp <span aria-hidden="true">→</span></a>
+            <a class="procedimento-link" data-wa="hospital" data-msg="Olá! Gostaria de informações sobre consultas e internação." href="https://wa.me/5569993272099" target="_blank" rel="noopener noreferrer">Consultar pelo WhatsApp <span aria-hidden="true">→</span></a>
           </article>
           <article class="procedimento">
             <div class="procedimento-icone"><svg class="icone" aria-hidden="true"><use href="../img/icones.svg#bisturi"></use></svg></div>
             <h3>Cirurgias e anestesia</h3>
             <div class="etiquetas"><span>Cirurgias veterinárias</span><span>Avaliação anestésica</span></div>
-            <a class="procedimento-link" data-wa="hospital" data-msg="Olá! Gostaria de informações sobre cirurgias e anestesia." href="https://wa.me/556993272099" target="_blank" rel="noopener noreferrer">Consultar pelo WhatsApp <span aria-hidden="true">→</span></a>
+            <a class="procedimento-link" data-wa="hospital" data-msg="Olá! Gostaria de informações sobre cirurgias e anestesia." href="https://wa.me/5569993272099" target="_blank" rel="noopener noreferrer">Consultar pelo WhatsApp <span aria-hidden="true">→</span></a>
           </article>
           <article class="procedimento">
             <div class="procedimento-icone"><svg class="icone" aria-hidden="true"><use href="../img/icones.svg#estrela"></use></svg></div>
             <h3>Especialidades</h3>
             <div class="etiquetas"><span>Dermatologia</span><span>Cardiologia</span><span>Ortopedia</span><span>Oftalmologia</span><span>Oncologia</span><span>Nefrologia</span><span>Neurologia</span></div>
-            <a class="procedimento-link" data-wa="hospital" data-msg="Olá! Gostaria de informações sobre especialidades." href="https://wa.me/556993272099" target="_blank" rel="noopener noreferrer">Consultar pelo WhatsApp <span aria-hidden="true">→</span></a>
+            <a class="procedimento-link" data-wa="hospital" data-msg="Olá! Gostaria de informações sobre especialidades." href="https://wa.me/5569993272099" target="_blank" rel="noopener noreferrer">Consultar pelo WhatsApp <span aria-hidden="true">→</span></a>
           </article>
           <article class="procedimento">
             <div class="procedimento-icone"><svg class="icone" aria-hidden="true"><use href="../img/icones.svg#frasco"></use></svg></div>
             <h3>Exames laboratoriais</h3>
             <div class="etiquetas"><span>Hemograma</span><span>Bioquímica</span><span>Citologia</span><span>Análises clínicas</span><span>Histopatologia</span></div>
-            <a class="procedimento-link" data-wa="hospital" data-msg="Olá! Gostaria de informações sobre exames laboratoriais." href="https://wa.me/556993272099" target="_blank" rel="noopener noreferrer">Consultar pelo WhatsApp <span aria-hidden="true">→</span></a>
+            <a class="procedimento-link" data-wa="hospital" data-msg="Olá! Gostaria de informações sobre exames laboratoriais." href="https://wa.me/5569993272099" target="_blank" rel="noopener noreferrer">Consultar pelo WhatsApp <span aria-hidden="true">→</span></a>
           </article>
           <article class="procedimento">
             <div class="procedimento-icone"><svg class="icone" aria-hidden="true"><use href="../img/icones.svg#pulso"></use></svg></div>
             <h3>Imagem e cardiologia</h3>
             <div class="etiquetas"><span>Raio-X</span><span>Ultrassonografia</span><span>Ecocardiograma</span><span>Eletrocardiograma</span></div>
-            <a class="procedimento-link" data-wa="hospital" data-msg="Olá! Gostaria de informações sobre exames de imagem e cardiologia." href="https://wa.me/556993272099" target="_blank" rel="noopener noreferrer">Consultar pelo WhatsApp <span aria-hidden="true">→</span></a>
+            <a class="procedimento-link" data-wa="hospital" data-msg="Olá! Gostaria de informações sobre exames de imagem e cardiologia." href="https://wa.me/5569993272099" target="_blank" rel="noopener noreferrer">Consultar pelo WhatsApp <span aria-hidden="true">→</span></a>
           </article>
           <article class="procedimento">
             <div class="procedimento-icone"><svg class="icone" aria-hidden="true"><use href="../img/icones.svg#lupa"></use></svg></div>
             <h3>Outros diagnósticos</h3>
             <div class="etiquetas"><span>Endoscopia</span><span>Colonoscopia</span><span>Video-otoscopia</span><span>Fundoscopia oftálmica</span></div>
-            <a class="procedimento-link" data-wa="hospital" data-msg="Olá! Gostaria de informações sobre outros exames diagnósticos." href="https://wa.me/556993272099" target="_blank" rel="noopener noreferrer">Consultar pelo WhatsApp <span aria-hidden="true">→</span></a>
+            <a class="procedimento-link" data-wa="hospital" data-msg="Olá! Gostaria de informações sobre outros exames diagnósticos." href="https://wa.me/5569993272099" target="_blank" rel="noopener noreferrer">Consultar pelo WhatsApp <span aria-hidden="true">→</span></a>
           </article>
         </div>
       </section>
@@ -154,7 +156,7 @@
               <a class="botao contorno" href="https://www.waze.com/ul?ll=-10.887957%2C-61.9301413&amp;navigate=yes&amp;zoom=17" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
                 <svg class="icone" aria-hidden="true"><use href="../img/icones.svg#rota"></use></svg>Abrir no Waze
               </a>
-              <a class="botao urgente" data-wa="hospital" data-msg="Olá! Preciso de atendimento veterinário de urgência." href="https://wa.me/556993272099" target="_blank" rel="noopener noreferrer">
+              <a class="botao urgente" data-wa="hospital" data-msg="Olá! Preciso de atendimento veterinário de urgência." href="https://wa.me/5569993272099" target="_blank" rel="noopener noreferrer">
                 <svg class="icone" aria-hidden="true"><use href="../img/icones.svg#whatsapp"></use></svg>WhatsApp do plantão
               </a>
             </div>
@@ -179,7 +181,7 @@
       <div class="container">
         <div class="rodape-grade">
           <div class="rodape-marca">
-            <a href="../"><img src="../img/logo-redondo.png" width="64" height="64" alt="Recopa" loading="lazy" /></a>
+            <a href="../"><img src="../img/logo-redondo.webp" width="64" height="64" alt="Recopa" loading="lazy" /></a>
             <p>Pet shop, banho e tosa e hospital veterinário 24 horas em Ji-Paraná, RO.</p>
             <div class="rodape-redes">
               <a data-rede="instagram" href="https://www.instagram.com/recopapetshop/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="icone" aria-hidden="true"><use href="../img/icones.svg#instagram"></use></svg></a>

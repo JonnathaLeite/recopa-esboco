@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-banner="img/banners/01-marca">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cyuwzDnM+Pz8R3GHxj9ECwO00BvzOsZyg4xMO5iik6I='; style-src 'self'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
     <link rel="canonical" href="https://www.recopapetshop.com.br/" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Petshop e Hospital Veterinário 24h | Recopa</title>
@@ -15,16 +15,16 @@
     <meta property="og:image" content="img/logo-redondo.png" />
     <link rel="icon" href="img/favicon.png" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" />
-    <link rel="stylesheet" href="css/style.css?v=20261209d" />
+    <link rel="preload" href="fontes/poppins-800.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fontes/inter-variavel.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/style.css?v=20261209f" />
 
-    <script src="js/tema.js?v=20261209d"></script>
-    <script defer src="js/config.js?v=20261209d"></script>
-    <script defer src="js/dados-padrao.js?v=20261209d"></script>
-    <script defer src="js/site.js?v=20261209d"></script>
-    <script defer src="js/banners.js?v=20261209d"></script>
+    <!-- tema claro/escuro antes da página aparecer (evita piscar branco) -->
+    <script>(function(){var t=null;try{t=localStorage.getItem("recopa:tema")}catch(e){}if(t!=="claro"&&t!=="escuro"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"escuro":"claro"}var d=document.documentElement;d.setAttribute("data-tema",t);var b=d.getAttribute("data-banner");if(b){var l=document.createElement("link");l.rel="preload";l.as="image";l.setAttribute("fetchpriority","high");l.href=b+(t==="escuro"?"-escuro":"")+(matchMedia("(max-width: 680px)").matches?"-celular":"")+".webp";document.head.appendChild(l)}})();</script>
+    <script defer src="js/config.js?v=20261209f"></script>
+    <script defer src="js/dados-padrao.js?v=20261209f"></script>
+    <script defer src="js/site.js?v=20261209f"></script>
+    <script defer src="js/banners.js?v=20261209f"></script>
   </head>
 
   <body>
@@ -35,7 +35,7 @@
 
     <header class="container cabecalho">
       <a class="marca" href="./">
-        <img class="marca-logo" src="img/logo-redondo.png" width="52" height="52" alt="Recopa" />
+        <img class="marca-logo" src="img/logo-redondo.webp" width="52" height="52" alt="Recopa" />
         <span><strong>Recopa</strong><small>Petshop e Hospital Veterinário</small></span>
       </a>
       <nav class="menu" aria-label="Menu principal">
@@ -64,7 +64,12 @@
       <section class="topo-banners" id="topo-banners">
         <div class="container">
           <section class="carrossel" id="banners" aria-roledescription="carrossel" aria-label="Destaques da Recopa" tabindex="-1">
-            <div class="carrossel-janela"><div class="carrossel-trilho"></div></div>
+            <div class="carrossel-janela">
+              <div class="carrossel-trilho">
+                <!-- 1º banner já na página para aparecer na hora; o js/banners.js assume depois -->
+                <div class="carrossel-slide carrossel-inicial"><picture class="so-claro"><source media="(max-width: 680px)" srcset="img/banners/01-marca-celular.webp" width="800" height="400" /><img src="img/banners/01-marca.webp" width="1600" height="400" alt="Recopa – Pet shop, banho e tosa e hospital veterinário 24 horas" loading="lazy" /></picture><picture class="so-escuro"><source media="(max-width: 680px)" srcset="img/banners/01-marca-escuro-celular.webp" width="800" height="400" /><img src="img/banners/01-marca-escuro.webp" width="1600" height="400" alt="Recopa – Pet shop, banho e tosa e hospital veterinário 24 horas" loading="lazy" /></picture></div>
+              </div>
+            </div>
             <button class="carrossel-seta carrossel-anterior" type="button" aria-label="Banner anterior">‹</button>
             <button class="carrossel-seta carrossel-proximo" type="button" aria-label="Próximo banner">›</button>
             <div class="carrossel-pontos"></div>
@@ -82,15 +87,36 @@
             <a class="botao principal" href="hospital/">Hospital 24 horas</a>
             <a class="botao contorno" href="petshop/">Conheça o petshop</a>
           </div>
+          <ul class="confianca">
+            <li>
+              <span class="confianca-icone"><svg class="icone" aria-hidden="true"><use href="img/icones.svg#relogio"></use></svg></span>
+              <span><b>Plantão 24h</b>todos os dias</span>
+            </li>
+            <li>
+              <span class="confianca-icone"><svg class="icone" aria-hidden="true"><use href="img/icones.svg#local"></use></svg></span>
+              <span><b>2 unidades</b>em Ji-Paraná</span>
+            </li>
+            <li>
+              <span class="confianca-icone"><svg class="icone" aria-hidden="true"><use href="img/icones.svg#floco"></use></svg></span>
+              <span><b>Transporte pet</b>climatizado</span>
+            </li>
+          </ul>
         </div>
 
-        <div class="capa" role="img" aria-label="Plantão veterinário 24 horas">
-          <div class="capa-orbita"></div>
-          <div class="capa-orbita capa-orbita-interna"></div>
-          <div class="capa-texto"><span>Plantão veterinário</span><b>24<small>h</small></b></div>
-          <img class="capa-logo" src="img/logo-redondo.png" width="72" height="72" alt="" />
-          <img class="capa-pet capa-gato" src="img/gato-recorte.webp" width="640" height="796" alt="" />
-          <img class="capa-pet" src="img/golden-recorte.webp" width="439" height="816" alt="" />
+        <div class="capa">
+          <div class="capa-orbita" aria-hidden="true"></div>
+          <div class="capa-orbita capa-orbita-interna" aria-hidden="true"></div>
+          <div class="capa-texto">
+            <span>Plantão veterinário</span>
+            <b>24<small>h</small></b>
+            <p class="capa-status"><span class="ponto"></span>Aberto agora</p>
+          </div>
+          <img class="capa-pet capa-gato" src="img/gato-recorte.webp" srcset="img/gato-recorte-440.webp 354w, img/gato-recorte.webp 640w" sizes="(max-width: 680px) 160px, 300px" width="640" height="796" alt="" />
+          <img class="capa-pet" src="img/golden-recorte.webp" srcset="img/golden-recorte-440.webp 237w, img/golden-recorte.webp 439w" sizes="(max-width: 680px) 160px, 300px" width="439" height="816" alt="" />
+          <a class="capa-urgencia" data-wa="hospital" data-msg="Olá! Preciso de atendimento veterinário de urgência." href="https://wa.me/5569993272099" target="_blank" rel="noopener noreferrer">
+            <span class="capa-urgencia-icone"><svg class="icone" aria-hidden="true"><use href="img/icones.svg#whatsapp"></use></svg></span>
+            <span><small>Urgência?</small>Fale com o plantão</span>
+          </a>
         </div>
       </section>
 
@@ -109,7 +135,7 @@
               </ul>
               <span class="atalho-botao">Ver o Petshop <span aria-hidden="true">→</span></span>
             </div>
-            <img class="atalho-foto" src="img/gato-recorte.webp" width="640" height="796" alt="" loading="lazy" />
+            <img class="atalho-foto" src="img/gato-recorte.webp" srcset="img/gato-recorte-440.webp 354w, img/gato-recorte.webp 640w" sizes="(max-width: 680px) 160px, 300px" width="640" height="796" alt="" loading="lazy" />
           </a>
           <a class="atalho atalho-hospital" href="hospital/">
             <div class="atalho-texto">
@@ -122,7 +148,7 @@
               </ul>
               <span class="atalho-botao">Ver o Hospital <span aria-hidden="true">→</span></span>
             </div>
-            <img class="atalho-foto" src="img/cao-preto-recorte.webp" width="613" height="820" alt="" loading="lazy" />
+            <img class="atalho-foto" src="img/cao-preto-recorte.webp" srcset="img/cao-preto-recorte-440.webp 329w, img/cao-preto-recorte.webp 613w" sizes="(max-width: 680px) 160px, 300px" width="613" height="820" alt="" loading="lazy" />
           </a>
         </div>
       </section>
@@ -132,8 +158,7 @@
         <div class="transporte-texto">
           <p class="sobretitulo">Transporte pet</p>
           <h2>Seu pet viaja com conforto.</h2>
-          <p>Cabine climatizada para deixar o trajeto mais tranquilo e confortável para o seu animal.</p>
-          <p>E como o carro é 100% elétrico, cada viagem acontece sem emissão de poluentes. Cuidar do seu pet também é cuidar do planeta.</p>
+          <p>Buscamos e levamos o seu pet em um carro climatizado e 100% elétrico: viagem mais tranquila para ele e sem emissão de poluentes para a cidade.</p>
           <ul class="transporte-etiquetas">
             <li><svg class="icone" aria-hidden="true"><use href="img/icones.svg#floco"></use></svg>Climatizado</li>
             <li><svg class="icone" aria-hidden="true"><use href="img/icones.svg#folha"></use></svg>Zero emissão</li>
@@ -149,12 +174,26 @@
       <!-- ===================== APLICATIVO ===================== -->
       <section class="container secao" id="app">
         <div class="app-banner">
-          <div>
+          <div class="app-texto">
             <p class="sobretitulo">Em breve</p>
             <h2>Aplicativo Recopa</h2>
-            <p>O acesso ao aplicativo ficará disponível aqui após o lançamento.</p>
+            <p>Agende banho e tosa, acompanhe o seu pet e faça pedidos da loja direto pelo celular.</p>
+            <ul class="app-lojas">
+              <li><b>iPhone</b><small>em breve</small></li>
+              <li><b>Android</b><small>em breve</small></li>
+            </ul>
           </div>
-          <div class="app-celular" aria-hidden="true"><span></span><b>recopa.</b></div>
+          <div class="app-celular" aria-hidden="true">
+            <div class="app-tela">
+              <span class="app-notch"></span>
+              <img src="img/logo-redondo.webp" width="56" height="56" alt="" loading="lazy" />
+              <b>Olá! 👋</b>
+              <span class="app-linha app-linha-destaque"></span>
+              <span class="app-linha"></span>
+              <span class="app-linha app-linha-curta"></span>
+              <span class="app-botao"></span>
+            </div>
+          </div>
         </div>
       </section>
     </main>
@@ -164,7 +203,7 @@
       <div class="container">
         <div class="rodape-grade">
           <div class="rodape-marca">
-            <a href="./"><img src="img/logo-redondo.png" width="64" height="64" alt="Recopa" loading="lazy" /></a>
+            <a href="./"><img src="img/logo-redondo.webp" width="64" height="64" alt="Recopa" loading="lazy" /></a>
             <p>Pet shop, banho e tosa e hospital veterinário 24 horas em Ji-Paraná, RO.</p>
             <div class="rodape-redes">
               <a data-rede="instagram" href="https://www.instagram.com/recopapetshop/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="icone" aria-hidden="true"><use href="img/icones.svg#instagram"></use></svg></a>

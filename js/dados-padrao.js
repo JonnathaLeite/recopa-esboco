@@ -12,7 +12,7 @@ window.RECOPA_PADRAO = {
   contatos: {
     whatsapp_loja1: "69992734320",
     whatsapp_loja2: "69993899461",
-    whatsapp_hospital: "6993272099", // CONFERIR: parece faltar o 9 (69 99327-2099?)
+    whatsapp_hospital: "69993272099", // conferido na fachada: (69) 99327-2099
     email_petshop: "recopapet@hotmail.com",
     email_hospital: "hospitalrecopa@gmail.com",
     instagram: "https://www.instagram.com/recopapetshop/",
@@ -21,10 +21,14 @@ window.RECOPA_PADRAO = {
 
   /* Carrossel da página inicial (1600 x 400 px) */
   banners: [
-    { img: "img/banners/01-marca.webp", img_escuro: "img/banners/01-marca-escuro.webp", link: "", alt: "Recopa – Pet shop, banho e tosa e hospital veterinário 24 horas" },
-    { img: "img/banners/02-banho-ilimitado.webp", img_escuro: "img/banners/02-banho-ilimitado.webp", link: "petshop/#banho", alt: "Banho ilimitado – planos a partir de R$ 139,90" },
-    { img: "img/banners/03-hospital-24h.webp", link: "hospital/", alt: "Hospital veterinário 24 horas – plantão todos os dias" },
-    { img: "img/banners/04-transporte-pet.webp", img_escuro: "img/banners/04-transporte-pet-escuro.webp", link: "#transporte", alt: "Transporte pet em carro elétrico e climatizado" },
+    { img: "img/banners/01-marca.webp", img_escuro: "img/banners/01-marca-escuro.webp",
+      img_celular: "img/banners/01-marca-celular.webp", img_escuro_celular: "img/banners/01-marca-escuro-celular.webp", cor: "#ffc622", cor_escuro: "#2a2210", link: "", alt: "Recopa – Pet shop, banho e tosa e hospital veterinário 24 horas" },
+    { img: "img/banners/02-banho-ilimitado.webp", img_escuro: "img/banners/02-banho-ilimitado-escuro.webp",
+      img_celular: "img/banners/02-banho-ilimitado-celular.webp", img_escuro_celular: "img/banners/02-banho-ilimitado-escuro-celular.webp", cor: "#2b2416", cor_escuro: "#2a2210", link: "petshop/#banho", alt: "Banho ilimitado – planos a partir de R$ 139,90" },
+    { img: "img/banners/03-hospital-24h.webp", img_escuro: "img/banners/03-hospital-24h-escuro.webp",
+      img_celular: "img/banners/03-hospital-24h-celular.webp", img_escuro_celular: "img/banners/03-hospital-24h-escuro-celular.webp", cor: "#ffc622", cor_escuro: "#2a2210", link: "hospital/", alt: "Hospital veterinário 24 horas – plantão todos os dias" },
+    { img: "img/banners/04-transporte-pet.webp", img_escuro: "img/banners/04-transporte-pet-escuro.webp",
+      img_celular: "img/banners/04-transporte-pet-celular.webp", img_escuro_celular: "img/banners/04-transporte-pet-escuro-celular.webp", cor: "#ffd447", cor_escuro: "#2a2210", link: "#transporte", alt: "Transporte pet em carro elétrico e climatizado" },
   ],
 
   /* Planos de banho ilimitado (valores enviados pela Recopa) */

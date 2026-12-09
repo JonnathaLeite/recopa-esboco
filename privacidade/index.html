@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cyuwzDnM+Pz8R3GHxj9ECwO00BvzOsZyg4xMO5iik6I='; style-src 'self'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
     <link rel="canonical" href="https://www.recopapetshop.com.br/privacidade/" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Política de Privacidade | Recopa</title>
@@ -15,15 +15,15 @@
     <meta property="og:image" content="img/logo-redondo.png" />
     <link rel="icon" href="../img/favicon.png" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" />
-    <link rel="stylesheet" href="../css/style.css?v=20261209d" />
+    <link rel="preload" href="../fontes/poppins-800.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fontes/inter-variavel.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../css/style.css?v=20261209f" />
 
-    <script src="../js/tema.js?v=20261209d"></script>
-    <script defer src="../js/config.js?v=20261209d"></script>
-    <script defer src="../js/dados-padrao.js?v=20261209d"></script>
-    <script defer src="../js/site.js?v=20261209d"></script>
+    <!-- tema claro/escuro antes da página aparecer (evita piscar branco) -->
+    <script>(function(){var t=null;try{t=localStorage.getItem("recopa:tema")}catch(e){}if(t!=="claro"&&t!=="escuro"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"escuro":"claro"}var d=document.documentElement;d.setAttribute("data-tema",t);var b=d.getAttribute("data-banner");if(b){var l=document.createElement("link");l.rel="preload";l.as="image";l.setAttribute("fetchpriority","high");l.href=b+(t==="escuro"?"-escuro":"")+(matchMedia("(max-width: 680px)").matches?"-celular":"")+".webp";document.head.appendChild(l)}})();</script>
+    <script defer src="../js/config.js?v=20261209f"></script>
+    <script defer src="../js/dados-padrao.js?v=20261209f"></script>
+    <script defer src="../js/site.js?v=20261209f"></script>
   </head>
 
   <body>
@@ -34,7 +34,7 @@
 
     <header class="container cabecalho">
       <a class="marca" href="../">
-        <img class="marca-logo" src="../img/logo-redondo.png" width="52" height="52" alt="Recopa" />
+        <img class="marca-logo" src="../img/logo-redondo.webp" width="52" height="52" alt="Recopa" />
         <span><strong>Recopa</strong><small>Petshop e Hospital Veterinário</small></span>
       </a>
       <nav class="menu" aria-label="Menu principal">
@@ -84,7 +84,7 @@
         <section>
           <h2>4. Links para serviços de terceiros</h2>
           <p>Para sua comodidade, o site contém links que redirecionam para plataformas externas, como WhatsApp, Google Maps, Waze, Instagram e Facebook. Ao clicar nesses links, você sairá do nosso site e passará a estar sujeito às Políticas de Privacidade e Termos de Uso de cada respectiva plataforma.</p>
-          <p>A página Hospital 24h também exibe um mapa incorporado do Google Maps, e as fontes de texto do site são carregadas do Google Fonts. Nesses dois casos, o Google pode registrar dados técnicos de acesso, como endereço IP e tipo de navegador, e, no caso do mapa, utilizar cookies próprios, conforme a <a href="https://policies.google.com/privacy?hl=pt-BR" target="_blank" rel="noopener noreferrer">política de privacidade do Google</a>.</p>
+          <p>A página Hospital 24h também exibe um mapa incorporado do Google Maps. Ao carregar esse mapa, o Google pode registrar dados técnicos de acesso, como endereço IP e tipo de navegador, e utilizar cookies próprios, conforme a <a href="https://policies.google.com/privacy?hl=pt-BR" target="_blank" rel="noopener noreferrer">política de privacidade do Google</a>.</p>
         </section>
 
         <section>
@@ -109,7 +109,7 @@
       <div class="container">
         <div class="rodape-grade">
           <div class="rodape-marca">
-            <a href="../"><img src="../img/logo-redondo.png" width="64" height="64" alt="Recopa" loading="lazy" /></a>
+            <a href="../"><img src="../img/logo-redondo.webp" width="64" height="64" alt="Recopa" loading="lazy" /></a>
             <p>Pet shop, banho e tosa e hospital veterinário 24 horas em Ji-Paraná, RO.</p>
             <div class="rodape-redes">
               <a data-rede="instagram" href="https://www.instagram.com/recopapetshop/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="icone" aria-hidden="true"><use href="../img/icones.svg#instagram"></use></svg></a>
