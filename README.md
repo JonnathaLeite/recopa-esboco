@@ -71,7 +71,7 @@ Links internos e arquivos são relativos (`../css/...` nas subpastas), então o 
 
 ## Modo escuro
 
-- Um script curto embutido no `<head>` de cada página escolhe o tema antes da página aparecer (escolha salva pelo botão sol/lua, senão o modo do aparelho) e já pede o primeiro banner na versão certa. Ele é liberado na política de segurança (CSP) pela assinatura `sha256-…`: **se alterar uma letra do script, gere a assinatura nova** (`echo -n 'script' | openssl dgst -sha256 -binary | base64`) e troque nas 4 páginas.
+- Um script curto embutido no `<head>` de cada página escolhe o tema antes da página aparecer (escolha salva pelo botão sol/lua; sem escolha, pelo horário: escuro das 18h às 6h, conferido a cada minuto pelo js/site.js) e já pede o primeiro banner na versão certa. Ele é liberado na política de segurança (CSP) pela assinatura `sha256-…`: **se alterar uma letra do script, gere a assinatura nova** (`echo -n 'script' | openssl dgst -sha256 -binary | base64`) e troque nas 4 páginas.
 - As cores do escuro ficam no bloco "Modo escuro" do `css/style.css` (variáveis `--cor-*` redefinidas em `:root[data-tema="escuro"]`). Textos sobre amarelo usam `--cor-tinta`, que é sempre escura.
 - Banners: o campo `img_escuro` traz a versão escura. No Drive, basta um arquivo com o mesmo nome terminado em `-escuro` (ex.: `05-natal.webp` e `05-natal-escuro.webp`). Sem versão escura, o banner original aparece levemente escurecido.
 

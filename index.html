@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cyuwzDnM+Pz8R3GHxj9ECwO00BvzOsZyg4xMO5iik6I='; style-src 'self'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-fwCzNQwI6QWhg03taKi31R2jZnPd9S6pWtN2NIg3ROQ='; style-src 'self'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://www.google.com https://maps.google.com https://www.google.com.br https://maps.google.com.br; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
     <link rel="canonical" href="https://www.recopapetshop.com.br/" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Petshop e Hospital Veterinário 24h | Recopa</title>
@@ -17,14 +17,14 @@
 
     <link rel="preload" href="fontes/poppins-800.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fontes/inter-variavel.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="css/style.css?v=20261209j" />
+    <link rel="stylesheet" href="css/style.css?v=20261209k" />
 
-    <!-- tema claro/escuro antes da página aparecer (evita piscar branco) -->
-    <script>(function(){var t=null;try{t=localStorage.getItem("recopa:tema")}catch(e){}if(t!=="claro"&&t!=="escuro"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"escuro":"claro"}var d=document.documentElement;d.setAttribute("data-tema",t);var b=d.getAttribute("data-banner");if(b){var l=document.createElement("link");l.rel="preload";l.as="image";l.setAttribute("fetchpriority","high");l.href=b+(t==="escuro"?"-escuro":"")+(matchMedia("(max-width: 680px)").matches?"-celular":"")+".webp";document.head.appendChild(l)}})();</script>
-    <script defer src="js/config.js?v=20261209j"></script>
-    <script defer src="js/dados-padrao.js?v=20261209j"></script>
-    <script defer src="js/site.js?v=20261209j"></script>
-    <script defer src="js/banners.js?v=20261209j"></script>
+    <!-- tema antes da página aparecer: escolha salva ou, sem escolha, pelo horário (escuro das 18h às 6h) -->
+    <script>(function(){var t=null;try{t=localStorage.getItem("recopa:tema")}catch(e){}if(t!=="claro"&&t!=="escuro"){var h=new Date().getHours();t=h>=18||h<6?"escuro":"claro"}var d=document.documentElement;d.setAttribute("data-tema",t);var b=d.getAttribute("data-banner");if(b){var l=document.createElement("link");l.rel="preload";l.as="image";l.setAttribute("fetchpriority","high");l.href=b+(t==="escuro"?"-escuro":"")+(matchMedia("(max-width: 680px)").matches?"-celular":"")+".webp";document.head.appendChild(l)}})();</script>
+    <script defer src="js/config.js?v=20261209k"></script>
+    <script defer src="js/dados-padrao.js?v=20261209k"></script>
+    <script defer src="js/site.js?v=20261209k"></script>
+    <script defer src="js/banners.js?v=20261209k"></script>
   </head>
 
   <body>

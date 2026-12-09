@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cyuwzDnM+Pz8R3GHxj9ECwO00BvzOsZyg4xMO5iik6I='; style-src 'self'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-fwCzNQwI6QWhg03taKi31R2jZnPd9S6pWtN2NIg3ROQ='; style-src 'self'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://www.google.com https://maps.google.com https://www.google.com.br https://maps.google.com.br; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
     <link rel="canonical" href="https://www.recopapetshop.com.br/hospital/" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Hospital Veterinário 24 horas | Recopa</title>
@@ -17,14 +17,14 @@
 
     <link rel="preload" href="../fontes/poppins-800.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="../fontes/inter-variavel.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="../css/style.css?v=20261209j" />
+    <link rel="stylesheet" href="../css/style.css?v=20261209k" />
 
-    <!-- tema claro/escuro antes da página aparecer (evita piscar branco) -->
-    <script>(function(){var t=null;try{t=localStorage.getItem("recopa:tema")}catch(e){}if(t!=="claro"&&t!=="escuro"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"escuro":"claro"}var d=document.documentElement;d.setAttribute("data-tema",t);var b=d.getAttribute("data-banner");if(b){var l=document.createElement("link");l.rel="preload";l.as="image";l.setAttribute("fetchpriority","high");l.href=b+(t==="escuro"?"-escuro":"")+(matchMedia("(max-width: 680px)").matches?"-celular":"")+".webp";document.head.appendChild(l)}})();</script>
-    <script defer src="../js/config.js?v=20261209j"></script>
-    <script defer src="../js/dados-padrao.js?v=20261209j"></script>
-    <script defer src="../js/site.js?v=20261209j"></script>
-    <script defer src="../js/equipe.js?v=20261209j"></script>
+    <!-- tema antes da página aparecer: escolha salva ou, sem escolha, pelo horário (escuro das 18h às 6h) -->
+    <script>(function(){var t=null;try{t=localStorage.getItem("recopa:tema")}catch(e){}if(t!=="claro"&&t!=="escuro"){var h=new Date().getHours();t=h>=18||h<6?"escuro":"claro"}var d=document.documentElement;d.setAttribute("data-tema",t);var b=d.getAttribute("data-banner");if(b){var l=document.createElement("link");l.rel="preload";l.as="image";l.setAttribute("fetchpriority","high");l.href=b+(t==="escuro"?"-escuro":"")+(matchMedia("(max-width: 680px)").matches?"-celular":"")+".webp";document.head.appendChild(l)}})();</script>
+    <script defer src="../js/config.js?v=20261209k"></script>
+    <script defer src="../js/dados-padrao.js?v=20261209k"></script>
+    <script defer src="../js/site.js?v=20261209k"></script>
+    <script defer src="../js/equipe.js?v=20261209k"></script>
   </head>
 
   <body>
@@ -159,7 +159,7 @@
               <div><b>E-mail</b><span><a data-mail="hospital" href="mailto:hospitalrecopa@gmail.com">hospitalrecopa@gmail.com</a></span></div>
             </div>
             <div class="acoes">
-              <a class="botao principal" href="https://maps.app.goo.gl/VsuJVnvrzZ3Rximn8" target="_blank" rel="noopener noreferrer">
+              <a class="botao principal" href="https://www.google.com/maps/dir/?api=1&amp;destination=-10.887957%2C-61.9301413&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">
                 <svg class="icone" aria-hidden="true"><use href="../img/icones.svg#local"></use></svg>Abrir no Google Maps
               </a>
               <a class="botao contorno" href="https://www.waze.com/ul?ll=-10.887957%2C-61.9301413&amp;navigate=yes&amp;zoom=17" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
@@ -177,7 +177,7 @@
               <svg viewBox="0 0 24 24" width="44" height="44"><path fill="#e8453c" d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7z" /><circle cx="12" cy="9" r="2.6" fill="#7a1d18" /></svg>
               <span>Hospital Veterinário Recopa</span>
             </div>
-            <iframe data-src="https://maps.google.com/maps?q=-10.887957,-61.9301413&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa: Hospital Veterinário Recopa"></iframe>
+            <iframe data-src="https://www.google.com/maps?q=-10.887957,-61.9301413&amp;hl=pt-BR&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa: Hospital Veterinário Recopa"></iframe>
             <a class="mapa-abrir" href="https://maps.app.goo.gl/VsuJVnvrzZ3Rximn8" target="_blank" rel="noopener noreferrer">Ver no Google Maps ↗</a>
           </div>
         </div>

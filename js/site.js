@@ -365,20 +365,20 @@
         aplicarTema(novo);
       });
     });
-    /* sem escolha salva, acompanha o aparelho se ele trocar de modo */
-    if (window.matchMedia) {
-      var midia = window.matchMedia("(prefers-color-scheme: dark)");
-      var seguir = function (e) {
-        var salvo = null;
-        try {
-          salvo = localStorage.getItem("recopa:tema");
-        } catch {
-          /* ignora */
-        }
-        if (!salvo) aplicarTema(e.matches ? "escuro" : "claro");
-      };
-      if (midia.addEventListener) midia.addEventListener("change", seguir);
-    }
+    /* sem escolha salva, o tema segue o horário: escuro das 18h às 6h.
+       Confere a cada minuto, para virar sozinho com a página aberta. */
+    setInterval(function () {
+      var salvo = null;
+      try {
+        salvo = localStorage.getItem("recopa:tema");
+      } catch {
+        /* ignora */
+      }
+      if (salvo) return;
+      var hora = new Date().getHours();
+      var pelaHora = hora >= 18 || hora < 6 ? "escuro" : "claro";
+      if (pelaHora !== temaAtual()) aplicarTema(pelaHora);
+    }, 60000);
   }
 
   /* ------------------------------------------------------------------ */
