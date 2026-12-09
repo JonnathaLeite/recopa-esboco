@@ -382,6 +382,42 @@
   }
 
   /* ------------------------------------------------------------------ */
+  /* WhatsApp flutuante: abre/fecha o mini menu com os 3 números         */
+  /* ------------------------------------------------------------------ */
+
+  function iniciarWhatsAppFlutuante() {
+    var botao = document.querySelector(".wa-botao");
+    var menu = document.getElementById("wa-menu");
+    if (!botao || !menu) return;
+
+    function abrir(sim) {
+      menu.hidden = !sim;
+      botao.setAttribute("aria-expanded", sim ? "true" : "false");
+      if (sim) {
+        var primeiro = menu.querySelector("a");
+        if (primeiro) primeiro.focus({ preventScroll: true });
+      }
+    }
+
+    botao.addEventListener("click", function () {
+      abrir(menu.hidden);
+    });
+    document.addEventListener("click", function (e) {
+      if (!menu.hidden && !e.target.closest(".wa-flutuante")) abrir(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !menu.hidden) {
+        abrir(false);
+        botao.focus();
+      }
+    });
+    /* depois de escolher um número, o menu fecha */
+    menu.addEventListener("click", function (e) {
+      if (e.target.closest("a")) abrir(false);
+    });
+  }
+
+  /* ------------------------------------------------------------------ */
   /* Início                                                              */
   /* ------------------------------------------------------------------ */
 
@@ -402,6 +438,7 @@
   function iniciar() {
     iniciarTema();
     iniciarMenu();
+    iniciarWhatsAppFlutuante();
     iniciarRodape();
     iniciarMapa();
     dados.then(function (d) {

@@ -17,14 +17,14 @@
 
     <link rel="preload" href="fontes/poppins-800.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fontes/inter-variavel.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="css/style.css?v=20261209f" />
+    <link rel="stylesheet" href="css/style.css?v=20261209h" />
 
     <!-- tema claro/escuro antes da página aparecer (evita piscar branco) -->
     <script>(function(){var t=null;try{t=localStorage.getItem("recopa:tema")}catch(e){}if(t!=="claro"&&t!=="escuro"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"escuro":"claro"}var d=document.documentElement;d.setAttribute("data-tema",t);var b=d.getAttribute("data-banner");if(b){var l=document.createElement("link");l.rel="preload";l.as="image";l.setAttribute("fetchpriority","high");l.href=b+(t==="escuro"?"-escuro":"")+(matchMedia("(max-width: 680px)").matches?"-celular":"")+".webp";document.head.appendChild(l)}})();</script>
-    <script defer src="js/config.js?v=20261209f"></script>
-    <script defer src="js/dados-padrao.js?v=20261209f"></script>
-    <script defer src="js/site.js?v=20261209f"></script>
-    <script defer src="js/banners.js?v=20261209f"></script>
+    <script defer src="js/config.js?v=20261209h"></script>
+    <script defer src="js/dados-padrao.js?v=20261209h"></script>
+    <script defer src="js/site.js?v=20261209h"></script>
+    <script defer src="js/banners.js?v=20261209h"></script>
   </head>
 
   <body>
@@ -109,14 +109,9 @@
           <div class="capa-texto">
             <span>Plantão veterinário</span>
             <b>24<small>h</small></b>
-            <p class="capa-status"><span class="ponto"></span>Aberto agora</p>
           </div>
           <img class="capa-pet capa-gato" src="img/gato-recorte.webp" srcset="img/gato-recorte-440.webp 354w, img/gato-recorte.webp 640w" sizes="(max-width: 680px) 160px, 300px" width="640" height="796" alt="" />
           <img class="capa-pet" src="img/golden-recorte.webp" srcset="img/golden-recorte-440.webp 237w, img/golden-recorte.webp 439w" sizes="(max-width: 680px) 160px, 300px" width="439" height="816" alt="" />
-          <a class="capa-urgencia" data-wa="hospital" data-msg="Olá! Preciso de atendimento veterinário de urgência." href="https://wa.me/5569993272099" target="_blank" rel="noopener noreferrer">
-            <span class="capa-urgencia-icone"><svg class="icone" aria-hidden="true"><use href="img/icones.svg#whatsapp"></use></svg></span>
-            <span><small>Urgência?</small>Fale com o plantão</span>
-          </a>
         </div>
       </section>
 
@@ -249,5 +244,27 @@
         </div>
       </div>
     </footer>
+    <!-- ===================== WHATSAPP FLUTUANTE ===================== -->
+    <div class="wa-flutuante">
+      <div class="wa-menu" id="wa-menu" hidden>
+        <p class="wa-menu-titulo">Fale com a Recopa</p>
+        <a class="wa-opcao wa-opcao-hospital" data-wa="hospital" data-msg="Olá! Vim pelo site e gostaria de falar com o hospital veterinário." href="https://wa.me/5569993272099" target="_blank" rel="noopener noreferrer">
+          <span class="wa-opcao-icone"><svg class="icone" aria-hidden="true"><use href="img/icones.svg#whatsapp"></use></svg></span>
+          <span><b>Hospital 24h</b><small>Urgência, consultas e exames</small></span>
+        </a>
+        <a class="wa-opcao" data-wa="loja1" data-msg="Olá! Vim pelo site e gostaria de falar com o petshop do 1º Distrito." href="https://wa.me/5569992734320" target="_blank" rel="noopener noreferrer">
+          <span class="wa-opcao-icone"><svg class="icone" aria-hidden="true"><use href="img/icones.svg#whatsapp"></use></svg></span>
+          <span><b>Petshop 1º Distrito</b><small>Loja, banho e tosa</small></span>
+        </a>
+        <a class="wa-opcao" data-wa="loja2" data-msg="Olá! Vim pelo site e gostaria de falar com o petshop do 2º Distrito." href="https://wa.me/5569993899461" target="_blank" rel="noopener noreferrer">
+          <span class="wa-opcao-icone"><svg class="icone" aria-hidden="true"><use href="img/icones.svg#whatsapp"></use></svg></span>
+          <span><b>Petshop 2º Distrito</b><small>Loja, banho e tosa</small></span>
+        </a>
+      </div>
+      <button class="wa-botao" type="button" aria-expanded="false" aria-controls="wa-menu" aria-label="Falar com a Recopa no WhatsApp">
+        <svg class="icone wa-icone-abrir" aria-hidden="true"><use href="img/icones.svg#whatsapp"></use></svg>
+        <span class="wa-icone-fechar" aria-hidden="true">×</span>
+      </button>
+    </div>
   </body>
 </html>
