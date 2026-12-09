@@ -346,9 +346,8 @@
     document.documentElement.setAttribute("data-tema", tema);
     document.querySelectorAll(".tema-botao").forEach(function (botao) {
       var escuro = tema === "escuro";
-      botao.setAttribute("aria-pressed", escuro ? "true" : "false");
-      botao.setAttribute("aria-label", escuro ? "Ativar modo claro" : "Ativar modo escuro");
-      botao.title = escuro ? "Modo claro" : "Modo escuro";
+      botao.setAttribute("aria-checked", escuro ? "true" : "false");
+      botao.title = escuro ? "Voltar ao modo claro" : "Ativar modo escuro";
     });
     document.dispatchEvent(new CustomEvent("recopa:tema", { detail: tema }));
   }

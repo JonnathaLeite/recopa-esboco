@@ -18,14 +18,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" />
-    <link rel="stylesheet" href="../css/style.css?v=20261209c" />
+    <link rel="stylesheet" href="../css/style.css?v=20261209d" />
 
-    <script src="../js/tema.js?v=20261209c"></script>
-    <script defer src="../js/config.js?v=20261209c"></script>
-    <script defer src="../js/dados-padrao.js?v=20261209c"></script>
-    <script defer src="../js/site.js?v=20261209c"></script>
-    <script defer src="../js/planos.js?v=20261209c"></script>
-    <script defer src="../js/loja.js?v=20261209c"></script>
+    <script src="../js/tema.js?v=20261209d"></script>
+    <script defer src="../js/config.js?v=20261209d"></script>
+    <script defer src="../js/dados-padrao.js?v=20261209d"></script>
+    <script defer src="../js/site.js?v=20261209d"></script>
+    <script defer src="../js/planos.js?v=20261209d"></script>
+    <script defer src="../js/loja.js?v=20261209d"></script>
   </head>
 
   <body>
@@ -51,9 +51,11 @@
           <svg class="icone" aria-hidden="true"><use href="../img/icones.svg#facebook"></use></svg><span>Facebook</span>
         </a>
       </nav>
-      <button class="tema-botao" type="button" aria-pressed="false" aria-label="Ativar modo escuro" title="Modo escuro">
-        <svg class="icone tema-lua" aria-hidden="true"><use href="../img/icones.svg#lua"></use></svg>
-        <svg class="icone tema-sol" aria-hidden="true"><use href="../img/icones.svg#sol"></use></svg>
+      <button class="tema-botao" type="button" role="switch" aria-checked="false" aria-label="Modo escuro" title="Modo escuro">
+        <span class="tema-bolinha" aria-hidden="true">
+          <svg class="icone tema-sol"><use href="../img/icones.svg#sol"></use></svg>
+          <svg class="icone tema-lua"><use href="../img/icones.svg#lua"></use></svg>
+        </span>
       </button>
     </header>
 
