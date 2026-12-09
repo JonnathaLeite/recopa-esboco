@@ -16,6 +16,20 @@
   var CONFIG = window.RECOPA_CONFIG || {};
   var PADRAO = window.RECOPA_PADRAO || {};
 
+  /* Pasta raiz do site, descoberta pelo endereço deste arquivo (…/js/site.js).
+     Serve para achar as imagens (pasta img) tanto na página inicial quanto em /petshop/ ou /hospital/. */
+  var RAIZ = (function () {
+    var src = document.currentScript && document.currentScript.src;
+    return src ? src.replace(/js\/site\.js(\?.*)?$/, "") : "";
+  })();
+
+  /** caminho de imagem relativo (ex.: img/equipe/foto.webp) → endereço completo a partir da raiz; links externos ficam iguais. */
+  function caminho(arquivo) {
+    arquivo = String(arquivo || "").trim();
+    if (!arquivo || /^(https?:|data:|\/)/i.test(arquivo)) return arquivo;
+    return RAIZ + arquivo.replace(/^\.\//, "");
+  }
+
   /* ------------------------------------------------------------------ */
   /* 1. Utilidades                                                       */
   /* ------------------------------------------------------------------ */
@@ -326,6 +340,7 @@
   window.Recopa = {
     dados: dados,
     esc: esc,
+    caminho: caminho,
     normalizar: normalizar,
     lerPreco: lerPreco,
     formatarPreco: formatarPreco,

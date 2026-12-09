@@ -144,7 +144,7 @@
 
   function cardProduto(p) {
     var imagem = p.foto
-      ? '<img src="' + Recopa.esc(p.foto) + '" alt="' + Recopa.esc(p.nome) + '" loading="lazy">'
+      ? '<img src="' + Recopa.esc(Recopa.caminho(p.foto)) + '" alt="' + Recopa.esc(p.nome) + '" loading="lazy">'
       : ILUSTRACOES[p.ilustracao];
     return (
       '<article class="produto">' +

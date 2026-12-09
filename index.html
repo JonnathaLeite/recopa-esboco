@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+    <link rel="canonical" href="https://www.recopapetshop.com.br/" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Petshop e Hospital Veterinário 24h | Recopa</title>
     <meta name="description" content="Recopa: pet shop, banho e tosa e hospital veterinário 24 horas em Ji-Paraná, RO." />
@@ -16,30 +17,30 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" />
-    <link rel="stylesheet" href="css/style.css?v=20261204b" />
+    <link rel="stylesheet" href="css/style.css?v=20261209a" />
 
-    <script defer src="js/config.js?v=20261204b"></script>
-    <script defer src="js/dados-padrao.js?v=20261204b"></script>
-    <script defer src="js/site.js?v=20261204b"></script>
-    <script defer src="js/banners.js?v=20261204b"></script>
+    <script defer src="js/config.js?v=20261209a"></script>
+    <script defer src="js/dados-padrao.js?v=20261209a"></script>
+    <script defer src="js/site.js?v=20261209a"></script>
+    <script defer src="js/banners.js?v=20261209a"></script>
   </head>
 
   <body>
     <a class="pular" href="#principal">Ir para o conteúdo</a>
 
     <!-- ===================== CABEÇALHO ===================== -->
-    <div class="aviso"><a href="hospital.html#plantao"><span class="ponto"></span>Hospital veterinário 24 horas</a></div>
+    <div class="aviso"><a href="hospital/#plantao"><span class="ponto"></span>Hospital veterinário 24 horas</a></div>
 
     <header class="container cabecalho">
-      <a class="marca" href="index.html">
+      <a class="marca" href="./">
         <img class="marca-logo" src="img/logo-redondo.png" width="52" height="52" alt="Recopa" />
         <span><strong>Recopa</strong><small>Petshop e Hospital Veterinário</small></span>
       </a>
       <nav class="menu" aria-label="Menu principal">
-        <a href="index.html" aria-current="page">Início</a>
-        <a href="petshop.html">Petshop</a>
-        <a href="hospital.html">Hospital 24h</a>
-        <a href="index.html#app">Aplicativo</a>
+        <a href="./" aria-current="page">Início</a>
+        <a href="petshop/">Petshop</a>
+        <a href="hospital/">Hospital 24h</a>
+        <a href="./#app">Aplicativo</a>
         <a class="menu-rede" data-rede="instagram" href="https://www.instagram.com/recopapetshop/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @recopapetshop">
           <svg class="icone" aria-hidden="true"><use href="img/icones.svg#instagram"></use></svg><span>Instagram</span>
         </a>
@@ -54,12 +55,12 @@
       <!-- A faixa de fundo assume a cor do banner da vez e se dissolve em degradê -->
       <section class="topo-banners" id="topo-banners">
         <div class="container">
-          <div class="carrossel" id="banners" aria-roledescription="carrossel" aria-label="Destaques da Recopa" tabindex="-1">
+          <section class="carrossel" id="banners" aria-roledescription="carrossel" aria-label="Destaques da Recopa" tabindex="-1">
             <div class="carrossel-janela"><div class="carrossel-trilho"></div></div>
             <button class="carrossel-seta carrossel-anterior" type="button" aria-label="Banner anterior">‹</button>
             <button class="carrossel-seta carrossel-proximo" type="button" aria-label="Próximo banner">›</button>
             <div class="carrossel-pontos"></div>
-          </div>
+          </section>
         </div>
       </section>
 
@@ -70,8 +71,8 @@
           <h1>Cuidado para o seu pet, <em>a qualquer hora.</em></h1>
           <p class="intro">Hospital veterinário 24 horas, pet shop, banho e tosa. Tudo o que o seu pet precisa, em dois endereços na cidade.</p>
           <div class="acoes">
-            <a class="botao principal" href="hospital.html">Hospital 24 horas</a>
-            <a class="botao contorno" href="petshop.html">Conheça o petshop</a>
+            <a class="botao principal" href="hospital/">Hospital 24 horas</a>
+            <a class="botao contorno" href="petshop/">Conheça o petshop</a>
           </div>
         </div>
 
@@ -89,7 +90,7 @@
       <section class="container secao">
         <h2 class="secao-titulo">Encontre o que seu pet precisa</h2>
         <div class="atalhos">
-          <a class="atalho" href="petshop.html">
+          <a class="atalho" href="petshop/">
             <div class="atalho-texto">
               <h3>Petshop, banho e tosa</h3>
               <p>Rações, petiscos, higiene e acessórios. Banho e tosa nas duas unidades.</p>
@@ -97,7 +98,7 @@
             </div>
             <img src="img/gato.webp" width="640" height="640" alt="Gato laranja" loading="lazy" />
           </a>
-          <a class="atalho" href="hospital.html">
+          <a class="atalho" href="hospital/">
             <div class="atalho-texto">
               <h3>Hospital veterinário 24h</h3>
               <p>Consultas, exames, cirurgias e internação no 2º Distrito.</p>
@@ -145,7 +146,7 @@
       <div class="container">
         <div class="rodape-grade">
           <div class="rodape-marca">
-            <a href="index.html"><img src="img/logo-redondo.png" width="64" height="64" alt="Recopa" loading="lazy" /></a>
+            <a href="./"><img src="img/logo-redondo.png" width="64" height="64" alt="Recopa" loading="lazy" /></a>
             <p>Pet shop, banho e tosa e hospital veterinário 24 horas em Ji-Paraná, RO.</p>
             <div class="rodape-redes">
               <a data-rede="instagram" href="https://www.instagram.com/recopapetshop/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="icone" aria-hidden="true"><use href="img/icones.svg#instagram"></use></svg></a>
@@ -170,23 +171,23 @@
             <div class="rodape-links">
               <a href="https://maps.app.goo.gl/VsuJVnvrzZ3Rximn8" target="_blank" rel="noopener noreferrer">Rua Horácio Spadare, 263, Vila Jotão</a>
               <a data-mail="hospital" href="mailto:hospitalrecopa@gmail.com">hospitalrecopa@gmail.com</a>
-              <a href="hospital.html#localizacao">Como chegar</a>
+              <a href="hospital/#localizacao">Como chegar</a>
             </div>
           </details>
 
           <details class="rodape-col" open>
             <summary>Navegação</summary>
             <div class="rodape-links">
-              <a href="index.html">Início</a>
-              <a href="petshop.html">Petshop e banho e tosa</a>
-              <a href="hospital.html">Hospital 24h</a>
-              <a href="index.html#transporte">Transporte pet</a>
-              <a href="privacidade.html">Política de Privacidade</a>
+              <a href="./">Início</a>
+              <a href="petshop/">Petshop e banho e tosa</a>
+              <a href="hospital/">Hospital 24h</a>
+              <a href="./#transporte">Transporte pet</a>
+              <a href="privacidade/">Política de Privacidade</a>
             </div>
           </details>
         </div>
         <div class="rodape-base">
-          <p class="rodape-copy">© <span id="ano">2026</span> Recopa · Ji-Paraná, RO · <a href="privacidade.html">Política de Privacidade</a></p>
+          <p class="rodape-copy">© <span id="ano">2026</span> Recopa · Ji-Paraná, RO · <a href="privacidade/">Política de Privacidade</a></p>
           <p class="rodape-credito">Desenvolvido por <a class="rodape-credito-nome" href="https://jlinovatec.com.br/" target="_blank" rel="noopener noreferrer">JL Inovações Tecnológicas</a></p>
         </div>
       </div>

@@ -22,9 +22,9 @@ window.RECOPA_PADRAO = {
   /* Carrossel da página inicial (1600 x 400 px) */
   banners: [
     { img: "img/banners/01-marca.webp", link: "", alt: "Recopa – Pet shop, banho e tosa e hospital veterinário 24 horas" },
-    { img: "img/banners/02-banho-ilimitado.webp", link: "petshop.html#banho", alt: "Banho ilimitado – planos a partir de R$ 139,90" },
-    { img: "img/banners/03-hospital-24h.webp", link: "hospital.html", alt: "Hospital veterinário 24 horas – plantão todos os dias" },
-    { img: "img/banners/04-transporte-pet.webp", link: "index.html#transporte", alt: "Transporte pet em carro elétrico e climatizado" },
+    { img: "img/banners/02-banho-ilimitado.webp", link: "petshop/#banho", alt: "Banho ilimitado – planos a partir de R$ 139,90" },
+    { img: "img/banners/03-hospital-24h.webp", link: "hospital/", alt: "Hospital veterinário 24 horas – plantão todos os dias" },
+    { img: "img/banners/04-transporte-pet.webp", link: "#transporte", alt: "Transporte pet em carro elétrico e climatizado" },
   ],
 
   /* Planos de banho ilimitado (valores enviados pela Recopa) */
@@ -38,8 +38,8 @@ window.RECOPA_PADRAO = {
 
   /* Equipe veterinária */
   equipe: [
-    { nome: "[Nome do(a) veterinário(a)]", cargo: "Médica-veterinária · Clínica geral e internação", crmv: "CRMV-RO [nº]", especialidades: "Clínica geral, Internação, Plantão 24h", foto: "" },
-    { nome: "[Nome do(a) veterinário(a)]", cargo: "Médico-veterinário · Cirurgia e anestesia", crmv: "CRMV-RO [nº]", especialidades: "Cirurgia, Anestesia, Emergência", foto: "" },
+    { nome: "Viviane Vian", cargo: "Médica-veterinária · Clínica geral e internação", crmv: "CRMV-RO [nº]", especialidades: "Clínica geral, Internação, Plantão 24h", foto: "img/equipe/viviane-vian.webp" },
+    { nome: "Júlio César", cargo: "Médico-veterinário · Cirurgia e anestesia", crmv: "CRMV-RO [nº]", especialidades: "Cirurgia, Anestesia, Emergência", foto: "img/equipe/julio-cesar.webp" },
   ],
 
   /*

@@ -77,7 +77,7 @@
     });
     banners.forEach(function (b, i) {
       if (cores[i]) return;
-      lerCorDasBordas(b.img, function (cor) {
+      lerCorDasBordas(Recopa.caminho(b.img), function (cor) {
         if (cor) cores[i] = cor;
         if (i === atual) aplicarCor();
       });
@@ -88,7 +88,7 @@
   /** Só aceita links http(s), tel:, mailto: ou do próprio site (bloqueia "javascript:" e afins). */
   function linkSeguro(link) {
     link = String(link || "").trim();
-    return /^(https?:\/\/|tel:|mailto:|#|\/|\.\/|[\w-]+\.html)/i.test(link) ? link : "";
+    return /^(https?:\/\/|tel:|mailto:|#|\/|\.\/|[\w-]+\/|[\w-]+\.html)/i.test(link) ? link : "";
   }
 
   /** Links "whatsapp:loja1" (vindos do Drive) viram link real do WhatsApp. */
@@ -106,7 +106,7 @@
         var link = resolverLink(b.link, contatos);
         var externo = /^https?:/i.test(link) && link.indexOf(location.host) < 0;
         var img =
-          '<img src="' + Recopa.esc(b.img) + '" alt="' + Recopa.esc(b.alt) + '" width="1600" height="400"' +
+          '<img src="' + Recopa.esc(Recopa.caminho(b.img)) + '" alt="' + Recopa.esc(b.alt) + '" width="1600" height="400"' +
           (i ? ' loading="lazy"' : "") + ' draggable="false">';
         var conteudo = link
           ? '<a href="' + Recopa.esc(link) + '"' + (externo ? ' target="_blank" rel="noopener noreferrer"' : "") + ">" + img + "</a>"

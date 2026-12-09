@@ -37,7 +37,7 @@
       .join("");
 
     var foto = vet.foto
-      ? '<img src="' + Recopa.esc(vet.foto) + '" alt="' + Recopa.esc(vet.nome) + '" loading="lazy">'
+      ? '<img src="' + Recopa.esc(Recopa.caminho(vet.foto)) + '" alt="' + Recopa.esc(vet.nome) + '" loading="lazy">'
       : '<div class="vet-iniciais" aria-hidden="true">' + Recopa.esc(iniciais(vet.nome)) + "</div>";
 
     return (

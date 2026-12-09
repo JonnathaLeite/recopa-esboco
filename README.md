@@ -6,9 +6,9 @@ Funciona em qualquer hospedagem comum (Hostinger, HostGator, GitHub Pages…): b
 ## Estrutura
 
 ```
-index.html          Página inicial (banners, apresentação, atalhos, transporte, aplicativo)
-petshop.html        Planos de banho ilimitado e loja com carrinho
-hospital.html       Procedimentos, equipe veterinária e "Como chegar" (mapa, Maps, Waze)
+index.html          Página inicial (endereço: /) (banners, apresentação, atalhos, transporte, aplicativo)
+petshop/index.html  (endereço: /petshop/) Planos de banho ilimitado e loja com carrinho
+hospital/index.html (endereço: /hospital/) Procedimentos, equipe veterinária e "Como chegar" (mapa, Maps, Waze)
 css/style.css       Todo o visual, organizado em seções numeradas (veja o índice no topo)
 js/config.js        Configuração: link da planilha do Google, cache e tempo dos banners
 js/dados-padrao.js  Dados de reserva (contatos, banners, planos, equipe, produtos)
@@ -59,3 +59,12 @@ python testes/testar.py
 
 Os 60 testes conferem arquivos e ícones, 8 larguras de tela (360 a 1920 px), todos os links, acessibilidade básica,
 carrossel, loja, carrinho, rodapé, mapa e o funcionamento com a planilha (inclusive fora do ar).
+
+## Endereços limpos
+
+Cada página fica numa pasta própria e é acessada sem ".html": `/`, `/petshop/`, `/hospital/` e `/privacidade/`.
+Links internos e arquivos são relativos (`../css/...` nas subpastas), então o site funciona tanto na raiz do domínio quanto numa subpasta (GitHub Pages).
+
+- `petshop.html`, `hospital.html` e `privacidade.html` na raiz só redirecionam para o endereço novo (para links antigos e o GitHub Pages).
+- `.htaccess` faz o redirecionamento definitivo (301) na hospedagem Apache e leva o endereço antigo do Wix (`/política-de-privacidade`) para `/privacidade/`. Quando o domínio estiver apontado, descomente o bloco que força https e www.
+- Links de banners vindos da planilha devem usar `petshop/`, `hospital/` ou `#transporte` (os antigos com `.html` continuam funcionando por causa do redirecionamento).

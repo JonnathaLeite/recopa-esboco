@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+    <link rel="canonical" href="https://www.recopapetshop.com.br/petshop/" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>Petshop, banho e tosa | Recopa</title>
+    <meta name="description" content="Loja Recopa: rações, petiscos, higiene e acessórios. Planos de banho ilimitado no 1º e 2º Distrito de Ji-Paraná." />
+    <meta name="theme-color" content="#ffc622" />
+    <meta property="og:title" content="Recopa – Petshop e Hospital Veterinário 24h" />
+    <meta property="og:description" content="Hospital veterinário 24 horas, pet shop, banho e tosa em Ji-Paraná, RO." />
+    <meta property="og:image" content="img/logo-redondo.png" />
+    <link rel="icon" href="../img/favicon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="../css/style.css?v=20261209a" />
+
+    <script defer src="../js/config.js?v=20261209a"></script>
+    <script defer src="../js/dados-padrao.js?v=20261209a"></script>
+    <script defer src="../js/site.js?v=20261209a"></script>
+    <script defer src="../js/planos.js?v=20261209a"></script>
+    <script defer src="../js/loja.js?v=20261209a"></script>
+  </head>
+
+  <body>
+    <a class="pular" href="#principal">Ir para o conteúdo</a>
+
+    <!-- ===================== CABEÇALHO ===================== -->
+    <div class="aviso"><a href="../hospital/#plantao"><span class="ponto"></span>Hospital veterinário 24 horas</a></div>
+
+    <header class="container cabecalho">
+      <a class="marca" href="../">
+        <img class="marca-logo" src="../img/logo-redondo.png" width="52" height="52" alt="Recopa" />
+        <span><strong>Recopa</strong><small>Petshop e Hospital Veterinário</small></span>
+      </a>
+      <nav class="menu" aria-label="Menu principal">
+        <a href="../">Início</a>
+        <a href="../petshop/" aria-current="page">Petshop</a>
+        <a href="../hospital/">Hospital 24h</a>
+        <a href="../#app">Aplicativo</a>
+        <a class="menu-rede" data-rede="instagram" href="https://www.instagram.com/recopapetshop/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @recopapetshop">
+          <svg class="icone" aria-hidden="true"><use href="../img/icones.svg#instagram"></use></svg><span>Instagram</span>
+        </a>
+        <a class="menu-rede" data-rede="facebook" href="https://www.facebook.com/recopapetshop" target="_blank" rel="noopener noreferrer" aria-label="Facebook Recopa">
+          <svg class="icone" aria-hidden="true"><use href="../img/icones.svg#facebook"></use></svg><span>Facebook</span>
+        </a>
+      </nav>
+    </header>
+
+    <main id="principal">
+      <!-- ===================== APRESENTAÇÃO ===================== -->
+      <section class="container pagina-topo">
+        <div>
+          <p class="sobretitulo">Lojas Recopa · 1º e 2º Distrito</p>
+          <h1>Petshop, banho e tosa</h1>
+          <p class="intro">Planos de banho ilimitado nas duas unidades e uma loja com tudo para o dia a dia do seu pet, com pedido pelo WhatsApp.</p>
+          <div class="acoes">
+            <a class="botao principal" href="#banho">Banho e tosa</a>
+            <a class="botao contorno" href="#loja">Ver produtos</a>
+          </div>
+        </div>
+        <div class="pagina-foto pagina-foto-petshop">
+          <img src="../img/gato-recorte.webp" width="640" height="796" alt="Gato laranja" />
+        </div>
+      </section>
+      <hr class="container divisor" />
+
+      <!-- ===================== PLANOS DE BANHO (montados por js/planos.js) ===================== -->
+      <section class="container secao" id="banho">
+        <div class="secao-topo">
+          <p class="sobretitulo">Banho e tosa</p>
+          <h2>Planos de banho ilimitado</h2>
+          <p>Escolha o plano pelo peso do seu pet e a loja onde quer ser atendido. O agendamento é confirmado pelo WhatsApp.</p>
+        </div>
+        <div class="planos" id="planos"></div>
+      </section>
+
+      <!-- ===================== LOJA (montada por js/loja.js) ===================== -->
+      <section class="container secao" id="loja">
+        <div class="secao-topo">
+          <h2>Produtos para o seu pet</h2>
+          <p>Preços e estoque podem variar entre as unidades. A loja confirma tudo antes de fechar o pedido.</p>
+        </div>
+
+        <div class="loja">
+          <aside class="loja-filtros" id="filtros" aria-label="Categorias">
+            <input class="loja-busca" id="busca" type="search" placeholder="Buscar produto" aria-label="Buscar produto" />
+            <button class="loja-filtros-botao" id="filtros-botao" type="button" aria-expanded="false" aria-controls="filtros-lista">
+              <span><small>Categoria</small><b id="filtro-atual">Todos os produtos</b></span>
+              <span class="seta" aria-hidden="true">▾</span>
+            </button>
+            <div class="loja-filtros-lista" id="filtros-lista">
+              <button class="filtro-todos is-ativo" type="button">Todos os produtos <span class="contagem" id="total-produtos"></span></button>
+              <ul class="categorias" id="categorias"></ul>
+            </div>
+          </aside>
+
+          <div id="vitrine">
+            <div class="loja-barra">
+              <p class="loja-resultado" id="resultado" aria-live="polite"></p>
+              <select class="loja-ordem" id="ordem" aria-label="Ordenar">
+                <option value="">Mais relevantes</option>
+                <option value="menor">Menor preço</option>
+                <option value="maior">Maior preço</option>
+                <option value="nome">Nome (A–Z)</option>
+              </select>
+            </div>
+            <div class="produtos" id="produtos"></div>
+            <div class="loja-mais"><button class="botao contorno" id="ver-mais" type="button" hidden>Ver mais produtos</button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== CARRINHO ===================== -->
+      <button class="carrinho-botao" id="abrir-carrinho" type="button" aria-controls="carrinho">Carrinho <b id="carrinho-qtd">0</b></button>
+      <div class="carrinho-fundo" id="carrinho-fundo"></div>
+      <aside class="carrinho" id="carrinho" aria-label="Carrinho" inert>
+        <div class="carrinho-topo">
+          <h2>Seu carrinho</h2>
+          <button class="carrinho-fechar" id="fechar-carrinho" type="button" aria-label="Fechar carrinho">×</button>
+        </div>
+        <div class="carrinho-itens" id="carrinho-itens"></div>
+        <div class="carrinho-pe">
+          <fieldset class="unidades">
+            <legend>Pedir na unidade</legend>
+            <label class="unidade"><input type="radio" name="unidade" value="loja1" checked /><span><b>1º Distrito</b>Av. Marechal Rondon, 1889, Centro</span></label>
+            <label class="unidade"><input type="radio" name="unidade" value="loja2" /><span><b>2º Distrito</b>Rua Horácio Spadare, 263, Vila Jotão</span></label>
+          </fieldset>
+          <p class="carrinho-total">Total <b id="carrinho-total">R$ 0,00</b></p>
+          <a class="botao principal" id="finalizar" href="#" target="_blank" rel="noopener noreferrer">
+            <svg class="icone" aria-hidden="true"><use href="../img/icones.svg#whatsapp"></use></svg>Finalizar pelo WhatsApp
+          </a>
+          <p class="nota centro">A loja confirma estoque, pagamento e retirada ou entrega.</p>
+        </div>
+      </aside>
+      <div class="aviso-flutuante" id="aviso-flutuante" role="status"></div>
+    </main>
+
+
+    <!-- ===================== RODAPÉ ===================== -->
+    <footer class="rodape">
+      <div class="container">
+        <div class="rodape-grade">
+          <div class="rodape-marca">
+            <a href="../"><img src="../img/logo-redondo.png" width="64" height="64" alt="Recopa" loading="lazy" /></a>
+            <p>Pet shop, banho e tosa e hospital veterinário 24 horas em Ji-Paraná, RO.</p>
+            <div class="rodape-redes">
+              <a data-rede="instagram" href="https://www.instagram.com/recopapetshop/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="icone" aria-hidden="true"><use href="../img/icones.svg#instagram"></use></svg></a>
+              <a data-rede="facebook" href="https://www.facebook.com/recopapetshop" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg class="icone" aria-hidden="true"><use href="../img/icones.svg#facebook"></use></svg></a>
+              <a data-wa="loja1" data-msg="Olá! Vim pelo site da Recopa." href="https://wa.me/5569992734320" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp da loja"><svg class="icone" aria-hidden="true"><use href="../img/icones.svg#whatsapp"></use></svg></a>
+            </div>
+          </div>
+
+          <details class="rodape-col" open>
+            <summary>Petshop</summary>
+            <div class="rodape-links">
+              <a href="https://maps.app.goo.gl/DfjbXsXqLjtcpPhC7" target="_blank" rel="noopener noreferrer">1º Distrito · Av. Marechal Rondon, 1889, Centro</a>
+              <a data-tel="loja1" href="tel:+5569992734320">(69) 99273-4320</a>
+              <a href="https://maps.app.goo.gl/VsuJVnvrzZ3Rximn8" target="_blank" rel="noopener noreferrer">2º Distrito · Rua Horácio Spadare, 263, Vila Jotão</a>
+              <a data-tel="loja2" href="tel:+5569993899461">(69) 99389-9461</a>
+              <a data-mail="petshop" href="mailto:recopapet@hotmail.com">recopapet@hotmail.com</a>
+            </div>
+          </details>
+
+          <details class="rodape-col" open>
+            <summary>Hospital 24h</summary>
+            <div class="rodape-links">
+              <a href="https://maps.app.goo.gl/VsuJVnvrzZ3Rximn8" target="_blank" rel="noopener noreferrer">Rua Horácio Spadare, 263, Vila Jotão</a>
+              <a data-mail="hospital" href="mailto:hospitalrecopa@gmail.com">hospitalrecopa@gmail.com</a>
+              <a href="../hospital/#localizacao">Como chegar</a>
+            </div>
+          </details>
+
+          <details class="rodape-col" open>
+            <summary>Navegação</summary>
+            <div class="rodape-links">
+              <a href="../">Início</a>
+              <a href="../petshop/">Petshop e banho e tosa</a>
+              <a href="../hospital/">Hospital 24h</a>
+              <a href="../#transporte">Transporte pet</a>
+              <a href="../privacidade/">Política de Privacidade</a>
+            </div>
+          </details>
+        </div>
+        <div class="rodape-base">
+          <p class="rodape-copy">© <span id="ano">2026</span> Recopa · Ji-Paraná, RO · <a href="../privacidade/">Política de Privacidade</a></p>
+          <p class="rodape-credito">Desenvolvido por <a class="rodape-credito-nome" href="https://jlinovatec.com.br/" target="_blank" rel="noopener noreferrer">JL Inovações Tecnológicas</a></p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

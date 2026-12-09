@@ -30,7 +30,7 @@ import socketserver
 import subprocess
 import sys
 import threading
-from urllib.parse import parse_qs, unquote, urlparse
+from urllib.parse import parse_qs, unquote, urljoin, urlparse
 
 from playwright.sync_api import sync_playwright
 
@@ -38,6 +38,8 @@ PASTA = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 PORTA = 8765
 BASE = f"http://127.0.0.1:{PORTA}"
 PAGINAS = ["index", "petshop", "hospital", "privacidade"]
+ARQUIVO = {n: ("index.html" if n == "index" else f"{n}/index.html") for n in PAGINAS}
+ENDERECO = {n: ("/" if n == "index" else f"/{n}/") for n in PAGINAS}
 LARGURAS = [360, 375, 390, 414, 768, 1024, 1366, 1920]
 FONTES_LOCAIS = os.environ.get("FONTES_LOCAIS", "")  # opcional: pasta @fontsource
 
@@ -83,10 +85,10 @@ def rotas(pagina, config_api=None, resposta_api=None):
             css = []
             for fam, pasta, pesos in [("Poppins", "poppins", [500, 600, 700, 800]), ("Inter", "inter", [400, 500, 600, 700])]:
                 for p in pesos:
-                    css.append("@font-face{font-family:'%s';font-weight:%d;src:url(https://fontes.teste/%s/files/%s-latin-%d-normal.woff2)}" % (fam, p, pasta, pasta, p))
+                    css.append("@font-face{font-family:'%s';font-weight:%d;src:url(https://fonts.gstatic.com/teste/%s/files/%s-latin-%d-normal.woff2)}" % (fam, p, pasta, pasta, p))
             route.fulfill(body="\n".join(css), content_type="text/css")
-        elif url.startswith("https://fontes.teste") and FONTES_LOCAIS:
-            route.fulfill(path=url.replace("https://fontes.teste", FONTES_LOCAIS), content_type="font/woff2",
+        elif url.startswith("https://fonts.gstatic.com/teste") and FONTES_LOCAIS:
+            route.fulfill(path=url.replace("https://fonts.gstatic.com/teste", FONTES_LOCAIS), content_type="font/woff2",
                           headers={"Access-Control-Allow-Origin": "*"})
         else:
             route.abort()
@@ -103,9 +105,10 @@ def testar_arquivos():
     ids_sprite = set(re.findall(r'<symbol id="([\w-]+)"', sprite))
     faltando, icones_faltando = [], []
     for nome in PAGINAS:
-        html = open(os.path.join(PASTA, f"{nome}.html"), encoding="utf-8").read()
+        html = open(os.path.join(PASTA, ARQUIVO[nome]), encoding="utf-8").read()
         for ref in re.findall(r'(?:src|href)="([^"#?]+)', html):
-            if not re.match(r"^(https?:|mailto:|tel:)", ref) and not os.path.exists(os.path.join(PASTA, ref)):
+            pasta_pagina = os.path.dirname(os.path.join(PASTA, ARQUIVO[nome]))
+            if not re.match(r"^(https?:|mailto:|tel:)", ref) and not os.path.exists(os.path.join(pasta_pagina, ref)):
                 faltando.append(f"{nome}: {ref}")
         for icone in re.findall(r'icones\.svg#([\w-]+)', html):
             if icone not in ids_sprite:
@@ -162,7 +165,7 @@ def testar_telas(navegador):
         pg.on("console", lambda m: erros.append(m.text) if m.type == "error" else None)
         problemas = []
         for nome in PAGINAS:
-            pg.goto(f"{BASE}/{nome}.html")
+            pg.goto(BASE + ENDERECO[nome])
             pg.wait_for_load_state("networkidle")
             pg.wait_for_timeout(300)
             r = pg.evaluate(VERIFICAR_TELA)
@@ -187,7 +190,7 @@ def testar_links_e_acessibilidade(navegador):
     rotas(pg)
     ids, links, acess = {}, {}, {}
     for nome in PAGINAS:
-        pg.goto(f"{BASE}/{nome}.html")
+        pg.goto(BASE + ENDERECO[nome])
         pg.wait_for_load_state("networkidle")
         ids[nome] = set(pg.evaluate("[...document.querySelectorAll('[id]')].map(e => e.id)"))
         links[nome] = pg.evaluate("""[...document.querySelectorAll('a[href]')].map(a => ({
@@ -224,13 +227,22 @@ def testar_links_e_acessibilidade(navegador):
                     problemas.append(f"{nome}: link externo sem nova aba/noopener noreferrer ({l['texto']})")
             else:
                 qtd["internos"] += 1
-                pagina, _, ancora = href.partition("#")
-                pagina = pagina.replace(".html", "") or nome
+                destino = urlparse(urljoin(BASE + ENDERECO[nome], href))
+                ancora = destino.fragment
+                pagina = next((n for n, e in ENDERECO.items() if e == destino.path), "?" + destino.path)
+                if ".html" in href:
+                    problemas.append(f"{nome}: link com .html {href}")
                 if pagina not in ids:
                     problemas.append(f"{nome}: página inexistente {href}")
                 elif ancora and ancora not in ids[pagina]:
                     problemas.append(f"{nome}: âncora inexistente {href}")
     checar("todos os links válidos " + str(qtd), not problemas, "; ".join(problemas[:5]))
+
+    # endereços antigos com .html levam ao endereço limpo, mantendo a âncora
+    for antigo, novo in [("petshop.html#banho", "/petshop/#banho"), ("hospital.html", "/hospital/"), ("privacidade.html", "/privacidade/")]:
+        pg.goto(f"{BASE}/{antigo}")
+        pg.wait_for_url(f"{BASE}{novo}", timeout=5000)
+        checar(f"endereço antigo /{antigo} redireciona para {novo}", pg.url == BASE + novo, pg.url)
 
     print("\n4. Acessibilidade básica")
     for nome, a in acess.items():
@@ -258,7 +270,7 @@ def testar_funcoes(navegador):
     rotas(pg)
 
     # --- carrossel ---
-    pg.goto(f"{BASE}/index.html")
+    pg.goto(BASE + ENDERECO["index"])
     pg.wait_for_load_state("networkidle")
     posicao = lambda: pg.evaluate("document.querySelector('.carrossel-trilho').style.transform")
     slides = pg.locator(".carrossel-slide").count()
@@ -276,7 +288,7 @@ def testar_funcoes(navegador):
     checar("carrossel: troca sozinho", antes != depois, f"{antes} → {depois}")
 
     # --- planos ---
-    pg.goto(f"{BASE}/petshop.html")
+    pg.goto(BASE + ENDERECO["petshop"])
     pg.wait_for_load_state("networkidle")
     planos = pg.evaluate("""[...document.querySelectorAll('.plano')].map(p => ({
         preco: p.querySelector('.plano-preco').textContent,
@@ -348,7 +360,7 @@ def testar_funcoes(navegador):
     checar("carrinho: continua salvo depois de recarregar", pg.inner_text("#carrinho-qtd") == "2")
 
     # --- hospital ---
-    pg.goto(f"{BASE}/hospital.html")
+    pg.goto(BASE + ENDERECO["hospital"])
     pg.wait_for_load_state("networkidle")
     vets = pg.locator(".vet").count()
     iframe = pg.get_attribute(".mapa iframe", "src") or ""
@@ -363,7 +375,7 @@ def testar_funcoes(navegador):
     ctx = navegador.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
     pg = ctx.new_page()
     rotas(pg)
-    pg.goto(f"{BASE}/petshop.html")
+    pg.goto(BASE + ENDERECO["petshop"])
     pg.wait_for_load_state("networkidle")
     checar("celular: 6 produtos por vez", pg.locator(".produto").count() == 6)
     lista_oculta = not pg.is_visible("#filtros-lista")
@@ -384,7 +396,7 @@ def testar_funcoes(navegador):
     ctx = navegador.new_context(viewport={"width": 1366, "height": 900}, reduced_motion="reduce")
     pg = ctx.new_page()
     rotas(pg)
-    pg.goto(f"{BASE}/index.html")
+    pg.goto(BASE + ENDERECO["index"])
     pg.wait_for_load_state("networkidle")
     antes = pg.evaluate("document.querySelector('.carrossel-trilho').style.transform")
     pg.wait_for_timeout(5600)
@@ -421,7 +433,7 @@ def testar_planilha(navegador):
     pg = ctx.new_page()
     rotas(pg, config_api="https://api.teste/recopa", resposta_api=(200, planilha_simulada()))
 
-    pg.goto(f"{BASE}/petshop.html")
+    pg.goto(BASE + ENDERECO["petshop"])
     pg.wait_for_load_state("networkidle")
     nomes = pg.evaluate("[...document.querySelectorAll('.produto h3')].map(h => h.textContent)")
     precos = pg.evaluate("[...document.querySelectorAll('.produto-preco')].map(h => h.textContent.replace(/\\u00a0/g, ' '))")
@@ -431,14 +443,14 @@ def testar_planilha(navegador):
     checar("produto com Ativo = não some do site", "Ração filhotes raças pequenas 3 kg" not in nomes)
     checar("categoria nova aparece no menu da loja", "Saúde" in categorias, str(categorias))
     checar("plano com valor novo e '/mês'", "149,90" in plano and "/mês" in plano, plano)
-    pg.goto(f"{BASE}/hospital.html")
+    pg.goto(BASE + ENDERECO["hospital"])
     pg.wait_for_load_state("networkidle")
     checar("equipe: nome e CRMV da planilha", pg.inner_text(".vet h3 >> nth=0") == "Dra. Ana Souza")
     checar("contato alterado atualiza os botões do WhatsApp",
            "wa.me/5569993272099" in pg.get_attribute(".botao.urgente >> nth=0", "href"))
     checar("contato não informado continua com o padrão",
            pg.get_attribute("[data-mail=hospital] >> nth=0", "href") == "mailto:hospitalrecopa@gmail.com")
-    pg.goto(f"{BASE}/index.html")
+    pg.goto(BASE + ENDERECO["index"])
     pg.wait_for_load_state("networkidle")
     checar("banners da pasta do Drive substituem os padrão (link whatsapp:loja2)",
            pg.locator(".carrossel-slide").count() == 1 and "5569993899461" in pg.get_attribute(".carrossel-slide a", "href"))
@@ -448,7 +460,7 @@ def testar_planilha(navegador):
         ctx = navegador.new_context(viewport={"width": 1366, "height": 900})
         pg = ctx.new_page()
         rotas(pg, config_api="https://api.teste/recopa", resposta_api=resposta)
-        pg.goto(f"{BASE}/petshop.html")
+        pg.goto(BASE + ENDERECO["petshop"])
         pg.wait_for_load_state("networkidle")
         pg.wait_for_timeout(300)
         checar(f"planilha {descricao}: site usa os dados padrão",
