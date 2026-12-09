@@ -307,10 +307,17 @@ def testar_funcoes(navegador):
     planos = pg.evaluate("""[...document.querySelectorAll('.plano')].map(p => ({
         preco: p.querySelector('.plano-preco').textContent,
         links: [...p.querySelectorAll('a')].map(a => a.href) }))""")
-    ok = len(planos) == 5 and all("5569992734320" in p["links"][0] and "5569993899461" in p["links"][1] for p in planos)
-    checar("planos: 5 cards, cada um com as duas lojas", ok and planos[0]["preco"] == "R$139,90", str(planos[0]))
+    # WhatsApp único da Recopa; a unidade vai escrita na mensagem
+    ok = len(planos) == 5 and all(
+        "wa.me/556993272099" in p["links"][0] and "1º Distrito" in parametro_texto(p["links"][0])
+        and "2º Distrito" in parametro_texto(p["links"][1]) for p in planos)
+    checar("planos: 5 cards do ilimitado, cada um com as duas unidades", ok and planos[0]["preco"] == "R$139,90/mês", str(planos[0])[:160])
     checar("planos: mensagem do WhatsApp com plano e valor",
-           "Cães até 2 kg (R$ 139,90)" in parametro_texto(planos[0]["links"][0]))
+           "Até 2 kg (R$ 139,90)" in parametro_texto(planos[0]["links"][0]))
+    pg.click('.planos-abas [role="tab"] >> nth=2')
+    quinzenal = pg.inner_text("#painel-plano-2 .plano-tabela")
+    checar("planos: aba quinzenal com tabela pelo curto/longo e raças",
+           "84,86" in quinzenal and "240,00" in quinzenal and "Chow Chow" in pg.inner_text("#painel-plano-2"), quinzenal[:80])
 
     # --- loja: filtros ---
     qtd = lambda: pg.locator(".produto").count()
@@ -367,7 +374,7 @@ def testar_funcoes(navegador):
     href2 = pg.get_attribute("#finalizar", "href")
     msg = parametro_texto(href2)
     checar("carrinho: pedido vai para a loja escolhida",
-           "wa.me/5569992734320" in href1 and "wa.me/5569993899461" in href2 and "2º Distrito" in msg, href2[:45])
+           "wa.me/556993272099" in href1 and "wa.me/556993272099" in href2 and "2º Distrito" in msg and "2º Distrito" not in parametro_texto(href1), href2[:45])
     checar("carrinho: mensagem com itens e total", "1x Ração premium cães adultos 15 kg" in msg and "Total: R$ 294,80" in msg, msg[:120])
     pg.keyboard.press("Escape")
     pg.reload(); pg.wait_for_load_state("networkidle")
@@ -467,7 +474,7 @@ def testar_planilha(navegador):
     pg.goto(BASE + ENDERECO["index"])
     pg.wait_for_load_state("networkidle")
     checar("banners da pasta do Drive substituem os padrão (link whatsapp:loja2)",
-           pg.locator(".carrossel-slide").count() == 1 and "5569993899461" in pg.get_attribute(".carrossel-slide a", "href"))
+           pg.locator(".carrossel-slide").count() == 1 and "556993272099" in pg.get_attribute(".carrossel-slide a", "href"))
     ctx.close()
 
     for descricao, resposta in [("fora do ar (erro 500)", (500, "erro")), ("resposta inválida", (200, "<html>"))]:
