@@ -1721,6 +1721,194 @@ h3 {
 }
 
 
+/* texto só para leitores de tela */
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Abas dos planos (Ilimitado / Semanal / Quinzenal) */
+.planos-abas {
+  display: inline-flex;
+  gap: 4px;
+  margin-bottom: 20px;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--cor-creme);
+}
+
+.planos-abas button {
+  padding: 9px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--cor-texto);
+  font: 700 0.9rem var(--fonte-texto);
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.planos-abas button[aria-selected="true"] {
+  background: var(--cor-superficie);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.planos-painel {
+  animation: painel-entra 0.3s ease;
+}
+
+@keyframes painel-entra {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.plano-consulte {
+  font-size: 0.6em;
+}
+
+/* Tabela semanal / quinzenal */
+.plano-tabela-caixa {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 18px 28px;
+  padding: 24px;
+  border: 1px solid var(--cor-linha);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+}
+
+.plano-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.plano-tabela th,
+.plano-tabela td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--cor-linha);
+  text-align: left;
+}
+
+.plano-tabela thead th {
+  color: var(--cor-suave);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.plano-tabela tbody th {
+  font-weight: 700;
+}
+
+.plano-tabela td {
+  font-family: var(--fonte-titulo);
+  font-size: 1.12rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.plano-tabela td small {
+  margin-right: 2px;
+  color: var(--cor-suave);
+  font-size: 0.6em;
+}
+
+.plano-tabela td small:not(:first-child) {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--fonte-texto);
+  font-size: 0.66em;
+  font-weight: 600;
+}
+
+.plano-tabela-junta {
+  vertical-align: middle;
+  background: color-mix(in srgb, var(--cor-creme) 45%, var(--cor-superficie));
+}
+
+.plano-racas {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.plano-raca {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--cor-creme);
+  font-weight: 700;
+}
+
+.plano-raca b {
+  font-family: var(--fonte-titulo);
+  font-size: 1.15rem;
+  white-space: nowrap;
+}
+
+.plano-raca small {
+  margin-right: 2px;
+  color: var(--cor-suave);
+  font-size: 0.6em;
+}
+
+.plano-tabela-rodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  grid-column: 1 / -1;
+}
+
+.plano-tabela-rodape .plano-botoes {
+  width: auto;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .plano-tabela-caixa {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .planos-abas {
+    display: flex;
+  }
+  .planos-abas button {
+    flex: 1;
+    padding: 9px 8px;
+  }
+  .plano-tabela-caixa {
+    padding: 16px;
+  }
+  .plano-tabela th,
+  .plano-tabela td {
+    padding: 10px 6px;
+  }
+  .plano-tabela td {
+    font-size: 0.98rem;
+  }
+  .plano-tabela-rodape .plano-botoes {
+    width: 100%;
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ==========================================================================
    8. Loja (montada por js/loja.js)
    ========================================================================== */

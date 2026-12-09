@@ -10,9 +10,10 @@
 window.RECOPA_PADRAO = {
   /* Códigos usados no HTML: data-wa="loja1|loja2|hospital", data-mail="petshop|hospital" */
   contatos: {
-    whatsapp_loja1: "69992734320",
-    whatsapp_loja2: "69993899461",
-    whatsapp_hospital: "69993272099", // conferido na fachada: (69) 99327-2099
+    /* Um único WhatsApp para todas as unidades (informado pela Recopa): +55 69 9327-2099 */
+    whatsapp_loja1: "6993272099",
+    whatsapp_loja2: "6993272099",
+    whatsapp_hospital: "6993272099",
     email_petshop: "recopapet@hotmail.com",
     email_hospital: "hospitalrecopa@gmail.com",
     instagram: "https://www.instagram.com/recopapetshop/",
@@ -31,14 +32,42 @@ window.RECOPA_PADRAO = {
       img_celular: "img/banners/04-transporte-pet-celular.webp", img_escuro_celular: "img/banners/04-transporte-pet-escuro-celular.webp", cor: "#ffd447", cor_escuro: "#2a2210", link: "#transporte", alt: "Transporte pet em carro elétrico e climatizado" },
   ],
 
-  /* Planos de banho ilimitado (valores enviados pela Recopa) */
+  /*
+   * Planos de banho (tabela de assinaturas da Recopa no OnePet, dez/2026).
+   * nome = aba do site (Banho ilimitado / Banho semanal / Banho quinzenal).
+   * pelagem = "curto" ou "longo" (vazio no ilimitado e nas raças).
+   * valor vazio = aparece "Consulte".
+   */
   planos: [
-    { nome: "Banho ilimitado", porte: "Cães até 2 kg", valor: "139,90", periodo: "", observacao: "Tosas e transporte não inclusos" },
-    { nome: "Banho ilimitado", porte: "Cães e gatos de 2 a 10 kg", valor: "189,90", periodo: "", observacao: "Tosas e transporte não inclusos" },
-    { nome: "Banho ilimitado", porte: "Cães de 11 a 20 kg", valor: "239,90", periodo: "", observacao: "Tosas e transporte não inclusos" },
-    { nome: "Banho ilimitado", porte: "Cães de 20 a 40 kg", valor: "289,90", periodo: "", observacao: "Tosas e transporte não inclusos" },
-    { nome: "Banho ilimitado", porte: "Cães acima de 40 kg", valor: "390,00", periodo: "", observacao: "Tosas e transporte não inclusos" },
+    { nome: "Banho ilimitado", porte: "Até 2 kg", pelagem: "", valor: "139,90", periodo: "mês", observacao: "Tosas e transporte não inclusos" },
+    { nome: "Banho ilimitado", porte: "2,1 a 10 kg", pelagem: "", valor: "189,90", periodo: "mês", observacao: "Tosas e transporte não inclusos" },
+    { nome: "Banho ilimitado", porte: "10,1 a 20 kg", pelagem: "", valor: "239,90", periodo: "mês", observacao: "Tosas e transporte não inclusos" },
+    { nome: "Banho ilimitado", porte: "20,1 a 40 kg", pelagem: "", valor: "289,90", periodo: "mês", observacao: "Tosas e transporte não inclusos" },
+    { nome: "Banho ilimitado", porte: "Acima de 40 kg", pelagem: "", valor: "390,00", periodo: "mês", observacao: "Tosas e transporte não inclusos" },
+    { nome: "Banho semanal", porte: "Até 2 kg", pelagem: "curto", valor: "160,00", periodo: "mês", observacao: "Tosas e transporte não inclusos" },
+    { nome: "Banho semanal", porte: "Até 2 kg", pelagem: "longo", valor: "", periodo: "mês", observacao: "Tosas e transporte não inclusos" },
+    { nome: "Banho semanal", porte: "2,1 a 10 kg", pelagem: "curto", valor: "180,00", periodo: "mês", observacao: "Tosas e transporte não inclusos" },
+    { nome: "Banho semanal", porte: "2,1 a 10 kg", pelagem: "longo", valor: "190,00", periodo: "mês", observacao: "Tosas e transporte não inclusos" },
+    { nome: "Banho semanal", porte: "10,1 a 20 kg", pelagem: "curto", valor: "250,00", periodo: "mês", observacao: "Tosas e transporte não inclusos" },
+    { nome: "Banho semanal", porte: "10,1 a 20 kg", pelagem: "longo", valor: "275,00", periodo: "mês", observacao: "Tosas e transporte não inclusos" },
+    { nome: "Banho semanal", porte: "20,1 a 40 kg", pelagem: "longo", valor: "320,00", periodo: "mês", observacao: "Tosas e transporte não inclusos" },
+    { nome: "Banho semanal", porte: "Acima de 40 kg", pelagem: "longo", valor: "380,00", periodo: "mês", observacao: "Tosas e transporte não inclusos" },
+    { nome: "Banho semanal", porte: "Acima de 20 kg", pelagem: "curto", valor: "", periodo: "mês", observacao: "Tosas e transporte não inclusos" },
+    { nome: "Banho quinzenal", porte: "Até 2 kg", pelagem: "curto", valor: "84,86", periodo: "mês", observacao: "Tosas e transporte não inclusos" },
+    { nome: "Banho quinzenal", porte: "Até 2 kg", pelagem: "longo", valor: "95,00", periodo: "mês", observacao: "Tosas e transporte não inclusos" },
+    { nome: "Banho quinzenal", porte: "2,1 a 10 kg", pelagem: "curto", valor: "100,00", periodo: "mês", observacao: "Tosas e transporte não inclusos" },
+    { nome: "Banho quinzenal", porte: "2,1 a 10 kg", pelagem: "longo", valor: "120,00", periodo: "mês", observacao: "Tosas e transporte não inclusos" },
+    { nome: "Banho quinzenal", porte: "10,1 a 20 kg", pelagem: "curto", valor: "170,00", periodo: "mês", observacao: "Tosas e transporte não inclusos" },
+    { nome: "Banho quinzenal", porte: "10,1 a 20 kg", pelagem: "longo", valor: "205,00", periodo: "mês", observacao: "Tosas e transporte não inclusos" },
+    { nome: "Banho quinzenal", porte: "20,1 a 40 kg", pelagem: "longo", valor: "215,00", periodo: "mês", observacao: "Tosas e transporte não inclusos" },
+    { nome: "Banho quinzenal", porte: "Acima de 40 kg", pelagem: "longo", valor: "240,00", periodo: "mês", observacao: "Tosas e transporte não inclusos" },
+    { nome: "Banho quinzenal", porte: "Acima de 20 kg", pelagem: "curto", valor: "195,00", periodo: "mês", observacao: "Tosas e transporte não inclusos" },
+    { nome: "Banho semanal", porte: "Chow Chow / Golden", pelagem: "", valor: "440,00", periodo: "mês", observacao: "Tosas e transporte não inclusos" },
+    { nome: "Banho semanal", porte: "Husky / Rottweiler / Pastor", pelagem: "", valor: "390,00", periodo: "mês", observacao: "Tosas e transporte não inclusos" },
+    { nome: "Banho quinzenal", porte: "Chow Chow / Golden", pelagem: "", valor: "290,00", periodo: "mês", observacao: "Tosas e transporte não inclusos" },
+    { nome: "Banho quinzenal", porte: "Husky / Rottweiler / Pastor", pelagem: "", valor: "260,00", periodo: "mês", observacao: "Tosas e transporte não inclusos" },
   ],
+
 
   /* Equipe veterinária */
   equipe: [
