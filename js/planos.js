@@ -26,7 +26,9 @@
   }
 
   function chave(texto) {
-    return String(texto || "").trim().toLowerCase();
+    return String(texto || "")
+      .trim()
+      .toLowerCase();
   }
 
   function precoTexto(valor) {
@@ -43,8 +45,16 @@
   function botoes(contatos, mensagem, curto) {
     return (
       '<div class="plano-botoes">' +
-      '<a class="botao escuro" href="' + Recopa.linkWhatsApp(contatos.whatsapp_loja1, mensagem + " (1º Distrito)") + '">' + (curto ? "1º Distrito" : "Assinar no 1º Distrito") + "</a>" +
-      '<a class="botao contorno" href="' + Recopa.linkWhatsApp(contatos.whatsapp_loja2, mensagem + " (2º Distrito)") + '">' + (curto ? "2º Distrito" : "Assinar no 2º Distrito") + "</a>" +
+      '<a class="botao escuro" href="' +
+      Recopa.linkWhatsApp(contatos.whatsapp_loja1, mensagem + " (1º Distrito)") +
+      '">' +
+      (curto ? "1º Distrito" : "Assinar no 1º Distrito") +
+      "</a>" +
+      '<a class="botao contorno" href="' +
+      Recopa.linkWhatsApp(contatos.whatsapp_loja2, mensagem + " (2º Distrito)") +
+      '">' +
+      (curto ? "2º Distrito" : "Assinar no 2º Distrito") +
+      "</a>" +
       "</div>"
     );
   }
@@ -58,14 +68,24 @@
     return (
       '<article class="plano">' +
       '<div class="plano-topo">' +
-      '<p class="plano-nome">' + Recopa.esc(plano.nome) + "</p>" +
-      '<span class="plano-porte" aria-hidden="true">' + porte + "</span>" +
+      '<p class="plano-nome">' +
+      Recopa.esc(plano.nome) +
+      "</p>" +
+      '<span class="plano-porte" aria-hidden="true">' +
+      porte +
+      "</span>" +
       "</div>" +
-      "<h3>" + Recopa.esc(plano.porte) + "</h3>" +
-      '<p class="plano-preco">' + precoHtml(plano.valor, plano.periodo) + "</p>" +
+      "<h3>" +
+      Recopa.esc(plano.porte) +
+      "</h3>" +
+      '<p class="plano-preco">' +
+      precoHtml(plano.valor, plano.periodo) +
+      "</p>" +
       '<p class="plano-escolha">Assinar na unidade:</p>' +
       botoes(contatos, mensagem, true) +
-      '<p class="plano-rodape">' + Recopa.esc(plano.observacao || "Tosas e transporte não inclusos") + "</p>" +
+      '<p class="plano-rodape">' +
+      Recopa.esc(plano.observacao || "Tosas e transporte não inclusos") +
+      "</p>" +
       "</article>"
     );
   }
@@ -87,33 +107,47 @@
       var longo = porPelagem.longo[faixa];
       var celulaCurto;
       if (curto) celulaCurto = "<td>" + precoHtml(curto.valor, periodo) + "</td>";
-      else if (curtoAcima20 && i === 3) celulaCurto = '<td rowspan="2" class="plano-tabela-junta">' + precoHtml(curtoAcima20.valor, periodo) + "<small>acima de 20 kg</small></td>";
+      else if (curtoAcima20 && i === 3)
+        celulaCurto =
+          '<td rowspan="2" class="plano-tabela-junta">' + precoHtml(curtoAcima20.valor, periodo) + "<small>acima de 20 kg</small></td>";
       else if (curtoAcima20 && i === 4) celulaCurto = "";
       else celulaCurto = "<td>–</td>";
       return (
-        '<tr><th scope="row">' + Recopa.esc(faixa.charAt(0).toUpperCase() + faixa.slice(1)) + "</th>" +
+        '<tr><th scope="row">' +
+        Recopa.esc(faixa.charAt(0).toUpperCase() + faixa.slice(1)) +
+        "</th>" +
         celulaCurto +
-        "<td>" + (longo ? precoHtml(longo.valor, periodo) : "–") + "</td></tr>"
+        "<td>" +
+        (longo ? precoHtml(longo.valor, periodo) : "–") +
+        "</td></tr>"
       );
     }).join("");
 
     var cartoesRacas = racas.length
       ? '<div class="plano-racas"><p class="plano-escolha">Raças com preço especial</p>' +
-        racas.map(function (r) {
-          return '<div class="plano-raca"><span>' + Recopa.esc(r.porte) + "</span><b>" + precoHtml(r.valor, periodo) + "</b></div>";
-        }).join("") +
+        racas
+          .map(function (r) {
+            return '<div class="plano-raca"><span>' + Recopa.esc(r.porte) + "</span><b>" + precoHtml(r.valor, periodo) + "</b></div>";
+          })
+          .join("") +
         "</div>"
       : "";
 
     var observacao = (lista[0] && lista[0].observacao) || "Tosas e transporte não inclusos";
     return (
       '<div class="plano-tabela-caixa">' +
-      '<table class="plano-tabela"><caption class="visualmente-oculto">' + Recopa.esc(nome) + " – preços por porte e pelagem</caption>" +
+      '<table class="plano-tabela"><caption class="visualmente-oculto">' +
+      Recopa.esc(nome) +
+      " – preços por porte e pelagem</caption>" +
       '<thead><tr><th scope="col">Porte</th><th scope="col">Pelo curto</th><th scope="col">Pelo longo</th></tr></thead>' +
-      "<tbody>" + linhas + "</tbody></table>" +
+      "<tbody>" +
+      linhas +
+      "</tbody></table>" +
       cartoesRacas +
       '<div class="plano-tabela-rodape">' +
-      '<p class="plano-rodape">' + Recopa.esc(observacao) + "</p>" +
+      '<p class="plano-rodape">' +
+      Recopa.esc(observacao) +
+      "</p>" +
       botoes(contatos, "Olá! Tenho interesse na assinatura de " + nome.toLowerCase() + ".", false) +
       "</div></div>"
     );
@@ -132,23 +166,56 @@
       grupos[indice[nome]].itens.push(p);
     });
 
-    var abas = grupos.length > 1
-      ? '<div class="planos-abas" role="tablist" aria-label="Tipo de plano">' +
-        grupos.map(function (g, i) {
-          return '<button type="button" role="tab" id="aba-plano-' + i + '" aria-controls="painel-plano-' + i + '" aria-selected="' + (i ? "false" : "true") + '"' + (i ? ' tabindex="-1"' : "") + ">" + Recopa.esc(rotuloAba(g.nome)) + "</button>";
-        }).join("") +
-        "</div>"
-      : "";
+    var abas =
+      grupos.length > 1
+        ? '<div class="planos-abas" role="tablist" aria-label="Tipo de plano">' +
+          grupos
+            .map(function (g, i) {
+              return (
+                '<button type="button" role="tab" id="aba-plano-' +
+                i +
+                '" aria-controls="painel-plano-' +
+                i +
+                '" aria-selected="' +
+                (i ? "false" : "true") +
+                '"' +
+                (i ? ' tabindex="-1"' : "") +
+                ">" +
+                Recopa.esc(rotuloAba(g.nome)) +
+                "</button>"
+              );
+            })
+            .join("") +
+          "</div>"
+        : "";
 
-    var paineis = grupos.map(function (g, i) {
-      var temPelagem = g.itens.some(function (p) {
-        return p.pelagem;
-      });
-      var conteudo = temPelagem
-        ? tabela(g.nome, g.itens, d.contatos)
-        : '<div class="planos">' + g.itens.map(function (p, k) { return cardIlimitado(p, k, d.contatos); }).join("") + "</div>";
-      return '<div class="planos-painel" role="tabpanel" id="painel-plano-' + i + '" aria-labelledby="aba-plano-' + i + '"' + (i ? " hidden" : "") + ">" + conteudo + "</div>";
-    }).join("");
+    var paineis = grupos
+      .map(function (g, i) {
+        var temPelagem = g.itens.some(function (p) {
+          return p.pelagem;
+        });
+        var conteudo = temPelagem
+          ? tabela(g.nome, g.itens, d.contatos)
+          : '<div class="planos">' +
+            g.itens
+              .map(function (p, k) {
+                return cardIlimitado(p, k, d.contatos);
+              })
+              .join("") +
+            "</div>";
+        return (
+          '<div class="planos-painel" role="tabpanel" id="painel-plano-' +
+          i +
+          '" aria-labelledby="aba-plano-' +
+          i +
+          '"' +
+          (i ? " hidden" : "") +
+          ">" +
+          conteudo +
+          "</div>"
+        );
+      })
+      .join("");
 
     raiz.innerHTML = abas + paineis;
 
@@ -175,7 +242,13 @@
 
     /* "a partir de R$ ..." no topo acompanha o banho ilimitado mais barato */
     var base = grupos[0] ? grupos[0].itens : [];
-    var precos = base.map(function (p) { return Recopa.lerPreco(p.valor); }).filter(function (v) { return v != null; });
+    var precos = base
+      .map(function (p) {
+        return Recopa.lerPreco(p.valor);
+      })
+      .filter(function (v) {
+        return v != null;
+      });
     if (precos.length) {
       var menor = Math.min.apply(null, precos).toLocaleString("pt-BR", { minimumFractionDigits: 2 });
       document.querySelectorAll("[data-preco-minimo]").forEach(function (el) {

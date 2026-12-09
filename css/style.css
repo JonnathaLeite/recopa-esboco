@@ -1,5 +1,36 @@
-/* Fontes hospedadas no próprio site (sem depender do Google Fonts).
-   Conjunto "latin": cobre o português (acentos, ç, ã, õ). */
+/* ==========================================================================
+   RECOPA · Petshop e Hospital Veterinário 24h
+   --------------------------------------------------------------------------
+   Índice
+     0.  Fontes
+     1.  Variáveis e base
+     2.  Utilitários (container, seção, textos, botões, ícones)
+     3.  Cabeçalho e menu
+     4.  Carrossel de banners
+     5.  Página inicial (apresentação, capa, atalhos, transporte, aplicativo)
+     6.  Topo das páginas internas
+     7.  Planos de banho
+     8.  Loja (filtros, produtos, carrinho)
+     9.  Hospital (procedimentos, equipe, localização, mapa)
+     10. Rodapé
+     11. Página de texto (Política de Privacidade)
+     12. Modo escuro e chave sol/lua
+     13. WhatsApp flutuante
+     14. Acessibilidade e movimento
+
+   Pontos de quebra (largura máxima):
+     1100px  vitrine com 3 produtos por linha
+     1024px  ajustes de tablet deitado (a partir de 681px)
+     1000px  planos 3 + 2
+      900px  tablet: colunas viram uma só, menu ocupa a largura toda
+      680px  celular
+      389px  celulares estreitos (menu mais compacto)
+      370px  celulares bem estreitos
+   ========================================================================== */
+
+/* ==========================================================================
+   0. Fontes (hospedadas no próprio site; conjunto "latin" cobre o português)
+   ========================================================================== */
 @font-face {
   font-family: "Inter";
   font-style: normal;
@@ -39,33 +70,6 @@
   font-display: swap;
   src: url("../fontes/poppins-800.woff2") format("woff2");
 }
-
-/* ==========================================================================
-   RECOPA · Petshop e Hospital Veterinário 24h
-   --------------------------------------------------------------------------
-   Índice
-     1.  Variáveis e base
-     2.  Utilitários (container, seção, textos, botões, ícones)
-     3.  Cabeçalho e menu
-     4.  Carrossel de banners
-     5.  Página inicial (apresentação, capa, atalhos, transporte, aplicativo)
-     6.  Topo das páginas internas
-     7.  Planos de banho
-     8.  Loja (filtros, produtos, carrinho)
-     9.  Hospital (procedimentos, equipe, localização, mapa)
-     10. Rodapé
-     11. Página de texto (Política de Privacidade)
-     12. Acessibilidade e movimento
-
-   Pontos de quebra (largura máxima):
-     1100px  vitrine com 3 produtos por linha
-     1000px  planos 3 + 2
-      900px  tablet: colunas viram uma só, menu ocupa a largura toda
-      680px  celular
-      389px  celulares estreitos (menu mais compacto)
-      370px  celulares bem estreitos
-   ========================================================================== */
-
 
 /* ==========================================================================
    1. Variáveis e base
@@ -173,7 +177,6 @@ h3 {
     font-size: 1.45rem;
   }
 }
-
 
 /* ==========================================================================
    2. Utilitários
@@ -320,7 +323,6 @@ h3 {
     flex: 1 1 auto;
   }
 }
-
 
 /* ==========================================================================
    3. Cabeçalho e menu
@@ -570,7 +572,6 @@ h3 {
   }
 }
 
-
 /* ==========================================================================
    4. Carrossel de banners
    ========================================================================== */
@@ -722,7 +723,9 @@ h3 {
   background: rgba(255, 255, 255, 0.9);
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.22); /* aparece em fundo claro e escuro */
   cursor: pointer;
-  transition: width 0.3s, background 0.3s;
+  transition:
+    width 0.3s,
+    background 0.3s;
 }
 
 .carrossel-pontos button[aria-current="true"] {
@@ -765,7 +768,6 @@ h3 {
   }
 }
 
-
 /* ==========================================================================
    5. Página inicial
    ========================================================================== */
@@ -799,7 +801,8 @@ h3 {
   bottom: -0.12em;
   z-index: -1;
   height: 0.34em;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24' preserveAspectRatio='none'%3E%3Cpath d='M4 17C60 7 140 4 296 9' fill='none' stroke='%23ffc622' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24' preserveAspectRatio='none'%3E%3Cpath d='M4 17C60 7 140 4 296 9' fill='none' stroke='%23ffc622' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
 }
 
 /* linha de confiança abaixo dos botões */
@@ -900,14 +903,7 @@ h3 {
   font-size: 0.5em;
 }
 
-
-
 /* atalho de urgência dentro do card 24h */
-
-
-
-
-
 
 .capa-pet {
   position: absolute;
@@ -948,16 +944,12 @@ h3 {
 }
 
 .atalho-petshop {
-  background:
-    radial-gradient(circle at 82% 70%, #ffe27a 0, transparent 55%),
-    var(--cor-amarela);
+  background: radial-gradient(circle at 82% 70%, #ffe27a 0, transparent 55%), var(--cor-amarela);
   color: var(--cor-tinta);
 }
 
 .atalho-hospital {
-  background:
-    radial-gradient(circle at 80% 75%, #59420a 0, transparent 58%),
-    #161616;
+  background: radial-gradient(circle at 80% 75%, #59420a 0, transparent 58%), #161616;
   color: #fff;
 }
 
@@ -1082,7 +1074,6 @@ h3 {
   }
 }
 
-
 /* --- Transporte pet --- */
 .transporte {
   display: grid;
@@ -1098,7 +1089,6 @@ h3 {
 .transporte-texto {
   min-width: 0;
 }
-
 
 .transporte h2 {
   margin: 6px 0 8px;
@@ -1180,9 +1170,7 @@ h3 {
   overflow: hidden;
   padding: 36px 48px 0;
   border-radius: 22px;
-  background:
-    radial-gradient(circle at 85% 30%, #59420a 0, transparent 55%),
-    #161616;
+  background: radial-gradient(circle at 85% 30%, #59420a 0, transparent 55%), #161616;
   color: #fff;
 }
 
@@ -1303,8 +1291,6 @@ h3 {
   background: #161616;
 }
 
-
-
 @media (min-width: 681px) and (max-width: 1024px) {
   .capa {
     min-height: 340px;
@@ -1418,8 +1404,6 @@ h3 {
   }
 }
 
-
-
 /* ==========================================================================
    6. Topo das páginas internas (Petshop e Hospital)
    ========================================================================== */
@@ -1452,9 +1436,7 @@ h3 {
 }
 
 .pagina-foto-petshop {
-  background:
-    radial-gradient(circle at 55% 75%, #ffe27a 0, transparent 55%),
-    var(--cor-amarela);
+  background: radial-gradient(circle at 55% 75%, #ffe27a 0, transparent 55%), var(--cor-amarela);
 }
 
 .pagina-foto-petshop img {
@@ -1464,9 +1446,7 @@ h3 {
 }
 
 .pagina-foto-hospital {
-  background:
-    radial-gradient(circle at 55% 80%, #59420a 0, transparent 60%),
-    #161616;
+  background: radial-gradient(circle at 55% 80%, #59420a 0, transparent 60%), #161616;
 }
 
 .pagina-foto-hospital img {
@@ -1531,9 +1511,6 @@ h3 {
   background: var(--cor-amarela);
 }
 
-
-
-
 @media (max-width: 900px) {
   .pagina-topo {
     grid-template-columns: 1fr;
@@ -1554,7 +1531,6 @@ h3 {
     left: 14px;
   }
 }
-
 
 /* ==========================================================================
    7. Planos de banho (cards montados por js/planos.js)
@@ -1612,11 +1588,21 @@ h3 {
   background: var(--cor-linha);
 }
 
-.plano-porte i:nth-child(1) { height: 30%; }
-.plano-porte i:nth-child(2) { height: 45%; }
-.plano-porte i:nth-child(3) { height: 62%; }
-.plano-porte i:nth-child(4) { height: 80%; }
-.plano-porte i:nth-child(5) { height: 100%; }
+.plano-porte i:nth-child(1) {
+  height: 30%;
+}
+.plano-porte i:nth-child(2) {
+  height: 45%;
+}
+.plano-porte i:nth-child(3) {
+  height: 62%;
+}
+.plano-porte i:nth-child(4) {
+  height: 80%;
+}
+.plano-porte i:nth-child(5) {
+  height: 100%;
+}
 
 .plano-porte i.acesa {
   background: var(--cor-amarela);
@@ -1628,7 +1614,6 @@ h3 {
   font-size: 0.76rem;
   font-weight: 600;
 }
-
 
 .plano-nome {
   color: var(--cor-ouro);
@@ -1719,7 +1704,6 @@ h3 {
     flex-basis: 100%;
   }
 }
-
 
 /* texto só para leitores de tela */
 .visualmente-oculto {
@@ -2097,7 +2081,11 @@ h3 {
   place-items: center;
   aspect-ratio: 1;
   border-bottom: 1px solid var(--cor-linha);
-  background: radial-gradient(circle at 50% 55%, color-mix(in srgb, var(--cor-creme) 70%, var(--cor-superficie)) 0, var(--cor-superficie) 72%);
+  background: radial-gradient(
+    circle at 50% 55%,
+    color-mix(in srgb, var(--cor-creme) 70%, var(--cor-superficie)) 0,
+    var(--cor-superficie) 72%
+  );
 }
 
 .produto-imagem svg {
@@ -2204,10 +2192,11 @@ h3 {
 }
 
 /* --- Carrinho --- */
+/* fica ao lado do botão flutuante do WhatsApp */
 .carrinho-botao {
   position: fixed;
-  right: 18px;
-  bottom: 18px;
+  right: 88px;
+  bottom: 24px;
   z-index: 30;
   display: flex;
   align-items: center;
@@ -2261,7 +2250,9 @@ h3 {
   background: var(--cor-superficie);
   transform: translateX(105%);
   /* visibility evita que o teclado alcance o carrinho fechado */
-  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0.35s;
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0s linear 0.35s;
   visibility: hidden;
 }
 
@@ -2407,7 +2398,10 @@ h3 {
   opacity: 0;
   visibility: hidden;
   transform: translate(-50%, 120px);
-  transition: transform 0.3s, opacity 0.3s, visibility 0s linear 0.3s;
+  transition:
+    transform 0.3s,
+    opacity 0.3s,
+    visibility 0s linear 0.3s;
 }
 
 .aviso-flutuante.is-visivel {
@@ -2500,8 +2494,8 @@ h3 {
     padding: 6px 9px;
   }
   .carrinho-botao {
-    right: 12px;
-    bottom: 12px;
+    right: 78px;
+    bottom: 20px;
     padding: 10px 14px;
     font-size: 0.88rem;
   }
@@ -2513,7 +2507,6 @@ h3 {
     width: 100%;
   }
 }
-
 
 /* ==========================================================================
    9. Hospital
@@ -2534,7 +2527,9 @@ h3 {
   border: 1px solid var(--cor-linha);
   border-radius: var(--raio);
   background: var(--cor-superficie);
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
 }
 
 .procedimento:hover {
@@ -2742,7 +2737,9 @@ h3 {
   border: 5px solid var(--cor-superficie);
   border-radius: 14px;
   background: #eceae3;
-  box-shadow: 0 0 0 1px var(--cor-linha), 0 12px 30px rgba(0, 0, 0, 0.12);
+  box-shadow:
+    0 0 0 1px var(--cor-linha),
+    0 12px 30px rgba(0, 0, 0, 0.12);
 }
 
 [data-tema="escuro"] .mapa {
@@ -2888,7 +2885,6 @@ h3 {
     font-size: 0.8rem;
   }
 }
-
 
 /* ==========================================================================
    10. Rodapé
@@ -3088,7 +3084,6 @@ h3 {
   }
 }
 
-
 /* ==========================================================================
    11. Página de texto (Política de Privacidade)
    ========================================================================== */
@@ -3145,9 +3140,8 @@ h3 {
   }
 }
 
-
 /* ==========================================================================
-   Modo escuro (js/tema.js define data-tema no <html>; botão sol/lua no topo)
+   12. Modo escuro e chave sol/lua (o tema é definido no <head> de cada página)
    ========================================================================== */
 :root[data-tema="escuro"] {
   color-scheme: dark;
@@ -3190,7 +3184,6 @@ h3 {
 [data-tema="escuro"] .vet-foto {
   background: linear-gradient(135deg, #2a2414, #3a3016);
 }
-
 
 [data-tema="escuro"] .carrossel-pontos button[aria-current="true"] {
   background: var(--cor-amarela);
@@ -3297,9 +3290,8 @@ h3 {
   }
 }
 
-
 /* ==========================================================================
-   WhatsApp flutuante (todas as páginas): botão fixo no canto + mini menu
+   13. WhatsApp flutuante (todas as páginas): botão fixo no canto + mini menu
    ========================================================================== */
 .wa-flutuante {
   position: fixed;
@@ -3457,12 +3449,6 @@ h3 {
   height: 19px;
 }
 
-/* na página Petshop, o carrinho fica ao lado do WhatsApp */
-.carrinho-botao {
-  right: 88px !important;
-  bottom: 24px !important;
-}
-
 @media (max-width: 680px) {
   .wa-flutuante {
     right: 14px;
@@ -3472,14 +3458,10 @@ h3 {
     width: 54px;
     height: 54px;
   }
-  .carrinho-botao {
-    right: 78px !important;
-    bottom: 20px !important;
-  }
 }
 
 /* ==========================================================================
-   12. Acessibilidade e movimento
+   14. Acessibilidade e movimento
    ========================================================================== */
 a:focus-visible,
 button:focus-visible,

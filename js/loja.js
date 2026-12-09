@@ -28,15 +28,19 @@
     bag: '<svg viewBox="0 0 100 120"><path d="M20 15h60l8 95H12z" fill="#fff" stroke="#171717" stroke-width="3" stroke-linejoin="round"/><path d="M20 15l6 12h48l6-12" fill="none" stroke="#171717" stroke-width="3"/><circle cx="50" cy="66" r="17" fill="#ffc622" stroke="#171717" stroke-width="3"/><rect x="30" y="92" width="40" height="6" rx="3" fill="#171717"/></svg>',
     can: '<svg viewBox="0 0 100 100"><ellipse cx="50" cy="28" rx="34" ry="10" fill="#fff" stroke="#171717" stroke-width="3"/><path d="M16 28v44c0 6 15 10 34 10s34-4 34-10V28" fill="#fff" stroke="#171717" stroke-width="3"/><rect x="17" y="44" width="66" height="20" fill="#ffc622"/></svg>',
     bone: '<svg viewBox="0 0 120 60"><path d="M28 18a12 12 0 1 0-6 22h76a12 12 0 1 0 6-22 12 12 0 1 0-12-6H34a12 12 0 0 0-6 6z" fill="#fff" stroke="#171717" stroke-width="3" stroke-linejoin="round"/></svg>',
-    bottle: '<svg viewBox="0 0 80 120"><rect x="30" y="8" width="20" height="14" rx="3" fill="#ffc622" stroke="#171717" stroke-width="3"/><path d="M22 22h36l6 12v74H16V34z" fill="#fff" stroke="#171717" stroke-width="3" stroke-linejoin="round"/><rect x="22" y="52" width="36" height="30" rx="4" fill="#fff0b8"/></svg>',
+    bottle:
+      '<svg viewBox="0 0 80 120"><rect x="30" y="8" width="20" height="14" rx="3" fill="#ffc622" stroke="#171717" stroke-width="3"/><path d="M22 22h36l6 12v74H16V34z" fill="#fff" stroke="#171717" stroke-width="3" stroke-linejoin="round"/><rect x="22" y="52" width="36" height="30" rx="4" fill="#fff0b8"/></svg>',
     pad: '<svg viewBox="0 0 110 90"><rect x="10" y="14" width="90" height="62" rx="8" fill="#fff" stroke="#171717" stroke-width="3"/><rect x="24" y="26" width="62" height="38" rx="6" fill="#fff0b8"/></svg>',
     sack: '<svg viewBox="0 0 100 110"><path d="M22 20h56l6 80H16z" fill="#fff" stroke="#171717" stroke-width="3" stroke-linejoin="round"/><path d="M24 20c8-8 44-8 52 0" fill="none" stroke="#171717" stroke-width="3"/><rect x="28" y="50" width="44" height="24" rx="5" fill="#ffc622"/></svg>',
-    brush: '<svg viewBox="0 0 120 60"><rect x="8" y="26" width="78" height="10" rx="5" fill="#fff" stroke="#171717" stroke-width="3"/><rect x="84" y="16" width="26" height="22" rx="4" fill="#ffc622" stroke="#171717" stroke-width="3"/></svg>',
-    collar: '<svg viewBox="0 0 100 100"><circle cx="50" cy="46" r="30" fill="none" stroke="#171717" stroke-width="10"/><circle cx="50" cy="46" r="30" fill="none" stroke="#ffc622" stroke-width="3" stroke-dasharray="4 6"/><circle cx="50" cy="84" r="9" fill="#ffc622" stroke="#171717" stroke-width="3"/></svg>',
+    brush:
+      '<svg viewBox="0 0 120 60"><rect x="8" y="26" width="78" height="10" rx="5" fill="#fff" stroke="#171717" stroke-width="3"/><rect x="84" y="16" width="26" height="22" rx="4" fill="#ffc622" stroke="#171717" stroke-width="3"/></svg>',
+    collar:
+      '<svg viewBox="0 0 100 100"><circle cx="50" cy="46" r="30" fill="none" stroke="#171717" stroke-width="10"/><circle cx="50" cy="46" r="30" fill="none" stroke="#ffc622" stroke-width="3" stroke-dasharray="4 6"/><circle cx="50" cy="84" r="9" fill="#ffc622" stroke="#171717" stroke-width="3"/></svg>',
     bed: '<svg viewBox="0 0 120 80"><ellipse cx="60" cy="52" rx="52" ry="22" fill="#fff" stroke="#171717" stroke-width="3"/><ellipse cx="60" cy="48" rx="34" ry="12" fill="#ffc622" opacity=".6"/></svg>',
     bowl: '<svg viewBox="0 0 120 70"><path d="M14 24h92l-10 34H24z" fill="#fff" stroke="#171717" stroke-width="3" stroke-linejoin="round"/><ellipse cx="60" cy="24" rx="46" ry="8" fill="#ffc622" stroke="#171717" stroke-width="3"/></svg>',
     ball: '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" fill="#ffc622" stroke="#171717" stroke-width="3"/><path d="M18 36c20 10 44 10 64 0M18 64c20-10 44-10 64 0" fill="none" stroke="#171717" stroke-width="3"/></svg>',
-    tower: '<svg viewBox="0 0 100 120"><rect x="20" y="96" width="60" height="12" rx="4" fill="#fff" stroke="#171717" stroke-width="3"/><rect x="42" y="30" width="16" height="66" fill="#fff0b8" stroke="#171717" stroke-width="3"/><rect x="24" y="18" width="52" height="14" rx="5" fill="#ffc622" stroke="#171717" stroke-width="3"/></svg>',
+    tower:
+      '<svg viewBox="0 0 100 120"><rect x="20" y="96" width="60" height="12" rx="4" fill="#fff" stroke="#171717" stroke-width="3"/><rect x="42" y="30" width="16" height="66" fill="#fff0b8" stroke="#171717" stroke-width="3"/><rect x="24" y="18" width="52" height="14" rx="5" fill="#ffc622" stroke="#171717" stroke-width="3"/></svg>',
   };
 
   /** Escolhe a ilustração pelo nome do produto quando a planilha não informa o ícone. */
@@ -68,7 +72,9 @@
       })
       .map(function (l) {
         var sub = l.subcategoria || l.categoria;
-        var icone = String(l.icone || "").toLowerCase().trim();
+        var icone = String(l.icone || "")
+          .toLowerCase()
+          .trim();
         return {
           id: Recopa.normalizar(l.categoria + "|" + sub + "|" + l.nome).replace(/[^a-z0-9]+/g, "-"),
           categoria: l.categoria,
@@ -110,15 +116,29 @@
         }, 0);
         return (
           "<li>" +
-          '<button class="filtro-categoria" type="button" data-categoria="' + Recopa.esc(cat) + '" aria-expanded="false">' +
-          "<span>" + Recopa.esc(cat) + '</span><span><span class="contagem">' + totalCat + '</span><span class="seta" aria-hidden="true">›</span></span>' +
+          '<button class="filtro-categoria" type="button" data-categoria="' +
+          Recopa.esc(cat) +
+          '" aria-expanded="false">' +
+          "<span>" +
+          Recopa.esc(cat) +
+          '</span><span><span class="contagem">' +
+          totalCat +
+          '</span><span class="seta" aria-hidden="true">›</span></span>' +
           "</button>" +
           '<ul class="subcategorias">' +
           Object.keys(subs)
             .map(function (sub) {
               return (
-                '<li><button class="filtro-sub" type="button" data-categoria="' + Recopa.esc(cat) + '" data-sub="' + Recopa.esc(sub) + '">' +
-                "<span>" + Recopa.esc(sub) + '</span><span class="contagem">' + subs[sub] + "</span></button></li>"
+                '<li><button class="filtro-sub" type="button" data-categoria="' +
+                Recopa.esc(cat) +
+                '" data-sub="' +
+                Recopa.esc(sub) +
+                '">' +
+                "<span>" +
+                Recopa.esc(sub) +
+                '</span><span class="contagem">' +
+                subs[sub] +
+                "</span></button></li>"
               );
             })
             .join("") +
@@ -148,16 +168,28 @@
       : ILUSTRACOES[p.ilustracao];
     return (
       '<article class="produto">' +
-      '<div class="produto-imagem' + (p.foto ? " tem-foto" : "") + '">' +
+      '<div class="produto-imagem' +
+      (p.foto ? " tem-foto" : "") +
+      '">' +
       (p.selo ? '<span class="produto-selo">' + Recopa.esc(p.selo) + "</span>" : "") +
       imagem +
       "</div>" +
       '<div class="produto-corpo">' +
-      '<span class="produto-categoria">' + Recopa.esc(p.sub) + "</span>" +
-      "<h3>" + Recopa.esc(p.nome) + "</h3>" +
+      '<span class="produto-categoria">' +
+      Recopa.esc(p.sub) +
+      "</span>" +
+      "<h3>" +
+      Recopa.esc(p.nome) +
+      "</h3>" +
       '<div class="produto-linha">' +
-      '<span class="produto-preco">' + Recopa.formatarPreco(p.preco) + "</span>" +
-      '<button class="produto-adicionar" type="button" data-id="' + Recopa.esc(p.id) + '" aria-label="Adicionar ' + Recopa.esc(p.nome) + ' ao carrinho">Adicionar</button>' +
+      '<span class="produto-preco">' +
+      Recopa.formatarPreco(p.preco) +
+      "</span>" +
+      '<button class="produto-adicionar" type="button" data-id="' +
+      Recopa.esc(p.id) +
+      '" aria-label="Adicionar ' +
+      Recopa.esc(p.nome) +
+      ' ao carrinho">Adicionar</button>' +
       "</div></div></article>"
     );
   }
@@ -171,9 +203,18 @@
       );
     });
 
-    if (estado.ordem === "menor") lista.sort(function (a, b) { return (a.preco || 0) - (b.preco || 0); });
-    if (estado.ordem === "maior") lista.sort(function (a, b) { return (b.preco || 0) - (a.preco || 0); });
-    if (estado.ordem === "nome") lista.sort(function (a, b) { return a.nome.localeCompare(b.nome, "pt-BR"); });
+    if (estado.ordem === "menor")
+      lista.sort(function (a, b) {
+        return (a.preco || 0) - (b.preco || 0);
+      });
+    if (estado.ordem === "maior")
+      lista.sort(function (a, b) {
+        return (b.preco || 0) - (a.preco || 0);
+      });
+    if (estado.ordem === "nome")
+      lista.sort(function (a, b) {
+        return a.nome.localeCompare(b.nome, "pt-BR");
+      });
 
     var visiveis = lista.slice(0, estado.limite);
     var restantes = lista.length - visiveis.length;
@@ -313,11 +354,21 @@
             var p = produtoPorId(id);
             return (
               '<div class="carrinho-item">' +
-              '<div class="carrinho-item-info"><b>' + Recopa.esc(p.nome) + "</b>" + Recopa.formatarPreco(p.preco) + "</div>" +
+              '<div class="carrinho-item-info"><b>' +
+              Recopa.esc(p.nome) +
+              "</b>" +
+              Recopa.formatarPreco(p.preco) +
+              "</div>" +
               '<div class="quantidade">' +
-              '<button type="button" data-mudar="-1" data-id="' + Recopa.esc(id) + '" aria-label="Diminuir">−</button>' +
-              "<span>" + carrinho[id] + "</span>" +
-              '<button type="button" data-mudar="1" data-id="' + Recopa.esc(id) + '" aria-label="Aumentar">+</button>' +
+              '<button type="button" data-mudar="-1" data-id="' +
+              Recopa.esc(id) +
+              '" aria-label="Diminuir">−</button>' +
+              "<span>" +
+              carrinho[id] +
+              "</span>" +
+              '<button type="button" data-mudar="1" data-id="' +
+              Recopa.esc(id) +
+              '" aria-label="Aumentar">+</button>' +
               "</div></div>"
             );
           })
@@ -332,9 +383,12 @@
       return "• " + carrinho[id] + "x " + p.nome + " — " + Recopa.formatarPreco((p.preco || 0) * carrinho[id]);
     });
     var mensagem =
-      "Olá! Gostaria de fazer este pedido na loja Recopa (" + nomeUnidade + "):\n\n" +
+      "Olá! Gostaria de fazer este pedido na loja Recopa (" +
+      nomeUnidade +
+      "):\n\n" +
       linhas.join("\n") +
-      "\n\nTotal: " + Recopa.formatarPreco(total) +
+      "\n\nTotal: " +
+      Recopa.formatarPreco(total) +
       "\n\nVou retirar na loja / quero entrega (endereço: )";
 
     var finalizar = $("#finalizar");

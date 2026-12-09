@@ -45,23 +45,36 @@
     img.crossOrigin = "anonymous";
     img.onload = function () {
       try {
-        var w = 48, h = 12, borda = 3;
+        var w = 48,
+          h = 12,
+          borda = 3;
         var tela = document.createElement("canvas");
         tela.width = w;
         tela.height = h;
         var ctx = tela.getContext("2d", { willReadFrequently: true });
         ctx.drawImage(img, 0, 0, w, h);
         var px = ctx.getImageData(0, 0, w, h).data;
-        var soma = [0, 0, 0], n = 0;
+        var soma = [0, 0, 0],
+          n = 0;
         for (var y = 0; y < h; y++) {
           for (var x = 0; x < w; x++) {
             if (x >= borda && x < w - borda) continue;
             var i = (y * w + x) * 4;
-            soma[0] += px[i]; soma[1] += px[i + 1]; soma[2] += px[i + 2];
+            soma[0] += px[i];
+            soma[1] += px[i + 1];
+            soma[2] += px[i + 2];
             n++;
           }
         }
-        pronto("rgb(" + soma.map(function (v) { return Math.round(v / n); }).join(", ") + ")");
+        pronto(
+          "rgb(" +
+            soma
+              .map(function (v) {
+                return Math.round(v / n);
+              })
+              .join(", ") +
+            ")",
+        );
       } catch {
         pronto(null); /* imagem de outro site que não permite leitura */
       }
@@ -124,7 +137,6 @@
     prepararCores(bannersAtuais);
   }
 
-
   /** Só aceita links http(s), tel:, mailto: ou do próprio site (bloqueia "javascript:" e afins). */
   function linkSeguro(link) {
     link = String(link || "").trim();
@@ -151,8 +163,7 @@
        é reaproveitado, para a tela não trocar a imagem à toa */
     var inicial = trilho.querySelector(".carrossel-inicial");
     var raizBanner = document.documentElement.getAttribute("data-banner");
-    var reaproveitar =
-      inicial && raizBanner && todosComCelular && !banners[0].link && banners[0].img === raizBanner + ".webp";
+    var reaproveitar = inicial && raizBanner && todosComCelular && !banners[0].link && banners[0].img === raizBanner + ".webp";
     if (inicial && !reaproveitar) inicial.remove();
 
     var html = banners
@@ -164,15 +175,25 @@
           (todosComCelular
             ? '<source media="' + CELULAR + '" srcset="' + Recopa.esc(Recopa.caminho(imagemCelular(b))) + '" width="800" height="400">'
             : "") +
-          '<img src="' + Recopa.esc(Recopa.caminho(imagemDoTema(b))) + '" alt="' + Recopa.esc(b.alt) + '" width="1600" height="400"' +
+          '<img src="' +
+          Recopa.esc(Recopa.caminho(imagemDoTema(b))) +
+          '" alt="' +
+          Recopa.esc(b.alt) +
+          '" width="1600" height="400"' +
           (b.img_escuro ? "" : ' class="sem-versao-escura"') +
-          (i ? ' loading="lazy"' : ' fetchpriority="high"') + ' draggable="false"></picture>';
+          (i ? ' loading="lazy"' : ' fetchpriority="high"') +
+          ' draggable="false"></picture>';
         var conteudo = link
           ? '<a href="' + Recopa.esc(link) + '"' + (externo ? ' target="_blank" rel="noopener noreferrer"' : "") + ">" + img + "</a>"
           : img;
         return (
           '<div class="carrossel-slide" role="group" aria-roledescription="banner" aria-label="' +
-          (i + 1) + " de " + total + '">' + conteudo + "</div>"
+          (i + 1) +
+          " de " +
+          total +
+          '">' +
+          conteudo +
+          "</div>"
         );
       })
       .join("");
@@ -275,14 +296,14 @@
       arrastou = false;
       parar();
     },
-    { passive: true }
+    { passive: true },
   );
   trilho.addEventListener(
     "touchmove",
     function (e) {
       if (inicioX !== null && Math.abs(e.touches[0].clientX - inicioX) > 10) arrastou = true;
     },
-    { passive: true }
+    { passive: true },
   );
   trilho.addEventListener("touchend", function (e) {
     if (inicioX === null) return;
@@ -300,7 +321,7 @@
         arrastou = false;
       }
     },
-    true
+    true,
   );
 
   Recopa.dados.then(function (d) {

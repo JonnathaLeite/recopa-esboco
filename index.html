@@ -3,7 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-fwCzNQwI6QWhg03taKi31R2jZnPd9S6pWtN2NIg3ROQ='; style-src 'self'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://www.google.com https://maps.google.com https://www.google.com.br https://maps.google.com.br; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'sha256-fwCzNQwI6QWhg03taKi31R2jZnPd9S6pWtN2NIg3ROQ='; style-src 'self'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https:; frame-src https://www.google.com https://maps.google.com https://www.google.com.br https://maps.google.com.br; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests"
+    />
     <link rel="canonical" href="https://www.recopapetshop.com.br/" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Petshop e Hospital Veterinário 24h | Recopa</title>
@@ -17,21 +20,25 @@
 
     <link rel="preload" href="fontes/poppins-800.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fontes/inter-variavel.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="css/style.css?v=20261209k" />
+    <link rel="stylesheet" href="css/style.css?v=20261209m" />
 
-    <!-- tema antes da página aparecer: escolha salva ou, sem escolha, pelo horário (escuro das 18h às 6h) -->
+    <!-- tema antes da página aparecer: escolha salva ou, sem escolha, pelo horário (escuro das 18h às 6h).
+         Não altere este script sem gerar a nova assinatura sha256 da política de segurança (ver README). -->
+    <!-- prettier-ignore -->
     <script>(function(){var t=null;try{t=localStorage.getItem("recopa:tema")}catch(e){}if(t!=="claro"&&t!=="escuro"){var h=new Date().getHours();t=h>=18||h<6?"escuro":"claro"}var d=document.documentElement;d.setAttribute("data-tema",t);var b=d.getAttribute("data-banner");if(b){var l=document.createElement("link");l.rel="preload";l.as="image";l.setAttribute("fetchpriority","high");l.href=b+(t==="escuro"?"-escuro":"")+(matchMedia("(max-width: 680px)").matches?"-celular":"")+".webp";document.head.appendChild(l)}})();</script>
-    <script defer src="js/config.js?v=20261209k"></script>
-    <script defer src="js/dados-padrao.js?v=20261209k"></script>
-    <script defer src="js/site.js?v=20261209k"></script>
-    <script defer src="js/banners.js?v=20261209k"></script>
+    <script defer src="js/config.js?v=20261209m"></script>
+    <script defer src="js/dados-padrao.js?v=20261209m"></script>
+    <script defer src="js/site.js?v=20261209m"></script>
+    <script defer src="js/banners.js?v=20261209m"></script>
   </head>
 
   <body>
     <a class="pular" href="#principal">Ir para o conteúdo</a>
 
     <!-- ===================== CABEÇALHO ===================== -->
-    <div class="aviso"><a href="hospital/#plantao"><span class="ponto"></span>Hospital veterinário 24 horas</a></div>
+    <div class="aviso">
+      <a href="hospital/#plantao"><span class="ponto"></span>Hospital veterinário 24 horas</a>
+    </div>
 
     <header class="container cabecalho">
       <a class="marca" href="./">
@@ -43,10 +50,24 @@
         <a href="petshop/">Petshop</a>
         <a href="hospital/">Hospital 24h</a>
         <a href="./#app">Aplicativo</a>
-        <a class="menu-rede" data-rede="instagram" href="https://www.instagram.com/recopapetshop/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @recopapetshop">
+        <a
+          class="menu-rede"
+          data-rede="instagram"
+          href="https://www.instagram.com/recopapetshop/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram @recopapetshop"
+        >
           <svg class="icone" aria-hidden="true"><use href="img/icones.svg#instagram"></use></svg><span>Instagram</span>
         </a>
-        <a class="menu-rede" data-rede="facebook" href="https://www.facebook.com/recopapetshop" target="_blank" rel="noopener noreferrer" aria-label="Facebook Recopa">
+        <a
+          class="menu-rede"
+          data-rede="facebook"
+          href="https://www.facebook.com/recopapetshop"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Facebook Recopa"
+        >
           <svg class="icone" aria-hidden="true"><use href="img/icones.svg#facebook"></use></svg><span>Facebook</span>
         </a>
       </nav>
@@ -67,7 +88,25 @@
             <div class="carrossel-janela">
               <div class="carrossel-trilho">
                 <!-- 1º banner já na página para aparecer na hora; o js/banners.js assume depois -->
-                <div class="carrossel-slide carrossel-inicial"><picture class="so-claro"><source media="(max-width: 680px)" srcset="img/banners/01-marca-celular.webp" width="800" height="400" /><img src="img/banners/01-marca.webp" width="1600" height="400" alt="Recopa – Pet shop, banho e tosa e hospital veterinário 24 horas" loading="lazy" /></picture><picture class="so-escuro"><source media="(max-width: 680px)" srcset="img/banners/01-marca-escuro-celular.webp" width="800" height="400" /><img src="img/banners/01-marca-escuro.webp" width="1600" height="400" alt="Recopa – Pet shop, banho e tosa e hospital veterinário 24 horas" loading="lazy" /></picture></div>
+                <div class="carrossel-slide carrossel-inicial">
+                  <picture class="so-claro"
+                    ><source media="(max-width: 680px)" srcset="img/banners/01-marca-celular.webp" width="800" height="400" />
+                    <img
+                      src="img/banners/01-marca.webp"
+                      width="1600"
+                      height="400"
+                      alt="Recopa – Pet shop, banho e tosa e hospital veterinário 24 horas"
+                      loading="lazy" /></picture
+                  ><picture class="so-escuro"
+                    ><source media="(max-width: 680px)" srcset="img/banners/01-marca-escuro-celular.webp" width="800" height="400" />
+                    <img
+                      src="img/banners/01-marca-escuro.webp"
+                      width="1600"
+                      height="400"
+                      alt="Recopa – Pet shop, banho e tosa e hospital veterinário 24 horas"
+                      loading="lazy"
+                  /></picture>
+                </div>
               </div>
             </div>
             <button class="carrossel-seta carrossel-anterior" type="button" aria-label="Banner anterior">‹</button>
@@ -82,22 +121,30 @@
         <div>
           <p class="sobretitulo">Ji-Paraná · Rondônia</p>
           <h1>Cuidado para o seu pet, <em>a qualquer hora.</em></h1>
-          <p class="intro">Hospital veterinário 24 horas, pet shop, banho e tosa. Tudo o que o seu pet precisa, em dois endereços na cidade.</p>
+          <p class="intro">
+            Hospital veterinário 24 horas, pet shop, banho e tosa. Tudo o que o seu pet precisa, em dois endereços na cidade.
+          </p>
           <div class="acoes">
             <a class="botao principal" href="hospital/">Hospital 24 horas</a>
             <a class="botao contorno" href="petshop/">Conheça o petshop</a>
           </div>
           <ul class="confianca">
             <li>
-              <span class="confianca-icone"><svg class="icone" aria-hidden="true"><use href="img/icones.svg#relogio"></use></svg></span>
+              <span class="confianca-icone"
+                ><svg class="icone" aria-hidden="true"><use href="img/icones.svg#relogio"></use></svg
+              ></span>
               <span><b>Plantão 24h</b>todos os dias</span>
             </li>
             <li>
-              <span class="confianca-icone"><svg class="icone" aria-hidden="true"><use href="img/icones.svg#local"></use></svg></span>
+              <span class="confianca-icone"
+                ><svg class="icone" aria-hidden="true"><use href="img/icones.svg#local"></use></svg
+              ></span>
               <span><b>2 unidades</b>em Ji-Paraná</span>
             </li>
             <li>
-              <span class="confianca-icone"><svg class="icone" aria-hidden="true"><use href="img/icones.svg#floco"></use></svg></span>
+              <span class="confianca-icone"
+                ><svg class="icone" aria-hidden="true"><use href="img/icones.svg#floco"></use></svg
+              ></span>
               <span><b>Transporte pet</b>climatizado</span>
             </li>
           </ul>
@@ -110,8 +157,24 @@
             <span>Plantão veterinário</span>
             <b>24<small>h</small></b>
           </div>
-          <img class="capa-pet capa-gato" src="img/gato-recorte.webp" srcset="img/gato-recorte-440.webp 354w, img/gato-recorte.webp 640w" sizes="(max-width: 680px) 160px, 300px" width="640" height="796" alt="" />
-          <img class="capa-pet" src="img/golden-recorte.webp" srcset="img/golden-recorte-440.webp 237w, img/golden-recorte.webp 439w" sizes="(max-width: 680px) 160px, 300px" width="439" height="816" alt="" />
+          <img
+            class="capa-pet capa-gato"
+            src="img/gato-recorte.webp"
+            srcset="img/gato-recorte-440.webp 354w, img/gato-recorte.webp 640w"
+            sizes="(max-width: 680px) 160px, 300px"
+            width="640"
+            height="796"
+            alt=""
+          />
+          <img
+            class="capa-pet"
+            src="img/golden-recorte.webp"
+            srcset="img/golden-recorte-440.webp 237w, img/golden-recorte.webp 439w"
+            sizes="(max-width: 680px) 160px, 300px"
+            width="439"
+            height="816"
+            alt=""
+          />
         </div>
       </section>
 
@@ -130,7 +193,16 @@
               </ul>
               <span class="atalho-botao">Ver o Petshop <span aria-hidden="true">→</span></span>
             </div>
-            <img class="atalho-foto" src="img/gato-recorte.webp" srcset="img/gato-recorte-440.webp 354w, img/gato-recorte.webp 640w" sizes="(max-width: 680px) 160px, 300px" width="640" height="796" alt="" loading="lazy" />
+            <img
+              class="atalho-foto"
+              src="img/gato-recorte.webp"
+              srcset="img/gato-recorte-440.webp 354w, img/gato-recorte.webp 640w"
+              sizes="(max-width: 680px) 160px, 300px"
+              width="640"
+              height="796"
+              alt=""
+              loading="lazy"
+            />
           </a>
           <a class="atalho atalho-hospital" href="hospital/">
             <div class="atalho-texto">
@@ -143,7 +215,16 @@
               </ul>
               <span class="atalho-botao">Ver o Hospital <span aria-hidden="true">→</span></span>
             </div>
-            <img class="atalho-foto" src="img/cao-preto-recorte.webp" srcset="img/cao-preto-recorte-440.webp 329w, img/cao-preto-recorte.webp 613w" sizes="(max-width: 680px) 160px, 300px" width="613" height="820" alt="" loading="lazy" />
+            <img
+              class="atalho-foto"
+              src="img/cao-preto-recorte.webp"
+              srcset="img/cao-preto-recorte-440.webp 329w, img/cao-preto-recorte.webp 613w"
+              sizes="(max-width: 680px) 160px, 300px"
+              width="613"
+              height="820"
+              alt=""
+              loading="lazy"
+            />
           </a>
         </div>
       </section>
@@ -153,15 +234,32 @@
         <div class="transporte-texto">
           <p class="sobretitulo">Transporte pet</p>
           <h2>Seu pet viaja com conforto.</h2>
-          <p>Buscamos e levamos o seu pet em um carro climatizado e 100% elétrico: viagem mais tranquila para ele e sem emissão de poluentes para a cidade.</p>
+          <p>
+            Buscamos e levamos o seu pet em um carro climatizado e 100% elétrico: viagem mais tranquila para ele e sem emissão de poluentes
+            para a cidade.
+          </p>
           <ul class="transporte-etiquetas">
-            <li><svg class="icone" aria-hidden="true"><use href="img/icones.svg#floco"></use></svg>Climatizado</li>
-            <li><svg class="icone" aria-hidden="true"><use href="img/icones.svg#folha"></use></svg>Zero emissão</li>
-            <li><svg class="icone" aria-hidden="true"><use href="img/icones.svg#patinha"></use></svg>Viagem tranquila</li>
+            <li>
+              <svg class="icone" aria-hidden="true"><use href="img/icones.svg#floco"></use></svg>Climatizado
+            </li>
+            <li>
+              <svg class="icone" aria-hidden="true"><use href="img/icones.svg#folha"></use></svg>Zero emissão
+            </li>
+            <li>
+              <svg class="icone" aria-hidden="true"><use href="img/icones.svg#patinha"></use></svg>Viagem tranquila
+            </li>
           </ul>
         </div>
         <figure class="transporte-carro">
-          <img src="img/carro-transporte.webp" srcset="img/carro-transporte-480.webp 480w, img/carro-transporte.webp 900w" sizes="(max-width: 680px) 90vw, 520px" width="900" height="619" alt="Carro do transporte pet da Recopa" loading="lazy" />
+          <img
+            src="img/carro-transporte.webp"
+            srcset="img/carro-transporte-480.webp 480w, img/carro-transporte.webp 900w"
+            sizes="(max-width: 680px) 90vw, 520px"
+            width="900"
+            height="619"
+            alt="Carro do transporte pet da Recopa"
+            loading="lazy"
+          />
         </figure>
       </section>
 
@@ -200,18 +298,51 @@
             <a href="./"><img src="img/logo-redondo.webp" width="64" height="64" alt="Recopa" loading="lazy" /></a>
             <p>Pet shop, banho e tosa e hospital veterinário 24 horas em Ji-Paraná, RO.</p>
             <div class="rodape-redes">
-              <a data-rede="instagram" href="https://www.instagram.com/recopapetshop/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="icone" aria-hidden="true"><use href="img/icones.svg#instagram"></use></svg></a>
-              <a data-rede="facebook" href="https://www.facebook.com/recopapetshop" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg class="icone" aria-hidden="true"><use href="img/icones.svg#facebook"></use></svg></a>
-              <a data-wa="loja1" data-msg="Olá! Vim pelo site da Recopa." href="https://wa.me/556993272099" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp da loja"><svg class="icone" aria-hidden="true"><use href="img/icones.svg#whatsapp"></use></svg></a>
+              <a
+                data-rede="instagram"
+                href="https://www.instagram.com/recopapetshop/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                ><svg class="icone" aria-hidden="true"><use href="img/icones.svg#instagram"></use></svg
+              ></a>
+              <a
+                data-rede="facebook"
+                href="https://www.facebook.com/recopapetshop"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                ><svg class="icone" aria-hidden="true"><use href="img/icones.svg#facebook"></use></svg
+              ></a>
+              <a
+                data-wa="loja1"
+                data-msg="Olá! Vim pelo site da Recopa."
+                href="https://wa.me/556993272099"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp da loja"
+                ><svg class="icone" aria-hidden="true"><use href="img/icones.svg#whatsapp"></use></svg
+              ></a>
             </div>
           </div>
 
           <details class="rodape-col" open>
             <summary>Petshop</summary>
             <div class="rodape-links">
-              <a href="https://maps.app.goo.gl/DfjbXsXqLjtcpPhC7" target="_blank" rel="noopener noreferrer">1º Distrito · Av. Marechal Rondon, 1889, Centro</a>
-              <a href="https://maps.app.goo.gl/VsuJVnvrzZ3Rximn8" target="_blank" rel="noopener noreferrer">2º Distrito · Rua Horácio Spadare, 263, Vila Jotão</a>
-              <a data-wa="loja1" data-msg="Olá! Vim pelo site da Recopa." href="https://wa.me/556993272099" target="_blank" rel="noopener noreferrer">WhatsApp (69) 9327-2099</a>
+              <a href="https://maps.app.goo.gl/DfjbXsXqLjtcpPhC7" target="_blank" rel="noopener noreferrer"
+                >1º Distrito · Av. Marechal Rondon, 1889, Centro</a
+              >
+              <a href="https://maps.app.goo.gl/VsuJVnvrzZ3Rximn8" target="_blank" rel="noopener noreferrer"
+                >2º Distrito · Rua Horácio Spadare, 263, Vila Jotão</a
+              >
+              <a
+                data-wa="loja1"
+                data-msg="Olá! Vim pelo site da Recopa."
+                href="https://wa.me/556993272099"
+                target="_blank"
+                rel="noopener noreferrer"
+                >WhatsApp (69) 9327-2099</a
+              >
               <a data-mail="petshop" href="mailto:recopapet@hotmail.com">recopapet@hotmail.com</a>
             </div>
           </details>
@@ -219,8 +350,17 @@
           <details class="rodape-col" open>
             <summary>Hospital 24h</summary>
             <div class="rodape-links">
-              <a href="https://maps.app.goo.gl/VsuJVnvrzZ3Rximn8" target="_blank" rel="noopener noreferrer">Rua Horácio Spadare, 263, Vila Jotão</a>
-              <a data-wa="hospital" data-msg="Olá! Vim pelo site e gostaria de falar com o hospital veterinário." href="https://wa.me/556993272099" target="_blank" rel="noopener noreferrer">WhatsApp (69) 9327-2099</a>
+              <a href="https://maps.app.goo.gl/VsuJVnvrzZ3Rximn8" target="_blank" rel="noopener noreferrer"
+                >Rua Horácio Spadare, 263, Vila Jotão</a
+              >
+              <a
+                data-wa="hospital"
+                data-msg="Olá! Vim pelo site e gostaria de falar com o hospital veterinário."
+                href="https://wa.me/556993272099"
+                target="_blank"
+                rel="noopener noreferrer"
+                >WhatsApp (69) 9327-2099</a
+              >
               <a data-mail="hospital" href="mailto:hospitalrecopa@gmail.com">hospitalrecopa@gmail.com</a>
               <a href="hospital/#localizacao">Como chegar</a>
             </div>
@@ -238,8 +378,15 @@
           </details>
         </div>
         <div class="rodape-base">
-          <p class="rodape-copy">© <span id="ano">2026</span> Recopa · Ji-Paraná, RO · <a href="privacidade/">Política de Privacidade</a></p>
-          <p class="rodape-credito">Desenvolvido por <a class="rodape-credito-nome" href="https://jlinovatec.com.br/" target="_blank" rel="noopener noreferrer">JL Inovações Tecnológicas</a></p>
+          <p class="rodape-copy">
+            © <span id="ano">2026</span> Recopa · Ji-Paraná, RO · <a href="privacidade/">Política de Privacidade</a>
+          </p>
+          <p class="rodape-credito">
+            Desenvolvido por
+            <a class="rodape-credito-nome" href="https://jlinovatec.com.br/" target="_blank" rel="noopener noreferrer"
+              >JL Inovações Tecnológicas</a
+            >
+          </p>
         </div>
       </div>
     </footer>
@@ -247,16 +394,43 @@
     <div class="wa-flutuante">
       <div class="wa-menu" id="wa-menu" hidden>
         <p class="wa-menu-titulo">Fale com a Recopa</p>
-        <a class="wa-opcao wa-opcao-hospital" data-wa="hospital" data-msg="Olá! Vim pelo site e gostaria de falar com o hospital veterinário." href="https://wa.me/556993272099" target="_blank" rel="noopener noreferrer">
-          <span class="wa-opcao-icone"><svg class="icone" aria-hidden="true"><use href="img/icones.svg#whatsapp"></use></svg></span>
+        <a
+          class="wa-opcao wa-opcao-hospital"
+          data-wa="hospital"
+          data-msg="Olá! Vim pelo site e gostaria de falar com o hospital veterinário."
+          href="https://wa.me/556993272099"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="wa-opcao-icone"
+            ><svg class="icone" aria-hidden="true"><use href="img/icones.svg#whatsapp"></use></svg
+          ></span>
           <span><b>Hospital 24h</b><small>Urgência, consultas e exames</small></span>
         </a>
-        <a class="wa-opcao" data-wa="loja1" data-msg="Olá! Vim pelo site e gostaria de falar com o petshop do 1º Distrito." href="https://wa.me/556993272099" target="_blank" rel="noopener noreferrer">
-          <span class="wa-opcao-icone"><svg class="icone" aria-hidden="true"><use href="img/icones.svg#whatsapp"></use></svg></span>
+        <a
+          class="wa-opcao"
+          data-wa="loja1"
+          data-msg="Olá! Vim pelo site e gostaria de falar com o petshop do 1º Distrito."
+          href="https://wa.me/556993272099"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="wa-opcao-icone"
+            ><svg class="icone" aria-hidden="true"><use href="img/icones.svg#whatsapp"></use></svg
+          ></span>
           <span><b>Petshop 1º Distrito</b><small>Loja, banho e tosa</small></span>
         </a>
-        <a class="wa-opcao" data-wa="loja2" data-msg="Olá! Vim pelo site e gostaria de falar com o petshop do 2º Distrito." href="https://wa.me/556993272099" target="_blank" rel="noopener noreferrer">
-          <span class="wa-opcao-icone"><svg class="icone" aria-hidden="true"><use href="img/icones.svg#whatsapp"></use></svg></span>
+        <a
+          class="wa-opcao"
+          data-wa="loja2"
+          data-msg="Olá! Vim pelo site e gostaria de falar com o petshop do 2º Distrito."
+          href="https://wa.me/556993272099"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="wa-opcao-icone"
+            ><svg class="icone" aria-hidden="true"><use href="img/icones.svg#whatsapp"></use></svg
+          ></span>
           <span><b>Petshop 2º Distrito</b><small>Loja, banho e tosa</small></span>
         </a>
       </div>

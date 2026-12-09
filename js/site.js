@@ -274,8 +274,10 @@
         alvo = null;
         return;
       }
-      var x = link.offsetLeft, y = link.offsetTop;
-      var w = link.offsetWidth, h = link.offsetHeight;
+      var x = link.offsetLeft,
+        y = link.offsetTop;
+      var w = link.offsetWidth,
+        h = link.offsetHeight;
       var primeiraVez = !pilula.classList.contains("is-visivel");
       /* esticão proporcional à distância, como uma gota que escorre */
       var estica = 1;
@@ -285,8 +287,7 @@
       pilula.classList.toggle("sem-transicao", primeiraVez || !!semAnimacao);
       pilula.style.width = w + "px";
       pilula.style.height = h + "px";
-      pilula.style.transform =
-        "translate(" + x + "px, " + y + "px) scale(" + estica + ", " + (1 / Math.sqrt(estica)).toFixed(3) + ")";
+      pilula.style.transform = "translate(" + x + "px, " + y + "px) scale(" + estica + ", " + (1 / Math.sqrt(estica)).toFixed(3) + ")";
       clearTimeout(relaxar);
       relaxar = setTimeout(function () {
         pilula.style.transform = "translate(" + x + "px, " + y + "px) scale(1, 1)";

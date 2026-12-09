@@ -42,12 +42,20 @@
 
     return (
       '<article class="vet">' +
-      '<div class="vet-foto">' + foto + "</div>" +
+      '<div class="vet-foto">' +
+      foto +
+      "</div>" +
       '<div class="vet-corpo">' +
-      "<h3>" + Recopa.esc(vet.nome) + "</h3>" +
-      '<p class="vet-cargo">' + Recopa.esc(vet.cargo) + "</p>" +
+      "<h3>" +
+      Recopa.esc(vet.nome) +
+      "</h3>" +
+      '<p class="vet-cargo">' +
+      Recopa.esc(vet.cargo) +
+      "</p>" +
       (vet.crmv ? '<span class="vet-crmv">' + Recopa.esc(vet.crmv) + "</span>" : "") +
-      '<div class="etiquetas">' + especialidades + "</div>" +
+      '<div class="etiquetas">' +
+      especialidades +
+      "</div>" +
       "</div>" +
       "</article>"
     );
