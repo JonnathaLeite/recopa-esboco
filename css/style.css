@@ -16,7 +16,8 @@
      11. Página de texto (Política de Privacidade)
      12. Modo escuro e chave sol/lua
      13. WhatsApp flutuante
-     14. Acessibilidade e movimento
+     14. Ajustes de celular e tablet
+     15. Acessibilidade e movimento
 
    Pontos de quebra (largura máxima):
      1100px  vitrine com 3 produtos por linha
@@ -569,6 +570,18 @@ h3 {
   .menu a {
     padding: 8px 4px;
     font-size: 0.74rem;
+  }
+}
+
+/* celulares bem estreitos (320–340px) */
+@media (max-width: 340px) {
+  .menu {
+    grid-template-columns: auto auto auto auto 24px 24px;
+    gap: 0;
+  }
+  .menu a {
+    padding: 7px 3px;
+    font-size: 0.69rem;
   }
 }
 
@@ -3282,6 +3295,10 @@ h3 {
     top: 20px;
     right: 0;
   }
+  /* reserva o espaço da chave sol/lua: o nome quebra a linha em vez de passar por baixo */
+  .marca {
+    padding-right: 72px;
+  }
 }
 
 @media (max-width: 680px) {
@@ -3461,7 +3478,81 @@ h3 {
 }
 
 /* ==========================================================================
-   14. Acessibilidade e movimento
+   14. Ajustes de celular e tablet (até 900 px; o computador não muda)
+   ========================================================================== */
+@media (max-width: 900px) {
+  /* Linha de confiança: itens sempre lado a lado (ícone em cima, texto embaixo) */
+  .confianca {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 10px;
+  }
+  .confianca li {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+  .confianca b {
+    font-size: 0.8rem;
+  }
+
+  /* Aplicativo: celular inteiro ao lado dos botões iPhone / Android */
+  .app-banner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 18px 16px;
+    padding: 26px 22px;
+  }
+  .app-texto {
+    display: contents;
+  }
+  .app-texto > * {
+    grid-column: 1 / -1;
+  }
+  .app-lojas {
+    flex-direction: column;
+    grid-row: 4;
+    grid-column: 1;
+    align-self: center;
+    margin: 0;
+  }
+  .app-lojas li {
+    width: max-content;
+    max-width: 100%;
+  }
+  .app-celular {
+    grid-row: 4;
+    grid-column: 2;
+    align-self: center;
+    width: 150px;
+    height: 250px;
+    padding: 8px;
+    border-radius: 28px;
+    box-shadow: 0 10px 30px rgba(255, 198, 34, 0.18);
+  }
+  .app-tela {
+    padding: 28px 14px 14px;
+    border-radius: 21px;
+  }
+
+  /* Topo das páginas internas: pet à direita, selo do preço à esquerda sem cobrir o rosto */
+  .pagina-foto img {
+    right: 6%;
+    left: auto;
+    transform: none;
+  }
+}
+
+@media (max-width: 370px) {
+  .app-celular {
+    width: 128px;
+    height: 220px;
+  }
+}
+
+/* ==========================================================================
+   15. Acessibilidade e movimento
    ========================================================================== */
 a:focus-visible,
 button:focus-visible,
