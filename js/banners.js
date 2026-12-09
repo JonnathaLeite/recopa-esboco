@@ -8,6 +8,10 @@
  * o dedo, pausa ao passar o mouse / focar / trocar de aba, respeita a opção
  * "reduzir movimento" do sistema.
  *
+ * Modo escuro: se o banner tiver "img_escuro" (no Drive, um arquivo com o
+ * mesmo nome terminado em "-escuro"), essa versão aparece no tema escuro.
+ * Sem ela, o banner original é escurecido de leve pelo CSS.
+ *
  * Cor da faixa: a faixa atrás do carrossel assume a cor do banner da vez.
  * Ela é lida das bordas esquerda e direita da imagem; se não for possível
  * (imagem de outro site que não permite leitura), usa o campo "cor" do
@@ -29,6 +33,9 @@
   var total = 0;
   var timer = null;
   var cores = [];
+  var bannersAtuais = null;
+
+  document.addEventListener("recopa:tema", trocarTema);
 
   /** Média das colunas das bordas esquerda e direita da imagem → "rgb(r, g, b)". */
   function lerCorDasBordas(src, pronto) {
@@ -53,7 +60,7 @@
           }
         }
         pronto("rgb(" + soma.map(function (v) { return Math.round(v / n); }).join(", ") + ")");
-      } catch (_) {
+      } catch {
         pronto(null); /* imagem de outro site que não permite leitura */
       }
     };
@@ -71,19 +78,37 @@
     if (faixa && cores[atual]) faixa.style.setProperty("--banner-cor", cores[atual]);
   }
 
+  /** Imagem do banner para o tema atual: a versão "-escuro" no modo escuro, se existir. */
+  function imagemDoTema(b) {
+    return Recopa.temaEscuro() && b.img_escuro ? b.img_escuro : b.img;
+  }
+
   function prepararCores(banners) {
+    var escuro = Recopa.temaEscuro();
     cores = banners.map(function (b) {
-      return corValida(b.cor);
+      return corValida(escuro ? b.cor_escuro : b.cor);
     });
     banners.forEach(function (b, i) {
       if (cores[i]) return;
-      lerCorDasBordas(Recopa.caminho(b.img), function (cor) {
+      lerCorDasBordas(Recopa.caminho(imagemDoTema(b)), function (cor) {
         if (cor) cores[i] = cor;
         if (i === atual) aplicarCor();
       });
     });
     aplicarCor();
   }
+
+  /** Troca as imagens e a cor da faixa quando o visitante muda o tema. */
+  function trocarTema() {
+    if (!bannersAtuais) return;
+    trilho.querySelectorAll("img").forEach(function (img, i) {
+      var b = bannersAtuais[i];
+      img.src = Recopa.caminho(imagemDoTema(b));
+      img.classList.toggle("sem-versao-escura", !b.img_escuro);
+    });
+    prepararCores(bannersAtuais);
+  }
+
 
   /** Só aceita links http(s), tel:, mailto: ou do próprio site (bloqueia "javascript:" e afins). */
   function linkSeguro(link) {
@@ -100,13 +125,15 @@
   }
 
   function montar(banners, contatos) {
+    bannersAtuais = banners;
     total = banners.length;
     trilho.innerHTML = banners
       .map(function (b, i) {
         var link = resolverLink(b.link, contatos);
         var externo = /^https?:/i.test(link) && link.indexOf(location.host) < 0;
         var img =
-          '<img src="' + Recopa.esc(Recopa.caminho(b.img)) + '" alt="' + Recopa.esc(b.alt) + '" width="1600" height="400"' +
+          '<img src="' + Recopa.esc(Recopa.caminho(imagemDoTema(b))) + '" alt="' + Recopa.esc(b.alt) + '" width="1600" height="400"' +
+          (b.img_escuro ? "" : ' class="sem-versao-escura"') +
           (i ? ' loading="lazy"' : "") + ' draggable="false">';
         var conteudo = link
           ? '<a href="' + Recopa.esc(link) + '"' + (externo ? ' target="_blank" rel="noopener noreferrer"' : "") + ">" + img + "</a>"

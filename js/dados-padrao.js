@@ -21,10 +21,10 @@ window.RECOPA_PADRAO = {
 
   /* Carrossel da página inicial (1600 x 400 px) */
   banners: [
-    { img: "img/banners/01-marca.webp", link: "", alt: "Recopa – Pet shop, banho e tosa e hospital veterinário 24 horas" },
-    { img: "img/banners/02-banho-ilimitado.webp", link: "petshop/#banho", alt: "Banho ilimitado – planos a partir de R$ 139,90" },
+    { img: "img/banners/01-marca.webp", img_escuro: "img/banners/01-marca-escuro.webp", link: "", alt: "Recopa – Pet shop, banho e tosa e hospital veterinário 24 horas" },
+    { img: "img/banners/02-banho-ilimitado.webp", img_escuro: "img/banners/02-banho-ilimitado.webp", link: "petshop/#banho", alt: "Banho ilimitado – planos a partir de R$ 139,90" },
     { img: "img/banners/03-hospital-24h.webp", link: "hospital/", alt: "Hospital veterinário 24 horas – plantão todos os dias" },
-    { img: "img/banners/04-transporte-pet.webp", link: "#transporte", alt: "Transporte pet em carro elétrico e climatizado" },
+    { img: "img/banners/04-transporte-pet.webp", img_escuro: "img/banners/04-transporte-pet-escuro.webp", link: "#transporte", alt: "Transporte pet em carro elétrico e climatizado" },
   ],
 
   /* Planos de banho ilimitado (valores enviados pela Recopa) */

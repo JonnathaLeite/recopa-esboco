@@ -68,3 +68,9 @@ Links internos e arquivos são relativos (`../css/...` nas subpastas), então o 
 - `petshop.html`, `hospital.html` e `privacidade.html` na raiz só redirecionam para o endereço novo (para links antigos e o GitHub Pages).
 - `.htaccess` faz o redirecionamento definitivo (301) na hospedagem Apache e leva o endereço antigo do Wix (`/política-de-privacidade`) para `/privacidade/`. Quando o domínio estiver apontado, descomente o bloco que força https e www.
 - Links de banners vindos da planilha devem usar `petshop/`, `hospital/` ou `#transporte` (os antigos com `.html` continuam funcionando por causa do redirecionamento).
+
+## Modo escuro
+
+- `js/tema.js` (carregado no `<head>`, sem `defer`) escolhe o tema antes da página aparecer: primeiro a escolha salva pelo botão sol/lua, senão o modo do aparelho.
+- As cores do escuro ficam no bloco "Modo escuro" do `css/style.css` (variáveis `--cor-*` redefinidas em `:root[data-tema="escuro"]`). Textos sobre amarelo usam `--cor-tinta`, que é sempre escura.
+- Banners: o campo `img_escuro` traz a versão escura. No Drive, basta um arquivo com o mesmo nome terminado em `-escuro` (ex.: `05-natal.webp` e `05-natal-escuro.webp`). Sem versão escura, o banner original aparece levemente escurecido.

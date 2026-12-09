@@ -334,6 +334,55 @@
   }
 
   /* ------------------------------------------------------------------ */
+  /* Tema claro/escuro (botão sol/lua)                                   */
+  /* ------------------------------------------------------------------ */
+
+  function temaAtual() {
+    return document.documentElement.getAttribute("data-tema") === "escuro" ? "escuro" : "claro";
+  }
+
+  /** Aplica o tema, atualiza o botão e avisa os outros scripts (banners). */
+  function aplicarTema(tema) {
+    document.documentElement.setAttribute("data-tema", tema);
+    document.querySelectorAll(".tema-botao").forEach(function (botao) {
+      var escuro = tema === "escuro";
+      botao.setAttribute("aria-pressed", escuro ? "true" : "false");
+      botao.setAttribute("aria-label", escuro ? "Ativar modo claro" : "Ativar modo escuro");
+      botao.title = escuro ? "Modo claro" : "Modo escuro";
+    });
+    document.dispatchEvent(new CustomEvent("recopa:tema", { detail: tema }));
+  }
+
+  function iniciarTema() {
+    aplicarTema(temaAtual());
+    document.querySelectorAll(".tema-botao").forEach(function (botao) {
+      botao.addEventListener("click", function () {
+        var novo = temaAtual() === "escuro" ? "claro" : "escuro";
+        try {
+          localStorage.setItem("recopa:tema", novo);
+        } catch {
+          /* sem armazenamento: vale só nesta visita */
+        }
+        aplicarTema(novo);
+      });
+    });
+    /* sem escolha salva, acompanha o aparelho se ele trocar de modo */
+    if (window.matchMedia) {
+      var midia = window.matchMedia("(prefers-color-scheme: dark)");
+      var seguir = function (e) {
+        var salvo = null;
+        try {
+          salvo = localStorage.getItem("recopa:tema");
+        } catch {
+          /* ignora */
+        }
+        if (!salvo) aplicarTema(e.matches ? "escuro" : "claro");
+      };
+      if (midia.addEventListener) midia.addEventListener("change", seguir);
+    }
+  }
+
+  /* ------------------------------------------------------------------ */
   /* Início                                                              */
   /* ------------------------------------------------------------------ */
 
@@ -341,6 +390,9 @@
     dados: dados,
     esc: esc,
     caminho: caminho,
+    temaEscuro: function () {
+      return temaAtual() === "escuro";
+    },
     normalizar: normalizar,
     lerPreco: lerPreco,
     formatarPreco: formatarPreco,
@@ -349,6 +401,7 @@
   };
 
   function iniciar() {
+    iniciarTema();
     iniciarMenu();
     iniciarRodape();
     iniciarMapa();

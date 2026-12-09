@@ -41,6 +41,12 @@
   --cor-urgente: #9d2219;
   --cor-urgente-escura: #741b15;
 
+  /* tokens que mudam no modo escuro */
+  --cor-tinta: #171717; /* texto sobre amarelo: sempre escuro */
+  --cor-solido: #171717; /* fundo de botões/selos escuros */
+  --cor-superficie: #fff; /* cards, painéis */
+  --cor-fundo-rgb: 255, 254, 250; /* --cor-fundo em RGB, para degradês */
+
   --fonte-texto: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --fonte-titulo: "Poppins", "Inter", system-ui, sans-serif;
 
@@ -239,7 +245,7 @@ h3 {
 }
 
 .botao.escuro {
-  background: var(--cor-texto);
+  background: var(--cor-solido);
   color: #fff;
 }
 
@@ -283,7 +289,7 @@ h3 {
   left: 8px;
   z-index: 50;
   padding: 10px;
-  background: #fff;
+  background: var(--cor-superficie);
   transform: translateY(-150%);
 }
 
@@ -544,9 +550,9 @@ h3 {
   z-index: -1;
   background: linear-gradient(
     to bottom,
-    rgba(255, 254, 250, 0) 0%,
-    rgba(255, 254, 250, 0.06) 30%,
-    rgba(255, 254, 250, 0.55) 62%,
+    rgba(var(--cor-fundo-rgb), 0) 0%,
+    rgba(var(--cor-fundo-rgb), 0.06) 30%,
+    rgba(var(--cor-fundo-rgb), 0.55) 62%,
     var(--cor-fundo) 100%
   );
   pointer-events: none;
@@ -559,7 +565,7 @@ h3 {
 .carrossel-janela {
   overflow: hidden;
   border-radius: 18px;
-  background: #fff;
+  background: var(--cor-superficie);
   box-shadow: 0 14px 34px -18px rgba(0, 0, 0, 0.45);
 }
 
@@ -801,7 +807,7 @@ h3 {
   overflow: hidden;
   border: 1px solid var(--cor-linha);
   border-radius: var(--raio);
-  background: #fff;
+  background: var(--cor-superficie);
   text-decoration: none;
   transition: transform 0.2s, box-shadow 0.2s;
 }
@@ -1144,7 +1150,7 @@ h3 {
   padding: 30px 16px 16px;
   border: 1px solid var(--cor-linha);
   border-radius: var(--raio);
-  background: #fff;
+  background: var(--cor-superficie);
   text-align: center;
 }
 
@@ -1270,7 +1276,7 @@ h3 {
   padding: 16px;
   border: 1px solid var(--cor-linha);
   border-radius: var(--raio);
-  background: #fff;
+  background: var(--cor-superficie);
 }
 
 .loja-busca {
@@ -1407,7 +1413,7 @@ h3 {
   padding: 7px 10px;
   border: 1px solid var(--cor-linha);
   border-radius: 8px;
-  background: #fff;
+  background: var(--cor-superficie);
   font: inherit;
   font-size: 0.85rem;
 }
@@ -1427,7 +1433,7 @@ h3 {
   overflow: hidden;
   border: 1px solid var(--cor-linha);
   border-radius: 14px;
-  background: #fff;
+  background: var(--cor-superficie);
   transition: box-shadow 0.2s;
 }
 
@@ -1450,7 +1456,7 @@ h3 {
 }
 
 .produto-imagem.tem-foto {
-  background: #fff;
+  background: var(--cor-superficie);
 }
 
 .produto-imagem.tem-foto img {
@@ -1466,7 +1472,7 @@ h3 {
   left: 10px;
   padding: 3px 8px;
   border-radius: 999px;
-  background: var(--cor-texto);
+  background: var(--cor-solido);
   color: #fff;
   font-size: 0.68rem;
   font-weight: 700;
@@ -1554,7 +1560,7 @@ h3 {
   padding: 12px 18px;
   border: 0;
   border-radius: 999px;
-  background: var(--cor-texto);
+  background: var(--cor-solido);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
   color: #fff;
   font: 700 0.95rem var(--fonte-titulo);
@@ -1597,7 +1603,7 @@ h3 {
   flex-direction: column;
   width: min(400px, 100%);
   height: 100%;
-  background: #fff;
+  background: var(--cor-superficie);
   transform: translateX(105%);
   /* visibility evita que o teclado alcance o carrinho fechado */
   transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0.35s;
@@ -1627,7 +1633,7 @@ h3 {
   height: 34px;
   border: 1px solid var(--cor-linha);
   border-radius: 50%;
-  background: #fff;
+  background: var(--cor-superficie);
   font-size: 1.1rem;
   cursor: pointer;
 }
@@ -1667,7 +1673,7 @@ h3 {
   height: 26px;
   border: 1px solid var(--cor-linha);
   border-radius: 50%;
-  background: #fff;
+  background: var(--cor-superficie);
   font-weight: 700;
   cursor: pointer;
 }
@@ -1740,7 +1746,7 @@ h3 {
   z-index: 60;
   padding: 10px 16px;
   border-radius: 999px;
-  background: var(--cor-texto);
+  background: var(--cor-solido);
   color: #fff;
   font-size: 0.85rem;
   opacity: 0;
@@ -1872,7 +1878,7 @@ h3 {
   padding: 22px;
   border: 1px solid var(--cor-linha);
   border-radius: var(--raio);
-  background: #fff;
+  background: var(--cor-superficie);
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
@@ -1886,8 +1892,8 @@ h3 {
 }
 
 .procedimento-destaque {
-  border-color: var(--cor-texto);
-  background: var(--cor-texto);
+  border-color: var(--cor-solido);
+  background: var(--cor-solido);
   color: #fff;
 }
 
@@ -1951,7 +1957,7 @@ h3 {
   overflow: hidden;
   border: 1px solid var(--cor-linha);
   border-radius: var(--raio);
-  background: #fff;
+  background: var(--cor-superficie);
 }
 
 .vet-foto {
@@ -2036,7 +2042,7 @@ h3 {
   padding: 24px;
   border: 1px solid var(--cor-linha);
   border-radius: var(--raio);
-  background: #fff;
+  background: var(--cor-superficie);
 }
 
 .local-card .acoes {
@@ -2078,7 +2084,7 @@ h3 {
   position: relative;
   min-height: 340px;
   overflow: hidden;
-  border: 5px solid #fff;
+  border: 5px solid var(--cor-superficie);
   border-radius: 14px;
   background: #1e1e1e;
   box-shadow: 0 0 0 1px var(--cor-linha), 0 12px 30px rgba(0, 0, 0, 0.12);
@@ -2128,7 +2134,7 @@ h3 {
   z-index: 2;
   padding: 6px 12px;
   border-radius: 999px;
-  background: #fff;
+  background: var(--cor-superficie);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
   color: var(--cor-texto);
   font-size: 0.8rem;
@@ -2214,7 +2220,7 @@ h3 {
   margin-top: 20px;
   padding-block: 30px 24px;
   border-top: 1px solid var(--cor-linha);
-  background: #fff;
+  background: var(--cor-superficie);
 }
 
 .rodape-grade {
@@ -2243,7 +2249,7 @@ h3 {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: var(--cor-texto);
+  background: var(--cor-solido);
   color: #fff;
 }
 
@@ -2459,6 +2465,152 @@ h3 {
   }
   .texto-legal p {
     font-size: 0.95rem;
+  }
+}
+
+
+/* ==========================================================================
+   Modo escuro (js/tema.js define data-tema no <html>; botão sol/lua no topo)
+   ========================================================================== */
+:root[data-tema="escuro"] {
+  color-scheme: dark;
+  --cor-texto: #f1ede3;
+  --cor-escura: #0b0b0b;
+  --cor-creme: #2a2414;
+  --cor-fundo: #131312;
+  --cor-fundo-rgb: 19, 19, 18;
+  --cor-linha: #34312a;
+  --cor-suave: #b8b1a1;
+  --cor-ouro: #f0c24a;
+  --cor-solido: #2b2925;
+  --cor-superficie: #1c1b19;
+  --sombra-hover: 0 12px 26px rgba(0, 0, 0, 0.45);
+}
+
+/* texto escuro em tudo que continua amarelo */
+[data-tema="escuro"] .menu a,
+[data-tema="escuro"] .botao.principal,
+[data-tema="escuro"] .transporte,
+[data-tema="escuro"] .produto-adicionar,
+[data-tema="escuro"] .carrinho-botao b,
+[data-tema="escuro"] .procedimento-icone,
+[data-tema="escuro"] .plano-numero,
+[data-tema="escuro"] .app-celular {
+  color: var(--cor-tinta);
+}
+
+[data-tema="escuro"] .plano-numero {
+  border-color: var(--cor-tinta);
+}
+
+[data-tema="escuro"] .transporte .sobretitulo {
+  color: #5a4400;
+}
+
+[data-tema="escuro"] .transporte .botao.escuro {
+  background: var(--cor-tinta);
+  border-color: var(--cor-tinta);
+}
+
+[data-tema="escuro"] .botao.escuro {
+  border-color: var(--cor-linha);
+}
+
+[data-tema="escuro"] .inicio-topo h1 em {
+  background: none;
+  color: var(--cor-amarela);
+}
+
+[data-tema="escuro"] .vet-iniciais {
+  background: var(--cor-amarela);
+  color: var(--cor-tinta);
+}
+
+[data-tema="escuro"] .vet-foto {
+  background: linear-gradient(135deg, #2a2414, #3a3016);
+}
+
+[data-tema="escuro"] .pagina-foto-hospital {
+  background: radial-gradient(ellipse at 50% 90%, #3a3833, transparent 65%), #24231f;
+}
+
+[data-tema="escuro"] .carrossel-pontos button[aria-current="true"] {
+  background: var(--cor-amarela);
+}
+
+[data-tema="escuro"] .procedimento-destaque .etiquetas span {
+  background: #3a3833;
+}
+
+/* banner sem versão escura: escurece de leve para não ofuscar */
+[data-tema="escuro"] .carrossel img.sem-versao-escura {
+  filter: brightness(0.86) saturate(0.95);
+}
+
+/* Botão sol/lua */
+.tema-botao {
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid var(--cor-linha);
+  border-radius: 50%;
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.tema-botao:hover {
+  background: var(--cor-creme);
+}
+
+.tema-botao:active {
+  transform: scale(0.92);
+}
+
+.tema-botao .icone {
+  grid-area: 1 / 1;
+  width: 20px;
+  height: 20px;
+  transition:
+    opacity 0.3s ease,
+    transform 0.45s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+/* no claro mostra a lua (vai para o escuro); no escuro mostra o sol */
+.tema-sol,
+[data-tema="escuro"] .tema-lua {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.4);
+}
+
+[data-tema="escuro"] .tema-sol {
+  opacity: 1;
+  transform: none;
+  color: var(--cor-amarela);
+}
+
+@media (max-width: 900px) {
+  .cabecalho {
+    position: relative;
+  }
+  .tema-botao {
+    position: absolute;
+    top: 14px;
+    right: 0;
+  }
+}
+
+@media (max-width: 680px) {
+  .tema-botao {
+    top: 13px;
+    width: 40px;
+    height: 40px;
   }
 }
 

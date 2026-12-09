@@ -238,6 +238,20 @@ def testar_links_e_acessibilidade(navegador):
                     problemas.append(f"{nome}: âncora inexistente {href}")
     checar("todos os links válidos " + str(qtd), not problemas, "; ".join(problemas[:5]))
 
+    # botão sol/lua: troca o tema, troca o banner e lembra a escolha
+    pg.goto(BASE + ENDERECO["index"])
+    pg.wait_for_timeout(500)
+    antes = pg.evaluate("document.documentElement.dataset.tema")
+    pg.click(".tema-botao")
+    pg.wait_for_timeout(300)
+    depois = pg.evaluate("document.documentElement.dataset.tema")
+    banner = pg.evaluate("document.querySelector('.carrossel img').getAttribute('src')")
+    pg.goto(BASE + ENDERECO["hospital"])
+    lembrou = pg.evaluate("document.documentElement.dataset.tema")
+    checar("botão sol/lua troca o tema, usa o banner escuro e lembra a escolha",
+           antes != depois and lembrou == depois and (depois == "claro" or "escuro" in banner), f"{antes}->{depois}, {banner}, {lembrou}")
+    pg.evaluate("localStorage.removeItem('recopa:tema')")
+
     # endereços antigos com .html levam ao endereço limpo, mantendo a âncora
     for antigo, novo in [("petshop.html#banho", "/petshop/#banho"), ("hospital.html", "/hospital/"), ("privacidade.html", "/privacidade/")]:
         pg.goto(f"{BASE}/{antigo}")
