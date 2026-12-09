@@ -798,52 +798,155 @@ h3 {
 .atalhos {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  gap: 18px;
 }
 
+/* Cards de atalho: fundo nas cores da marca + recorte do pet */
 .atalho {
-  display: grid;
-  grid-template-columns: 1fr 150px;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 300px;
   overflow: hidden;
-  border: 1px solid var(--cor-linha);
-  border-radius: var(--raio);
-  background: var(--cor-superficie);
+  border-radius: 22px;
   text-decoration: none;
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.atalho-petshop {
+  background:
+    radial-gradient(circle at 82% 70%, #ffe27a 0, transparent 55%),
+    var(--cor-amarela);
+  color: var(--cor-tinta);
+}
+
+.atalho-hospital {
+  background:
+    radial-gradient(circle at 80% 75%, #59420a 0, transparent 58%),
+    #161616;
+  color: #fff;
 }
 
 .atalho:hover {
-  box-shadow: var(--sombra-hover);
-  transform: translateY(-3px);
+  box-shadow: 0 18px 36px -16px rgba(0, 0, 0, 0.4);
+  transform: translateY(-4px);
 }
 
 .atalho-texto {
-  padding: 22px;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 60%;
+  padding: 28px;
+}
+
+.atalho-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 10px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.atalho-hospital .atalho-tag {
+  color: var(--cor-amarela);
+  opacity: 1;
 }
 
 .atalho h3 {
-  margin-bottom: 6px;
+  margin-bottom: 8px;
+  font-size: 1.45rem;
+  line-height: 1.15;
 }
 
-.atalho p {
-  color: var(--cor-suave);
-  font-size: 0.9rem;
+.atalho-texto > p:not(.atalho-tag) {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  opacity: 0.82;
 }
 
-.atalho-mais {
-  display: inline-block;
-  margin-top: 12px;
+.atalho-destaques {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.atalho-destaques li {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.1);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.atalho-hospital .atalho-destaques li {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.atalho-botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--cor-tinta);
+  color: #fff;
   font-size: 0.88rem;
   font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 
-.atalho img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.atalho-hospital .atalho-botao {
+  background: var(--cor-amarela);
+  color: var(--cor-tinta);
 }
+
+.atalho-botao span {
+  transition: transform 0.25s ease;
+}
+
+.atalho:hover .atalho-botao span {
+  transform: translateX(4px);
+}
+
+.atalho-foto {
+  position: absolute;
+  right: -4%;
+  bottom: -8%;
+  z-index: 0;
+  width: auto;
+  height: 112%;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.25));
+  transform-origin: bottom center;
+  transition: transform 0.45s cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+
+.atalho:hover .atalho-foto {
+  transform: scale(1.05);
+}
+
+/* no modo escuro, o card do hospital ganha contorno para não sumir no fundo */
+[data-tema="escuro"] .atalho-hospital {
+  box-shadow: inset 0 0 0 1px #34312a;
+}
+
+@media (max-width: 900px) {
+  .atalhos {
+    grid-template-columns: 1fr;
+  }
+}
+
 
 /* --- Transporte pet --- */
 .transporte {
@@ -1006,12 +1109,34 @@ h3 {
   }
   .atalhos {
     grid-template-columns: 1fr;
+    gap: 14px;
   }
   .atalho {
-    grid-template-columns: 1fr 120px;
+    min-height: 236px;
   }
   .atalho-texto {
-    padding: 16px;
+    width: 62%;
+    padding: 20px 18px;
+  }
+  .atalho h3 {
+    font-size: 1.15rem;
+  }
+  .atalho-texto > p:not(.atalho-tag) {
+    font-size: 0.84rem;
+  }
+  .atalho-tag {
+    font-size: 0.66rem;
+  }
+  .atalho-destaques {
+    margin: 10px 0 16px;
+  }
+  .atalho-destaques li {
+    font-size: 0.7rem;
+  }
+  .atalho-foto {
+    right: -6%;
+    height: 78%;
+    bottom: -3%;
   }
   .transporte {
     padding: 20px;
