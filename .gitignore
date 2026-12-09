@@ -1,0 +1,5 @@
+# arquivos do Google Drive/planilha ficam no projeto, mas não vão para o site publicado
+google-drive/
+.DS_Store
+Thumbs.db
+node_modules/

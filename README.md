@@ -81,3 +81,11 @@ Links internos e arquivos são relativos (`../css/...` nas subpastas), então o 
 - Banners têm versão para celular (800×400) e os recortes dos pets têm versão menor (`-440.webp`), escolhida pelo navegador via `srcset`.
 - O espaço do carrossel é reservado antes de ele carregar, então a página não "pula".
 - `.htaccess` liga compressão e cache longo na hospedagem Apache. Como os arquivos CSS/JS levam `?v=` no endereço, troque esse número a cada atualização para o navegador buscar a versão nova.
+
+## Abrir no VS Code
+
+1. Descompacte e abra a pasta `recopa-esboco` no VS Code (Arquivo → Abrir Pasta).
+2. Aceite instalar as extensões recomendadas (Live Server, Prettier, ESLint, HTML-validate).
+3. Clique em **Go Live** (canto inferior direito) para ver o site no navegador; ele atualiza sozinho a cada alteração salva.
+4. Para publicar: aba **Controle do Código-fonte** → escreva o que mudou → **Confirmar** → **Sincronizar**. O GitHub Pages atualiza o site em cerca de 1 minuto.
+5. A pasta `google-drive/` (script da planilha e planilha modelo) fica no projeto, mas não é publicada no site.

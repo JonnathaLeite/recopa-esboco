@@ -1,0 +1,12 @@
+{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.tabSize": 2,
+  "files.encoding": "utf8",
+  "files.eol": "\n",
+  "html.format.wrapLineLength": 140,
+  "prettier.printWidth": 140,
+  "liveServer.settings.root": "/",
+  "liveServer.settings.port": 5500,
+  "files.exclude": { "**/.git": true }
+}
